@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-28 19:22+0000\n"
+"POT-Creation-Date: 2026-11-28 21:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,155 +12,145 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/components.slint:51
+#: ui/components.slint:52
 msgctxt "Kinds"
 msgid "Link"
 msgstr ""
 
-#: ui/components.slint:53
+#: ui/components.slint:54
 msgctxt "Kinds"
 msgid "File"
 msgstr ""
 
-#: ui/components.slint:55
+#: ui/components.slint:56
 msgctxt "Kinds"
 msgid "Folder"
 msgstr ""
 
-#: ui/components.slint:57
+#: ui/components.slint:58
 msgctxt "Kinds"
 msgid "Program"
 msgstr ""
 
-#: ui/components.slint:475
+#: ui/components.slint:593
 msgctxt "SearchField"
 msgid "Clear search"
 msgstr ""
 
-#: ui/components.slint:587
+#: ui/components.slint:704
 msgctxt "PageHeader"
 msgid "Back"
 msgstr ""
 
-#: ui/components.slint:1001 ui/components.slint:1043
+#: ui/components.slint:1081 ui/components.slint:1123
 msgctxt "StatusBar"
 msgid "Dismiss"
 msgstr ""
 
-#: ui/components.slint:1009 ui/components.slint:1035
+#: ui/components.slint:1089 ui/components.slint:1115
 msgctxt "StatusBar"
 msgid "Hide details"
 msgstr ""
 
-#: ui/components.slint:1009 ui/components.slint:1035
+#: ui/components.slint:1089 ui/components.slint:1115
 msgctxt "StatusBar"
 msgid "Details"
 msgstr ""
 
-#: ui/components.slint:1019
+#: ui/components.slint:1099
 msgctxt "StatusBar"
 msgid "Working…"
 msgstr ""
 
-#: ui/components.slint:1236
+#: ui/components.slint:1317
 msgctxt "ConfirmDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/main.slint:17
+#: ui/main.slint:18
 msgctxt "MainWindow"
 msgid "Fast Workflows"
 msgstr ""
 
-#: ui/main.slint:86
+#: ui/main.slint:124
 msgctxt "MainWindow"
 msgid "Delete workspace?"
 msgstr ""
 
-#: ui/main.slint:87
+#: ui/main.slint:125
 msgctxt "MainWindow"
 msgid "“{0}” and its item list will be deleted. This cannot be undone."
 msgstr ""
 
-#: ui/main.slint:88
+#: ui/main.slint:126
 msgctxt "MainWindow"
 msgid "Delete"
 msgstr ""
 
-#: ui/main.slint:101
+#: ui/main.slint:144
 msgctxt "MainWindow"
 msgid "Save your changes?"
 msgstr ""
 
-#: ui/main.slint:102
+#: ui/main.slint:145
 msgctxt "MainWindow"
 msgid "Your changes to “{0}” have not been saved."
 msgstr ""
 
-#: ui/main.slint:103
+#: ui/main.slint:146
 msgctxt "MainWindow"
 msgid "Keep editing"
 msgstr ""
 
-#: ui/main.slint:104
+#: ui/main.slint:147
 msgctxt "MainWindow"
 msgid "Discard"
 msgstr ""
 
-#: ui/main.slint:105
+#: ui/main.slint:148
 msgctxt "MainWindow"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/apps.slint:17
-msgctxt "AppsPage"
+#: ui/pages/apps.slint:11
+msgctxt "InstalledAppsDialog"
 msgid "Add apps"
 msgstr ""
 
-#: ui/pages/apps.slint:18
-msgctxt "AppsPage"
-msgid "Choose installed apps to open with {0}."
-msgstr ""
-
 #: ui/pages/apps.slint:24
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "Search installed apps"
 msgstr ""
 
 #: ui/pages/apps.slint:34
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "Finding installed apps…"
 msgstr ""
 
 #: ui/pages/apps.slint:39
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "No installed apps were found"
 msgstr ""
 
 #: ui/pages/apps.slint:39
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "No apps match"
 msgstr ""
 
-#: ui/pages/apps.slint:40
-msgctxt "AppsPage"
-msgid "Try a shorter or different search."
-msgstr ""
-
 #: ui/pages/apps.slint:65
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "{n} app selected"
 msgid_plural "{n} apps selected"
 msgstr[0] ""
 msgstr[1] ""
 
 #: ui/pages/apps.slint:70
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "Cancel"
 msgstr ""
 
 #: ui/pages/apps.slint:75
-msgctxt "AppsPage"
+msgctxt "InstalledAppsDialog"
 msgid "Add {n} app"
 msgid_plural "Add {n} apps"
 msgstr[0] ""
@@ -303,309 +293,262 @@ msgctxt "CapturePage"
 msgid "Capture open items"
 msgstr ""
 
-#: ui/pages/capture.slint:186
+#: ui/pages/capture.slint:183
 msgctxt "CapturePage"
 msgid "Scan again"
 msgstr ""
 
-#: ui/pages/capture.slint:191
+#: ui/pages/capture.slint:188
 msgctxt "CapturePage"
 msgid "Scan all browser tabs"
 msgstr ""
 
-#: ui/pages/capture.slint:199
+#: ui/pages/capture.slint:196
 msgctxt "CapturePage"
 msgid ""
 "Scanning all tabs briefly switches between the tabs in each browser window."
 msgstr ""
 
-#: ui/pages/categories.slint:23
+#: ui/pages/categories.slint:24
 msgctxt "CategoryItem"
 msgid "Its workspaces will move to General."
 msgstr ""
 
-#: ui/pages/categories.slint:28
+#: ui/pages/categories.slint:29
 msgctxt "CategoryItem"
 msgid "New name for {0}"
 msgstr ""
 
-#: ui/pages/categories.slint:38
+#: ui/pages/categories.slint:39
 msgctxt "CategoryItem"
 msgid "Selected"
 msgstr ""
 
-#: ui/pages/categories.slint:38
+#: ui/pages/categories.slint:39
 msgctxt "CategoryItem"
 msgid "Choose"
 msgstr ""
 
-#: ui/pages/categories.slint:44
+#: ui/pages/categories.slint:45
 msgctxt "CategoryItem"
 msgid "Rename {0}"
 msgstr ""
 
-#: ui/pages/categories.slint:53
+#: ui/pages/categories.slint:54
 msgctxt "CategoryItem"
 msgid "Delete {0}"
 msgstr ""
 
-#: ui/pages/categories.slint:59
+#: ui/pages/categories.slint:60
 msgctxt "CategoryItem"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/categories.slint:67
+#: ui/pages/categories.slint:68
 msgctxt "CategoryItem"
 msgid "Save name"
 msgstr ""
 
-#: ui/pages/categories.slint:77
+#: ui/pages/categories.slint:78
 msgctxt "CategoryItem"
 msgid "Delete category"
 msgstr ""
 
-#: ui/pages/categories.slint:94
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:87
+msgctxt "CategoriesDialog"
 msgid "Categories"
 msgstr ""
 
-#: ui/pages/categories.slint:95
-msgctxt "CategoriesPage"
-msgid "Choose a category for {0}."
-msgstr ""
-
-#: ui/pages/categories.slint:100
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:101 ui/pages/categories.slint:102
+msgctxt "CategoriesDialog"
 msgid "New category name"
 msgstr ""
 
-#: ui/pages/categories.slint:105
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:107
+msgctxt "CategoriesDialog"
 msgid "Add"
 msgstr ""
 
-#: ui/pages/categories.slint:122
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:126
+msgctxt "CategoriesDialog"
 msgid "General"
 msgstr ""
 
-#: ui/pages/categories.slint:123
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:127
+msgctxt "CategoriesDialog"
 msgid "Default category"
 msgstr ""
 
-#: ui/pages/categories.slint:127
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:131
+msgctxt "CategoriesDialog"
 msgid "Selected"
 msgstr ""
 
-#: ui/pages/categories.slint:127
-msgctxt "CategoriesPage"
+#: ui/pages/categories.slint:131
+msgctxt "CategoriesDialog"
 msgid "Choose"
 msgstr ""
 
-#: ui/pages/details.slint:28
+#: ui/pages/details.slint:30
+msgctxt "ResourceItem"
+msgid "Move {0} up"
+msgstr ""
+
+#: ui/pages/details.slint:36
+msgctxt "ResourceItem"
+msgid "Move {0} down"
+msgstr ""
+
+#: ui/pages/details.slint:42
 msgctxt "ResourceItem"
 msgid "Open {0}"
 msgstr ""
 
-#: ui/pages/details.slint:34
+#: ui/pages/details.slint:48
 msgctxt "ResourceItem"
 msgid "Close editor"
 msgstr ""
 
-#: ui/pages/details.slint:34
+#: ui/pages/details.slint:48
 msgctxt "ResourceItem"
 msgid "Edit {0}"
 msgstr ""
 
-#: ui/pages/details.slint:48
+#: ui/pages/details.slint:62
 msgctxt "ResourceItem"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:51
+#: ui/pages/details.slint:65
 msgctxt "ResourceItem"
 msgid "Item name"
 msgstr ""
 
-#: ui/pages/details.slint:56
+#: ui/pages/details.slint:70
 msgctxt "ResourceItem"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:59
+#: ui/pages/details.slint:73
 msgctxt "ResourceItem"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/details.slint:60
+#: ui/pages/details.slint:74
 msgctxt "ResourceItem"
 msgid "Item description"
 msgstr ""
 
-#: ui/pages/details.slint:65
+#: ui/pages/details.slint:79
 msgctxt "ResourceItem"
 msgid "Open with"
 msgstr ""
 
-#: ui/pages/details.slint:69
+#: ui/pages/details.slint:83
 msgctxt "ResourceItem"
 msgid "Default program"
 msgstr ""
 
-#: ui/pages/details.slint:70
+#: ui/pages/details.slint:84
 msgctxt "ResourceItem"
 msgid "Browser or program to open this item with"
 msgstr ""
 
-#: ui/pages/details.slint:78
-msgctxt "ResourceItem"
-msgid "Move up"
-msgstr ""
-
-#: ui/pages/details.slint:84
-msgctxt "ResourceItem"
-msgid "Move down"
-msgstr ""
-
-#: ui/pages/details.slint:90
+#: ui/pages/details.slint:92
 msgctxt "ResourceItem"
 msgid "Remove from workspace"
 msgstr ""
 
-#: ui/pages/details.slint:100
+#: ui/pages/details.slint:102
 msgctxt "ResourceItem"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/details.slint:105
+#: ui/pages/details.slint:107
 msgctxt "ResourceItem"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/details.slint:139
+#: ui/pages/details.slint:125
 msgctxt "DetailsPage"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/details.slint:142
+#: ui/pages/details.slint:127
 msgctxt "DetailsPage"
-msgid "Delete workspace"
+msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:148
+#: ui/pages/details.slint:133
 msgctxt "DetailsPage"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/details.slint:164 ui/pages/details.slint:279
-msgctxt "DetailsPage"
-msgid "Name"
-msgstr ""
-
-#: ui/pages/details.slint:167
-msgctxt "DetailsPage"
-msgid "Workspace name"
-msgstr ""
-
-#: ui/pages/details.slint:172
-msgctxt "DetailsPage"
-msgid "Category"
-msgstr ""
-
-#: ui/pages/details.slint:175
-msgctxt "DetailsPage"
-msgid "General"
-msgstr ""
-
-#: ui/pages/details.slint:183
-msgctxt "DetailsPage"
-msgid "Description"
-msgstr ""
-
-#: ui/pages/details.slint:186 ui/pages/details.slint:281
-msgctxt "DetailsPage"
-msgid "Optional"
-msgstr ""
-
-#: ui/pages/details.slint:187
-msgctxt "DetailsPage"
-msgid "Workspace description"
-msgstr ""
-
-#: ui/pages/details.slint:195
-msgctxt "DetailsPage"
-msgid "Discard changes"
-msgstr ""
-
-#: ui/pages/details.slint:199
-msgctxt "DetailsPage"
-msgid "Save"
-msgstr ""
-
-#: ui/pages/details.slint:214
+#: ui/pages/details.slint:149
 msgctxt "DetailsPage"
 msgid "Items"
 msgstr ""
 
-#: ui/pages/details.slint:217 ui/pages/details.slint:245
-msgctxt "DetailsPage"
-msgid "Add apps"
-msgstr ""
-
-#: ui/pages/details.slint:224
-msgctxt "DetailsPage"
-msgid "Copy from other workspaces"
-msgstr ""
-
-#: ui/pages/details.slint:233
-msgctxt "DetailsPage"
-msgid "Add from open items"
-msgstr ""
-
-#: ui/pages/details.slint:242
+#: ui/pages/details.slint:157
 msgctxt "DetailsPage"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/details.slint:243
-msgctxt "DetailsPage"
-msgid ""
-"Pick installed apps, or add a link, file, folder, or program below. "
-"Everything here opens together when you launch the workspace."
+#: ui/pages/details.slint:173
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:265
-msgctxt "DetailsPage"
-msgid "Type"
+#: ui/pages/details.slint:191
+msgctxt "WorkspaceSettingsDialog"
+msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:282
-msgctxt "DetailsPage"
-msgid "Item name"
+#: ui/pages/details.slint:194
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace name"
 msgstr ""
 
-#: ui/pages/details.slint:287 ui/pages/details.slint:292
-msgctxt "DetailsPage"
-msgid "Address"
+#: ui/pages/details.slint:198
+msgctxt "WorkspaceSettingsDialog"
+msgid "Category"
 msgstr ""
 
-#: ui/pages/details.slint:287 ui/pages/details.slint:292
-msgctxt "DetailsPage"
-msgid "Full path"
+#: ui/pages/details.slint:201
+msgctxt "WorkspaceSettingsDialog"
+msgid "General"
 msgstr ""
 
-#: ui/pages/details.slint:299
-msgctxt "DetailsPage"
-msgid "Browse"
+#: ui/pages/details.slint:208
+msgctxt "WorkspaceSettingsDialog"
+msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:306
-msgctxt "DetailsPage"
-msgid "Add"
+#: ui/pages/details.slint:211
+msgctxt "WorkspaceSettingsDialog"
+msgid "Optional"
+msgstr ""
+
+#: ui/pages/details.slint:212
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace description"
+msgstr ""
+
+#: ui/pages/details.slint:219
+msgctxt "WorkspaceSettingsDialog"
+msgid "Delete workspace"
+msgstr ""
+
+#: ui/pages/details.slint:230
+msgctxt "WorkspaceSettingsDialog"
+msgid "Cancel"
+msgstr ""
+
+#: ui/pages/details.slint:235
+msgctxt "WorkspaceSettingsDialog"
+msgid "Save"
 msgstr ""
 
 #: ui/pages/home.slint:65
@@ -625,65 +568,42 @@ msgctxt "WorkspaceTile"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/home.slint:100
+#: ui/pages/home.slint:90
 msgctxt "HomePage"
 msgid "Workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:105
+#: ui/pages/home.slint:92
+msgctxt "HomePage"
+msgid "New workspace"
+msgstr ""
+
+#: ui/pages/home.slint:99
 msgctxt "HomePage"
 msgid "Capture"
 msgstr ""
 
-#: ui/pages/home.slint:112
+#: ui/pages/home.slint:106
 msgctxt "HomePage"
 msgid "Settings"
 msgstr ""
 
-#: ui/pages/home.slint:122
-msgctxt "HomePage"
-msgid "New workspace name"
-msgstr ""
-
-#: ui/pages/home.slint:127
-msgctxt "HomePage"
-msgid "Create"
-msgstr ""
-
-#: ui/pages/home.slint:137
+#: ui/pages/home.slint:114
 msgctxt "HomePage"
 msgid "Search workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:146
+#: ui/pages/home.slint:122
 msgctxt "HomePage"
 msgid "No workspaces yet"
 msgstr ""
 
-#: ui/pages/home.slint:148
-msgctxt "HomePage"
-msgid ""
-"Name a workspace above, or capture what is open on your desktop right now."
-msgstr ""
-
-#: ui/pages/home.slint:149
-msgctxt "HomePage"
-msgid ""
-"Name a workspace above, then add the links, files, folders, and programs it "
-"should open."
-msgstr ""
-
-#: ui/pages/home.slint:151
-msgctxt "HomePage"
-msgid "Capture open items"
-msgstr ""
-
-#: ui/pages/home.slint:165
+#: ui/pages/home.slint:131
 msgctxt "HomePage"
 msgid "No workspaces match"
 msgstr ""
 
-#: ui/pages/home.slint:168
+#: ui/pages/home.slint:133
 msgctxt "HomePage"
 msgid "Clear search"
 msgstr ""
@@ -713,105 +633,90 @@ msgctxt "LaunchPage"
 msgid "This workspace has no items yet"
 msgstr ""
 
-#: ui/pages/launch.slint:53
+#: ui/pages/launch.slint:52
 msgctxt "LaunchPage"
 msgid "Add items"
 msgstr ""
 
-#: ui/pages/launch.slint:89
+#: ui/pages/launch.slint:88
 msgctxt "LaunchPage"
 msgid "Launch {n} item"
 msgid_plural "Launch {n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/launch.slint:101
+#: ui/pages/launch.slint:100
 msgctxt "ReviewPage"
 msgid "Review before opening"
 msgstr ""
 
-#: ui/pages/launch.slint:102
+#: ui/pages/launch.slint:101
 msgctxt "ReviewPage"
 msgid ""
 "Unavailable items are skipped. Select any open items you want to open again."
 msgstr ""
 
-#: ui/pages/launch.slint:116
+#: ui/pages/launch.slint:115
 msgctxt "ReviewPage"
 msgid "Open {0} again"
 msgstr ""
 
-#: ui/pages/launch.slint:130
+#: ui/pages/launch.slint:129
 msgctxt "ReviewPage"
 msgid "Unavailable: {0}"
 msgstr ""
 
-#: ui/pages/launch.slint:139
+#: ui/pages/launch.slint:138
 msgctxt "ReviewPage"
 msgid "Continue opening"
 msgstr ""
 
-#: ui/pages/picker.slint:26
+#: ui/pages/picker.slint:27
 msgctxt "PickerItem"
 msgid "This item is already in the workspace."
 msgstr ""
 
-#: ui/pages/picker.slint:29
+#: ui/pages/picker.slint:30
 msgctxt "PickerItem"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/picker.slint:34
+#: ui/pages/picker.slint:35
 msgctxt "PickerItem"
 msgid "Add anyway"
 msgstr ""
 
-#: ui/pages/picker.slint:41
+#: ui/pages/picker.slint:42
 msgctxt "PickerItem"
 msgid "Add {0}"
 msgstr ""
 
 #: ui/pages/picker.slint:57
-msgctxt "PickerPage"
+msgctxt "CopyItemsDialog"
 msgid "Copy from other workspaces"
 msgstr ""
 
-#: ui/pages/picker.slint:58
-msgctxt "PickerPage"
-msgid "Add saved items to {0}."
-msgstr ""
-
 #: ui/pages/picker.slint:63
-msgctxt "PickerPage"
+msgctxt "CopyItemsDialog"
 msgid "Search by name, address, or workspace"
 msgstr ""
 
 #: ui/pages/picker.slint:73
-msgctxt "PickerPage"
+msgctxt "CopyItemsDialog"
 msgid "No other saved items"
 msgstr ""
 
 #: ui/pages/picker.slint:73
-msgctxt "PickerPage"
+msgctxt "CopyItemsDialog"
 msgid "No saved items match"
 msgstr ""
 
-#: ui/pages/picker.slint:74
-msgctxt "PickerPage"
-msgid "Items saved in your other workspaces appear here."
-msgstr ""
-
-#: ui/pages/picker.slint:74
-msgctxt "PickerPage"
-msgid "Try a shorter or different search."
-msgstr ""
-
-#: ui/pages/settings.slint:10
+#: ui/pages/settings.slint:8
 msgctxt "SettingsPage"
 msgid "Settings"
 msgstr ""
 
-#: ui/pages/settings.slint:11
+#: ui/pages/settings.slint:9
 msgctxt "SettingsPage"
 msgid "Changes apply right away."
 msgstr ""
@@ -821,94 +726,184 @@ msgctxt "SettingsPage"
 msgid "General"
 msgstr ""
 
-#: ui/pages/settings.slint:27 ui/pages/settings.slint:34
+#: ui/pages/settings.slint:27 ui/pages/settings.slint:40
 msgctxt "SettingsPage"
 msgid "Language"
 msgstr ""
 
-#: ui/pages/settings.slint:41
+#: ui/pages/settings.slint:48
 msgctxt "SettingsPage"
 msgid "Appearance"
 msgstr ""
 
-#: ui/pages/settings.slint:42
+#: ui/pages/settings.slint:49
 msgctxt "SettingsPage"
 msgid "System follows your desktop's light or dark setting."
 msgstr ""
 
-#: ui/pages/settings.slint:45
+#: ui/pages/settings.slint:52
 msgctxt "SettingsPage"
 msgid "Light"
 msgstr ""
 
-#: ui/pages/settings.slint:46
+#: ui/pages/settings.slint:53
 msgctxt "SettingsPage"
 msgid "Dark"
 msgstr ""
 
-#: ui/pages/settings.slint:47
+#: ui/pages/settings.slint:54
 msgctxt "SettingsPage"
 msgid "System"
 msgstr ""
 
-#: ui/pages/settings.slint:57
+#: ui/pages/settings.slint:64
 msgctxt "SettingsPage"
 msgid "Launching"
 msgstr ""
 
-#: ui/pages/settings.slint:61 ui/pages/settings.slint:65
+#: ui/pages/settings.slint:68 ui/pages/settings.slint:72
 msgctxt "SettingsPage"
 msgid "Check what is already open"
 msgstr ""
 
-#: ui/pages/settings.slint:62
+#: ui/pages/settings.slint:69
 msgctxt "SettingsPage"
 msgid "Before launching, list items that are already open so you can skip them."
 msgstr ""
 
-#: ui/pages/settings.slint:72
+#: ui/pages/settings.slint:79
 msgctxt "SettingsPage"
 msgid "Data"
 msgstr ""
 
-#: ui/pages/settings.slint:76
+#: ui/pages/settings.slint:83
 msgctxt "SettingsPage"
 msgid "Workspace data folder"
 msgstr ""
 
-#: ui/pages/settings.slint:80
+#: ui/pages/settings.slint:91
 msgctxt "SettingsPage"
 msgid "Open folder"
 msgstr ""
 
-#: ui/pages/settings.slint:89
+#: ui/pages/settings.slint:101
 msgctxt "SettingsPage"
 msgid "About"
 msgstr ""
 
-#: ui/pages/settings.slint:94
+#: ui/pages/settings.slint:106
 msgctxt "SettingsPage"
 msgid "Fast Workflows"
 msgstr ""
 
-#: ui/pages/settings.slint:103
+#: ui/pages/settings.slint:114
 msgctxt "SettingsPage"
 msgid "Source code"
 msgstr ""
 
-#: ui/pages/settings.slint:110
+#: ui/pages/settings.slint:120
 msgctxt "SettingsPage"
 msgid "Report a problem"
 msgstr ""
 
-#: ui/pages/settings.slint:117
+#: ui/pages/settings.slint:126
 msgctxt "SettingsPage"
 msgid "Release history"
 msgstr ""
 
-#: ui/pages/settings.slint:124
+#: ui/pages/settings.slint:132
 msgctxt "SettingsPage"
 msgid "License"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:67
+msgctxt "WorkspaceDialog"
+msgid "Close"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:86
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:101
+msgctxt "NewWorkspaceDialog"
+msgid "Name"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:103
+msgctxt "NewWorkspaceDialog"
+msgid "Workspace name"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:104
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace name"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:112
+msgctxt "NewWorkspaceDialog"
+msgid "Cancel"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:117
+msgctxt "NewWorkspaceDialog"
+msgid "Create"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:127
+msgctxt "AddResourceDialog"
+msgid "Address"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:127
+msgctxt "AddResourceDialog"
+msgid "Full path"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:128
+msgctxt "AddResourceDialog"
+msgid "Add {0}"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:151
+msgctxt "AddResourceDialog"
+msgid "Browse"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:159 ui/pages/workspace-dialogs.slint:161
+msgctxt "AddResourceDialog"
+msgid "Name (optional)"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:169
+msgctxt "AddResourceDialog"
+msgid "Cancel"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:175
+msgctxt "AddResourceDialog"
+msgid "Add"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:184
+msgctxt "AddItemMenu"
+msgid "Add item"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:211
+msgctxt "AddItemMenu"
+msgid "Installed apps"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:229
+msgctxt "AddItemMenu"
+msgid "Copy from workspace"
+msgstr ""
+
+#: ui/pages/workspace-dialogs.slint:241
+msgctxt "AddItemMenu"
+msgid "Add from open items"
 msgstr ""
 
 #: src/app.rs
@@ -1270,6 +1265,11 @@ msgctxt "Rust"
 msgid "Some browser tabs could not be read consistently."
 msgstr ""
 
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The settings path has no folder."
+msgstr ""
+
 #: src/settings_page.rs
 msgctxt "Rust"
 msgid "System default"
@@ -1343,268 +1343,4 @@ msgstr ""
 #: src/store.rs
 msgctxt "Rust"
 msgid "Cannot lock workspace store: {0}"
-msgstr ""
-
-#: ui/pages/apps.slint:11
-msgctxt "InstalledAppsDialog"
-msgid "Add apps"
-msgstr ""
-
-#: ui/pages/apps.slint:24
-msgctxt "InstalledAppsDialog"
-msgid "Search installed apps"
-msgstr ""
-
-#: ui/pages/apps.slint:34
-msgctxt "InstalledAppsDialog"
-msgid "Finding installed apps…"
-msgstr ""
-
-#: ui/pages/apps.slint:39
-msgctxt "InstalledAppsDialog"
-msgid "No installed apps were found"
-msgstr ""
-
-#: ui/pages/apps.slint:39
-msgctxt "InstalledAppsDialog"
-msgid "No apps match"
-msgstr ""
-
-#: ui/pages/apps.slint:66
-msgctxt "InstalledAppsDialog"
-msgid "{n} app selected"
-msgid_plural "{n} apps selected"
-msgstr[0] ""
-msgstr[1] ""
-
-#: ui/pages/apps.slint:71
-msgctxt "InstalledAppsDialog"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/apps.slint:76
-msgctxt "InstalledAppsDialog"
-msgid "Add {n} app"
-msgid_plural "Add {n} apps"
-msgstr[0] ""
-msgstr[1] ""
-
-#: ui/pages/categories.slint:87
-msgctxt "CategoriesDialog"
-msgid "Categories"
-msgstr ""
-
-#: ui/pages/categories.slint:101 ui/pages/categories.slint:102
-msgctxt "CategoriesDialog"
-msgid "New category name"
-msgstr ""
-
-#: ui/pages/categories.slint:107
-msgctxt "CategoriesDialog"
-msgid "Add"
-msgstr ""
-
-#: ui/pages/categories.slint:126
-msgctxt "CategoriesDialog"
-msgid "General"
-msgstr ""
-
-#: ui/pages/categories.slint:127
-msgctxt "CategoriesDialog"
-msgid "Default category"
-msgstr ""
-
-#: ui/pages/categories.slint:131
-msgctxt "CategoriesDialog"
-msgid "Selected"
-msgstr ""
-
-#: ui/pages/categories.slint:131
-msgctxt "CategoriesDialog"
-msgid "Choose"
-msgstr ""
-
-#: ui/pages/details.slint:30
-msgctxt "ResourceItem"
-msgid "Move {0} up"
-msgstr ""
-
-#: ui/pages/details.slint:36
-msgctxt "ResourceItem"
-msgid "Move {0} down"
-msgstr ""
-
-#: ui/pages/details.slint:127
-msgctxt "DetailsPage"
-msgid "Workspace settings"
-msgstr ""
-
-#: ui/pages/details.slint:174
-msgctxt "WorkspaceSettingsDialog"
-msgid "Workspace settings"
-msgstr ""
-
-#: ui/pages/details.slint:192
-msgctxt "WorkspaceSettingsDialog"
-msgid "Name"
-msgstr ""
-
-#: ui/pages/details.slint:195
-msgctxt "WorkspaceSettingsDialog"
-msgid "Workspace name"
-msgstr ""
-
-#: ui/pages/details.slint:199
-msgctxt "WorkspaceSettingsDialog"
-msgid "Category"
-msgstr ""
-
-#: ui/pages/details.slint:202
-msgctxt "WorkspaceSettingsDialog"
-msgid "General"
-msgstr ""
-
-#: ui/pages/details.slint:209
-msgctxt "WorkspaceSettingsDialog"
-msgid "Description"
-msgstr ""
-
-#: ui/pages/details.slint:212
-msgctxt "WorkspaceSettingsDialog"
-msgid "Optional"
-msgstr ""
-
-#: ui/pages/details.slint:213
-msgctxt "WorkspaceSettingsDialog"
-msgid "Workspace description"
-msgstr ""
-
-#: ui/pages/details.slint:220
-msgctxt "WorkspaceSettingsDialog"
-msgid "Delete workspace"
-msgstr ""
-
-#: ui/pages/details.slint:228
-msgctxt "WorkspaceSettingsDialog"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/details.slint:233
-msgctxt "WorkspaceSettingsDialog"
-msgid "Save"
-msgstr ""
-
-#: ui/pages/home.slint:95
-msgctxt "HomePage"
-msgid "New workspace"
-msgstr ""
-
-#: ui/pages/picker.slint:57
-msgctxt "CopyItemsDialog"
-msgid "Copy from other workspaces"
-msgstr ""
-
-#: ui/pages/picker.slint:63
-msgctxt "CopyItemsDialog"
-msgid "Search by name, address, or workspace"
-msgstr ""
-
-#: ui/pages/picker.slint:73
-msgctxt "CopyItemsDialog"
-msgid "No other saved items"
-msgstr ""
-
-#: ui/pages/picker.slint:73
-msgctxt "CopyItemsDialog"
-msgid "No saved items match"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:55
-msgctxt "WorkspaceDialog"
-msgid "Close"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:74
-msgctxt "NewWorkspaceDialog"
-msgid "New workspace"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:89
-msgctxt "NewWorkspaceDialog"
-msgid "Name"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:91
-msgctxt "NewWorkspaceDialog"
-msgid "Workspace name"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:92
-msgctxt "NewWorkspaceDialog"
-msgid "New workspace name"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:100
-msgctxt "NewWorkspaceDialog"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:105
-msgctxt "NewWorkspaceDialog"
-msgid "Create"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:115
-msgctxt "AddResourceDialog"
-msgid "Address"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:115
-msgctxt "AddResourceDialog"
-msgid "Full path"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:116
-msgctxt "AddResourceDialog"
-msgid "Add {0}"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:139
-msgctxt "AddResourceDialog"
-msgid "Browse"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:147 ui/pages/workspace-dialogs.slint:149
-msgctxt "AddResourceDialog"
-msgid "Name (optional)"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:157
-msgctxt "AddResourceDialog"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:163
-msgctxt "AddResourceDialog"
-msgid "Add"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:172
-msgctxt "AddItemMenu"
-msgid "Add item"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:199
-msgctxt "AddItemMenu"
-msgid "Installed apps"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:217
-msgctxt "AddItemMenu"
-msgid "Copy from workspace"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:229
-msgctxt "AddItemMenu"
-msgid "Add from open items"
 msgstr ""

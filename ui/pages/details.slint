@@ -136,7 +136,7 @@ export component DetailsPage inherits VerticalLayout {
             enabled: !App.busy && App.resources.length > 0;
             clicked => {
                 App.reset-launch-choices();
-                App.launch-panel = true;
+                App.launch-resources(-1);
             }
         }
     }
@@ -213,7 +213,7 @@ export component WorkspaceSettingsDialog inherits WorkspaceDialog {
                 }
             }
         }
-        HorizontalLayout {
+        Row {
             spacing: Theme.space-2;
             Action {
                 text: @tr("Delete workspace");

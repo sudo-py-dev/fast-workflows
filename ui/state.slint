@@ -136,10 +136,11 @@ export global App {
         details = true;
     }
 
+    // Opens every item in the workspace. There is no extra confirmation screen.
     public function open-launch(index: int) {
         select-workspace(index);
         reset-launch-choices();
-        launch-panel = true;
+        launch-resources(-1);
     }
 
     public function open-capture() {

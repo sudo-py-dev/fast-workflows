@@ -2,7 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { DialogListRow, WorkspaceDialog } from "workspace-dialogs.slint";
-import { Action, Caption, Card, EmptyState, Icons, ItemIcon, ItemText, SearchField, Spacer, TickBox } from "../components.slint";
+import { Action, Caption, Card, EmptyState, Icons, ItemIcon, ItemText, SearchField, Spacer, TickBox, Row } from "../components.slint";
 
 // Pick installed applications by name and add them to the workspace in one step.
 export component InstalledAppsDialog inherits WorkspaceDialog {
@@ -59,7 +59,7 @@ export component InstalledAppsDialog inherits WorkspaceDialog {
         }
     }
 
-    HorizontalLayout {
+    Row {
         spacing: Theme.space-2;
         Caption {
             text: @tr("{n} app selected" | "{n} apps selected" % App.installed-count);

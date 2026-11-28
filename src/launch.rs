@@ -1,7 +1,7 @@
 use crate::i18n::tr;
 use crate::store::{Item, Kind, Launch, Result};
 use std::path::Path;
-use std::process::Command;
+use std::process::{Command, Stdio};
 use url::Url;
 
 const SHELL_EXTENSIONS: &[&str] = &[
@@ -194,6 +194,9 @@ pub fn launch(item: &Item, preference: Option<&Launch>) -> Result<()> {
     if let Some(program) = preflight(item, preference)? {
         if is_app_bundle(program) {
             let result = Command::new("/usr/bin/open")
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
                 .arg("-a")
                 .arg(program)
                 .arg(&item.target)
@@ -227,7 +230,25 @@ pub fn validate_handler(program: &str) -> Result<()> {
     Ok(())
 }
 
+/// Starts a program independently of Start-app: its output does not reach this app's
+/// terminal, and it keeps running when that terminal closes or is interrupted.
 fn start(command: &mut Command) -> Result<()> {
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        // A new process group, so Ctrl+C in the launching terminal does not reach it.
+        command.process_group(0);
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
+        command.creation_flags(CREATE_NEW_PROCESS_GROUP);
+    }
     let child = command.spawn()?;
     #[cfg(unix)]
     {
@@ -245,6 +266,30 @@ fn start(command: &mut Command) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn started_programs_do_not_write_to_this_terminal() {
+        let dir = tempfile::tempdir().unwrap();
+        let report = dir.path().join("fd");
+        // The child reports where its output goes and which process group it leads.
+        let script = format!(
+            "out=$(readlink /proc/$$/fd/1); err=$(readlink /proc/$$/fd/2); \
+             leader=$(($$ == $(ps -o pgid= -p $$))); \
+             printf '%s\\n%s\\n%s\\n' \"$out\" \"$err\" \"$leader\" > {0}",
+            report.display()
+        );
+        start(Command::new("/bin/sh").args(["-c", &script])).unwrap();
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        let text = loop {
+            let text = std::fs::read_to_string(&report).unwrap_or_default();
+            if text.lines().count() == 3 || std::time::Instant::now() > deadline {
+                break text;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        };
+        assert_eq!(text.lines().collect::<Vec<_>>(), ["/dev/null", "/dev/null", "1"]);
+    }
 
     #[test]
     fn enforces_explicit_urls_and_paths() {

@@ -1,6 +1,6 @@
 import { App } from "../state.slint";
 import { Theme } from "../theme.slint";
-import { Action, Caption, Card, Field, IconAction, Icons, Kinds, SectionTitle, Spacer, TextField } from "../components.slint";
+import { Action, Caption, Card, Field, IconAction, Icons, Kinds, SectionTitle, Spacer, TextField, Row } from "../components.slint";
 
 export component WorkspaceDialog inherits Rectangle {
     in property <string> title;
@@ -46,7 +46,7 @@ export component WorkspaceDialog inherits Rectangle {
             accessible-role: groupbox;
             accessible-label: root.title;
 
-            HorizontalLayout {
+            Row {
                 spacing: Theme.space-2;
                 VerticalLayout {
                     horizontal-stretch: 1;
@@ -105,7 +105,7 @@ export component NewWorkspaceDialog inherits WorkspaceDialog {
             accepted => { root.create(); }
         }
     }
-    HorizontalLayout {
+    Row {
         spacing: Theme.space-2;
         Spacer { }
         Action {
@@ -138,7 +138,7 @@ export component AddResourceDialog inherits WorkspaceDialog {
 
     Field {
         label: root.target-label;
-        HorizontalLayout {
+        Row {
             spacing: Theme.space-2;
             target := TextField {
                 text <=> App.draft-target;
@@ -162,7 +162,7 @@ export component AddResourceDialog inherits WorkspaceDialog {
             accepted => { root.add(); }
         }
     }
-    HorizontalLayout {
+    Row {
         spacing: Theme.space-2;
         Spacer { }
         Action {
@@ -262,7 +262,7 @@ export component DialogListRow inherits Rectangle {
 
     hover := TouchArea { }
 
-    HorizontalLayout {
+    Row {
         padding-left: Theme.space-2;
         padding-right: Theme.space-2;
         spacing: Theme.space-3;

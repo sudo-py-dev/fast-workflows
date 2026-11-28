@@ -1,8 +1,8 @@
-import { ComboBox, ListView } from "std-widgets.slint";
+import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { CaptureRow } from "../types.slint";
-import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField, TickBox } from "../components.slint";
+import { Action, ChoiceMenu, Caption, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField, TickBox } from "../components.slint";
 
 component StagedItem inherits VerticalLayout {
     in property <CaptureRow> data;
@@ -121,12 +121,12 @@ component SaveCard inherits Card {
 
     Field {
         label: App.details ? @tr("Workspace") : @tr("Save to");
-        ComboBox {
-            model: App.workspace-names;
+        ChoiceMenu {
+            choices: App.workspace-names;
             current-index: App.selected;
             enabled: !App.details && !App.busy && App.workspace-names.length > 0;
-            accessible-label: @tr("Workspace to save to");
-            selected => { App.select-workspace(self.current-index); }
+            field-label: @tr("Workspace to save to");
+            selected(index) => { App.select-workspace(index); }
         }
     }
     if !App.details: Field {

@@ -151,8 +151,8 @@ msgstr "נסו חיפוש קצר יותר או שונה."
 msgctxt "AppsPage"
 msgid "{n} app selected"
 msgid_plural "{n} apps selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "נבחר יישום אחד"
+msgstr[1] "נבחרו {n} יישומים"
 
 #: ui/pages/apps.slint:70
 msgctxt "AppsPage"
@@ -163,8 +163,8 @@ msgstr "ביטול"
 msgctxt "AppsPage"
 msgid "Add {n} app"
 msgid_plural "Add {n} apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "הוספת יישום אחד"
+msgstr[1] "הוספת {n} יישומים"
 
 #: ui/pages/capture.slint:26
 msgctxt "StagedItem"
@@ -1025,8 +1025,8 @@ msgstr "הפריט כבר לא קיים."
 msgctxt "Rust"
 msgid "Added {n} app."
 msgid_plural "Added {n} apps."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "נוסף יישום אחד."
+msgstr[1] "נוספו {n} יישומים."
 
 #: src/apps_page.rs
 msgctxt "Rust"
@@ -1374,8 +1374,8 @@ msgstr "אין יישומים תואמים"
 msgctxt "InstalledAppsDialog"
 msgid "{n} app selected"
 msgid_plural "{n} apps selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "נבחר יישום אחד"
+msgstr[1] "נבחרו {n} יישומים"
 
 #: ui/pages/apps.slint:71
 msgctxt "InstalledAppsDialog"
@@ -1386,8 +1386,8 @@ msgstr "ביטול"
 msgctxt "InstalledAppsDialog"
 msgid "Add {n} app"
 msgid_plural "Add {n} apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "הוספת יישום אחד"
+msgstr[1] "הוספת {n} יישומים"
 
 #: ui/pages/categories.slint:87
 msgctxt "CategoriesDialog"
@@ -1608,3 +1608,8 @@ msgstr "העתקה מסביבת עבודה"
 msgctxt "AddItemMenu"
 msgid "Add from open items"
 msgstr "הוסף ממה שפתוח"
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The settings path has no folder."
+msgstr "לא נמצאה תיקייה עבור קובץ ההגדרות."
