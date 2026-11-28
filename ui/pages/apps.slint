@@ -1,0 +1,82 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { DialogListRow, WorkspaceDialog } from "workspace-dialogs.slint";
+import { Action, Caption, Card, EmptyState, Icons, ItemIcon, ItemText, SearchField, Spacer, TickBox } from "../components.slint";
+
+// Pick installed applications by name and add them to the workspace in one step.
+export component InstalledAppsDialog inherits WorkspaceDialog {
+    panel-width: 640px;
+    panel-height: 488px;
+    title: @tr("Add apps");
+    dismissed => { App.apps = false; }
+    focus-content => { search.focus(); }
+
+    function add() {
+        if App.add-installed() {
+            App.apps = false;
+        }
+    }
+
+    search := SearchField {
+        horizontal-stretch: 0;
+        text <=> App.installed-query;
+        placeholder: @tr("Search installed apps");
+        edited(text) => { App.filter-installed(text); }
+    }
+
+    Card {
+        vertical-stretch: 1;
+        pad: Theme.space-2;
+        if App.installed-loading: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.apps;
+            title: @tr("Finding installed apps…");
+        }
+        if !App.installed-loading && App.installed-rows.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.search;
+            title: App.installed-query == "" ? @tr("No installed apps were found") : @tr("No apps match");
+        }
+        if !App.installed-loading && App.installed-rows.length > 0: ListView {
+            vertical-stretch: 1;
+            for row[index] in App.installed-rows: DialogListRow {
+                last: index == App.installed-rows.length - 1;
+                TickBox {
+                    checked: row.checked;
+                    label: row.name;
+                    toggled(on) => { App.toggle-installed(index, on); }
+                }
+                ItemIcon {
+                    kind: row.kind-index;
+                    icon: row.icon;
+                }
+                ItemText {
+                    name: row.name;
+                    target: row.target;
+                }
+            }
+        }
+    }
+
+    HorizontalLayout {
+        spacing: Theme.space-2;
+        Caption {
+            text: @tr("{n} app selected" | "{n} apps selected" % App.installed-count);
+            font-size: Theme.font-body;
+        }
+        Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            clicked => { App.apps = false; }
+        }
+        Action {
+            text: @tr("Add {n} app" | "Add {n} apps" % App.installed-count);
+            icon: Icons.plus;
+            primary: true;
+            enabled: App.installed-count > 0 && !App.busy;
+            clicked => { root.add(); }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+bin/
+obj/
+__pycache__/
+*.pyc
+
+# Local test evidence, never product source
+**/TestResults/
+
+/target/
+
+/dist/

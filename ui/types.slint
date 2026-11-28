@@ -1,0 +1,74 @@
+
+// `kind-index` is the item kind: 0 link, 1 file, 2 folder, 3 program. `icon` is the
+// real application or file icon when one was found, and empty otherwise.
+
+export struct ResourceRow {
+    kind-index: int,
+    icon: image,
+    name: string,
+    target: string,
+    checked: bool,
+    description: string,
+    handler: string,
+    handler-available: bool,
+}
+
+// An installed application in the apps picker.
+export struct AppRow {
+    kind-index: int,
+    icon: image,
+    name: string,
+    target: string,
+    checked: bool,
+}
+
+export struct LaunchResultRow {
+    ok: bool,
+    name: string,
+    target: string,
+    message: string,
+}
+
+export struct OpenProgramRow {
+    kind-index: int,
+    icon: image,
+    blocked: bool,
+    detail: string,
+    index: int,
+    name: string,
+    target: string,
+    checked: bool,
+}
+
+export struct CaptureRow {
+    description: string,
+    kind-index: int,
+    icon: image,
+    name: string,
+    target: string,
+}
+
+export struct PickerRow {
+    kind-index: int,
+    icon: image,
+    workspace-index: int,
+    member-index: int,
+    workspace: string,
+    name: string,
+    target: string,
+    duplicate: bool,
+}
+
+export struct WorkspaceCard {
+    // Position in the full list, which stays correct while the list is filtered.
+    index: int,
+    item-count: int,
+    accent: color,
+    // Readable text color on the accent, and the initial shown when there is no artwork.
+    ink: color,
+    monogram: string,
+    artwork: image,
+    name: string,
+    category: string,
+    last-opened: string,
+}

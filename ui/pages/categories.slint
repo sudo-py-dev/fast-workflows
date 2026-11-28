@@ -1,0 +1,147 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { DialogListRow, WorkspaceDialog } from "workspace-dialogs.slint";
+import { Action, Card, IconAction, IconTile, Icons, ItemText, TextField } from "../components.slint";
+
+component CategoryItem inherits DialogListRow {
+    in property <string> name;
+    property <bool> renaming;
+    property <bool> deleting;
+    property <string> draft: root.name;
+    property <bool> current: App.draft-category == root.name;
+
+    function choose() {
+        App.draft-category = root.name;
+        App.categories = false;
+    }
+
+    IconTile {
+        icon: root.current ? Icons.check : Icons.tag;
+    }
+    if !root.renaming: ItemText {
+        name: root.name;
+        target: root.deleting ? @tr("Its workspaces will move to General.") : "";
+        target-is-path: false;
+    }
+    if root.renaming: TextField {
+        text: root.name;
+        label: @tr("New name for {0}", root.name);
+        edited(text) => { root.draft = text; }
+        accepted => {
+            if App.manage-category(root.name, root.draft, false) {
+                root.renaming = false;
+            }
+        }
+    }
+
+    if !root.renaming && !root.deleting: Action {
+        text: root.current ? @tr("Selected") : @tr("Choose");
+        primary: root.current;
+        clicked => { root.choose(); }
+    }
+    if !root.renaming && !root.deleting: IconAction {
+        icon: Icons.edit;
+        label: @tr("Rename {0}", root.name);
+        enabled: !App.busy;
+        clicked => {
+            root.draft = root.name;
+            root.renaming = true;
+        }
+    }
+    if !root.renaming && !root.deleting: IconAction {
+        icon: Icons.trash;
+        label: @tr("Delete {0}", root.name);
+        danger: true;
+        enabled: !App.busy;
+        clicked => { root.deleting = true; }
+    }
+    if root.renaming || root.deleting: Action {
+        text: @tr("Cancel");
+        quiet: true;
+        clicked => {
+            root.renaming = false;
+            root.deleting = false;
+        }
+    }
+    if root.renaming: Action {
+        text: @tr("Save name");
+        primary: true;
+        enabled: !App.busy;
+        clicked => {
+            if App.manage-category(root.name, root.draft, false) {
+                root.renaming = false;
+            }
+        }
+    }
+    if root.deleting: Action {
+        text: @tr("Delete category");
+        danger: true;
+        enabled: !App.busy;
+        clicked => { App.manage-category(root.name, "", true); }
+    }
+}
+
+export component CategoriesDialog inherits WorkspaceDialog {
+    panel-width: 560px;
+    title: @tr("Categories");
+    panel-height: 396px;
+    dismissed => { App.categories = false; }
+    focus-content => { new-category.focus(); }
+
+    function add() {
+        if App.manage-category("", new-category.text, false) {
+            new-category.text = "";
+        }
+    }
+
+    HorizontalLayout {
+        spacing: Theme.space-2;
+        new-category := TextField {
+            placeholder: @tr("New category name");
+            label: @tr("New category name");
+            enabled: !App.busy;
+            accepted => { root.add(); }
+        }
+        Action {
+            text: @tr("Add");
+            icon: Icons.plus;
+            enabled: !App.busy && new-category.text != "";
+            clicked => { root.add(); }
+        }
+    }
+
+    Card {
+        height: 240px;
+        pad: Theme.space-2;
+        gap: 0;
+        HorizontalLayout {
+            padding: Theme.space-2;
+            spacing: Theme.space-3;
+            height: Theme.control + 2 * Theme.space-2;
+            IconTile {
+                icon: App.draft-category == "" ? Icons.check : Icons.tag;
+            }
+            ItemText {
+                name: @tr("General");
+                target: @tr("Default category");
+                target-is-path: false;
+            }
+            Action {
+                text: App.draft-category == "" ? @tr("Selected") : @tr("Choose");
+                primary: App.draft-category == "";
+                clicked => {
+                    App.draft-category = "";
+                    App.categories = false;
+                }
+            }
+        }
+        ListView {
+            vertical-stretch: 1;
+            for category[index] in App.custom-categories: CategoryItem {
+                name: category;
+                last: index == App.custom-categories.length - 1;
+            }
+        }
+    }
+}

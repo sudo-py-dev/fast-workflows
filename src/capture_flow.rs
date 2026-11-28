@@ -1,0 +1,203 @@
+use crate::app::{
+    AppState, Session, Tone, background, model, name, optional_description, selected,
+};
+use crate::i18n::{tr, trn};
+use crate::store::Kind;
+use crate::{CaptureRow, MainWindow, launch};
+use crate::{icons, platform};
+use slint::{ComponentHandle, Image, Model, ModelRc};
+use std::{cell::RefCell, rc::Rc};
+
+pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
+    let weak = ui.as_weak();
+    ui.app().on_stage_capture(move |index| {
+        let Some(ui) = weak.upgrade() else { return };
+        let Ok(index) = usize::try_from(index) else {
+            return;
+        };
+        let Some(item) = ui.app().get_capture_rows().row_data(index) else {
+            return;
+        };
+        let staged = ui.app().get_staged_capture();
+        if staged
+            .iter()
+            .any(|row| row.kind_index == item.kind_index && row.target == item.target)
+        {
+            ui.notify(Tone::Info, tr!("This item is already staged."));
+            return;
+        }
+        ui.app()
+            .set_staged_capture(model(staged.iter().chain(std::iter::once(item)).collect()));
+        ui.notify(Tone::Info, "");
+    });
+
+    let weak = ui.as_weak();
+    ui.app().on_unstage_capture(move |index| {
+        let Some(ui) = weak.upgrade() else { return };
+        ui.app().set_staged_capture(model(
+            ui.app()
+                .get_staged_capture()
+                .iter()
+                .enumerate()
+                .filter_map(|(position, row)| {
+                    (usize::try_from(index) != Ok(position)).then_some(row)
+                })
+                .collect(),
+        ));
+    });
+
+    let weak = ui.as_weak();
+    ui.app()
+        .on_edit_staged_capture(move |index, input, description| {
+            let Some(ui) = weak.upgrade() else {
+                return false;
+            };
+            let Ok(index) = usize::try_from(index) else {
+                return false;
+            };
+            let staged = ui.app().get_staged_capture();
+            let Some(mut row) = staged.row_data(index) else {
+                return false;
+            };
+            match name(&input).and_then(|name| {
+                optional_description(&description).map(|description| (name, description))
+            }) {
+                Ok((name, description)) => {
+                    row.name = name.into();
+                    row.description = description.unwrap_or_default().into();
+                    staged.set_row_data(index, row);
+                    true
+                }
+                Err(error) => {
+                    ui.notify(Tone::Error, error.to_string());
+                    false
+                }
+            }
+        });
+
+    let weak = ui.as_weak();
+    let session = state.clone();
+    ui.app()
+        .on_save_capture(move |allow_duplicates, new_workspace| {
+            let Some(ui) = weak.upgrade() else {
+                return false;
+            };
+            let staged = ui.app().get_staged_capture();
+            let mut state = session.borrow_mut();
+            let mut skipped = 0;
+            let saved = state.change(&ui, &tr!("Captured items saved."), |draft, current| {
+                let workspace = if new_workspace.trim().is_empty() {
+                    selected(current)?
+                } else {
+                    draft.create_workspace(name(&new_workspace)?)
+                };
+                let mut added = 0;
+                for row in staged.iter() {
+                    let kind = Kind::from_index(row.kind_index)
+                        .ok_or_else(|| tr!("Unknown captured item type."))?;
+                    let duplicate = draft.workspaces[workspace].items.iter().any(|member| {
+                        let item = &draft.items[&member.item_id];
+                        item.kind == kind && item.target == row.target.as_str()
+                    });
+                    if duplicate && !allow_duplicates {
+                        skipped += 1;
+                        continue;
+                    }
+                    launch::validate_target(kind, &row.target)?;
+                    draft
+                        .add_item(workspace, kind, &name(&row.name)?, &row.target)
+                        .description = optional_description(&row.description)?;
+                    added += 1;
+                }
+                if added == 0 {
+                    return Err(tr!(
+                        "No new items to save. Choose more items or allow duplicates."
+                    )
+                    .into());
+                }
+                Ok(Some(workspace))
+            });
+            if saved {
+                ui.app().set_staged_capture(ModelRc::default());
+                if skipped > 0 {
+                    ui.notify(
+                        Tone::Success,
+                        trn!(
+                            "Captured items saved. Skipped {n} duplicate.",
+                            "Captured items saved. Skipped {n} duplicates.",
+                            skipped
+                        ),
+                    );
+                }
+            }
+            saved
+        });
+
+    let app = ui.app();
+    app.set_capture_supported(true);
+    app.set_file_picker_supported(true);
+    app.set_all_tabs_scan_supported(cfg!(windows));
+
+    let weak = ui.as_weak();
+    app.on_scan_resources(move |all_tabs| {
+        let Some(ui) = weak.upgrade() else { return };
+        let app = ui.app();
+        if app.get_busy() {
+            return;
+        }
+        app.set_busy(true);
+        ui.notify(Tone::Info, tr!("Looking for open items…"));
+        let started = background(
+            &ui,
+            "capture-scan",
+            move || platform::scan(all_tabs),
+            |ui, scan| {
+                let app = ui.app();
+                app.set_busy(false);
+                app.set_capture_rows(model(
+                    scan.found
+                        .into_iter()
+                        .map(|found| CaptureRow {
+                            kind_index: found.kind.index(),
+                            name: found.name.into(),
+                            target: found.target.into(),
+                            description: "".into(),
+                            icon: Image::default(),
+                        })
+                        .collect(),
+                ));
+                if scan.notes.is_empty() {
+                    ui.notify(Tone::Info, "");
+                } else {
+                    ui.notify(Tone::Error, scan.notes.join(" · "));
+                }
+                icons::fill(&ui);
+            },
+        );
+        if let Err(error) = started {
+            app.set_busy(false);
+            ui.notify(Tone::Error, tr!("Could not start capture: {0}", error));
+        }
+    });
+
+    let weak = ui.as_weak();
+    app.on_pick_path(move |purpose| {
+        let Some(ui) = weak.upgrade() else { return };
+        if ui.app().get_busy() {
+            return;
+        }
+        ui.app().set_busy(true);
+        platform::pick_path(&ui, purpose == 2, move |ui, result| {
+            let app = ui.app();
+            app.set_busy(false);
+            match result {
+                Ok(Some(path)) => app.invoke_accept_picked_path(purpose, path.into()),
+                Ok(None) => {}
+                Err(error) => ui.notify(
+                    Tone::Error,
+                    tr!("Could not open the file picker: {0}", error),
+                ),
+            }
+        });
+    });
+}

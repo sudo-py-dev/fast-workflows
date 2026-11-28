@@ -1,0 +1,1715 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-11-28 18:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/components.slint:52
+msgctxt "Kinds"
+msgid "Link"
+msgstr "קישור"
+
+#: ui/components.slint:54
+msgctxt "Kinds"
+msgid "File"
+msgstr "קובץ"
+
+#: ui/components.slint:56
+msgctxt "Kinds"
+msgid "Folder"
+msgstr "תיקייה"
+
+#: ui/components.slint:58
+msgctxt "Kinds"
+msgid "Program"
+msgstr "תוכנה"
+
+#: ui/components.slint:476
+msgctxt "SearchField"
+msgid "Clear search"
+msgstr "נקה חיפוש"
+
+#: ui/components.slint:588
+msgctxt "PageHeader"
+msgid "Back"
+msgstr "חזרה"
+
+#: ui/components.slint:1002 ui/components.slint:1044
+msgctxt "StatusBar"
+msgid "Dismiss"
+msgstr "סגירה"
+
+#: ui/components.slint:1010 ui/components.slint:1036
+msgctxt "StatusBar"
+msgid "Hide details"
+msgstr "הסתר פרטים"
+
+#: ui/components.slint:1010 ui/components.slint:1036
+msgctxt "StatusBar"
+msgid "Details"
+msgstr "פרטים"
+
+#: ui/components.slint:1020
+msgctxt "StatusBar"
+msgid "Working…"
+msgstr "עובד…"
+
+#: ui/components.slint:1237
+msgctxt "ConfirmDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/main.slint:17
+msgctxt "MainWindow"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+#: ui/main.slint:86
+msgctxt "MainWindow"
+msgid "Delete workspace?"
+msgstr "למחוק את הסביבה?"
+
+#: ui/main.slint:87
+msgctxt "MainWindow"
+msgid "“{0}” and its item list will be deleted. This cannot be undone."
+msgstr "הסביבה „{0}” ורשימת הפריטים שלה יימחקו. אי אפשר לבטל את הפעולה."
+
+#: ui/main.slint:88
+msgctxt "MainWindow"
+msgid "Delete"
+msgstr "מחק"
+
+#: ui/main.slint:101
+msgctxt "MainWindow"
+msgid "Save your changes?"
+msgstr "לשמור את השינויים?"
+
+#: ui/main.slint:102
+msgctxt "MainWindow"
+msgid "Your changes to “{0}” have not been saved."
+msgstr "השינויים בסביבה „{0}” עדיין לא נשמרו."
+
+#: ui/main.slint:103
+msgctxt "MainWindow"
+msgid "Keep editing"
+msgstr "המשך לערוך"
+
+#: ui/main.slint:104
+msgctxt "MainWindow"
+msgid "Discard"
+msgstr "בטל שינויים"
+
+#: ui/main.slint:105
+msgctxt "MainWindow"
+msgid "Save"
+msgstr "שמור"
+
+#: ui/pages/apps.slint:17
+msgctxt "AppsPage"
+msgid "Add apps"
+msgstr "הוספת יישומים"
+
+#: ui/pages/apps.slint:18
+msgctxt "AppsPage"
+msgid "Choose installed apps to open with {0}."
+msgstr "בחרו יישומים מותקנים שייפתחו עם {0}."
+
+#: ui/pages/apps.slint:24
+msgctxt "AppsPage"
+msgid "Search installed apps"
+msgstr "חיפוש ביישומים המותקנים"
+
+#: ui/pages/apps.slint:34
+msgctxt "AppsPage"
+msgid "Finding installed apps…"
+msgstr "מחפש יישומים מותקנים…"
+
+#: ui/pages/apps.slint:39
+msgctxt "AppsPage"
+msgid "No installed apps were found"
+msgstr "לא נמצאו יישומים מותקנים"
+
+#: ui/pages/apps.slint:39
+msgctxt "AppsPage"
+msgid "No apps match"
+msgstr "אין יישומים תואמים"
+
+#: ui/pages/apps.slint:40
+msgctxt "AppsPage"
+msgid "Try a shorter or different search."
+msgstr "נסו חיפוש קצר יותר או שונה."
+
+#: ui/pages/apps.slint:65
+msgctxt "AppsPage"
+msgid "{n} app selected"
+msgid_plural "{n} apps selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/pages/apps.slint:70
+msgctxt "AppsPage"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/apps.slint:75
+msgctxt "AppsPage"
+msgid "Add {n} app"
+msgid_plural "Add {n} apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ui/pages/capture.slint:26
+msgctxt "StagedItem"
+msgid "Close editor"
+msgstr "סגירת העורך"
+
+#: ui/pages/capture.slint:26
+msgctxt "StagedItem"
+msgid "Edit {0}"
+msgstr "עריכת {0}"
+
+#: ui/pages/capture.slint:32
+msgctxt "StagedItem"
+msgid "Remove {0}"
+msgstr "הסר את {0}"
+
+#: ui/pages/capture.slint:41
+msgctxt "StagedItem"
+msgid "Name"
+msgstr "שם"
+
+#: ui/pages/capture.slint:44
+msgctxt "StagedItem"
+msgid "Item name"
+msgstr "שם הפריט"
+
+#: ui/pages/capture.slint:48
+msgctxt "StagedItem"
+msgid "Description"
+msgstr "תיאור"
+
+#: ui/pages/capture.slint:51
+msgctxt "StagedItem"
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: ui/pages/capture.slint:52
+msgctxt "StagedItem"
+msgid "Item description"
+msgstr "תיאור הפריט"
+
+#: ui/pages/capture.slint:58
+msgctxt "StagedItem"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/capture.slint:63
+msgctxt "StagedItem"
+msgid "Save"
+msgstr "שמור"
+
+#: ui/pages/capture.slint:80
+msgctxt "FoundCard"
+msgid "Found"
+msgstr "נמצאו"
+
+#: ui/pages/capture.slint:80
+msgctxt "FoundCard"
+msgid "Found ({0})"
+msgstr "נמצאו ({0})"
+
+#: ui/pages/capture.slint:85
+msgctxt "FoundCard"
+msgid "Looking for open items…"
+msgstr "מחפש פריטים פתוחים…"
+
+#: ui/pages/capture.slint:90
+msgctxt "FoundCard"
+msgid "Nothing open was found"
+msgstr "לא נמצא שום דבר פתוח"
+
+#: ui/pages/capture.slint:91
+msgctxt "FoundCard"
+msgid "Open the apps and folders you want, then scan again."
+msgstr "פתחו את היישומים והתיקיות הרצויים, ואז סרקו שוב."
+
+#: ui/pages/capture.slint:107
+msgctxt "FoundCard"
+msgid "Add {0}"
+msgstr "הוסף את {0}"
+
+#: ui/pages/capture.slint:119
+msgctxt "SaveCard"
+msgid "To save ({0})"
+msgstr "לשמירה ({0})"
+
+#: ui/pages/capture.slint:123
+msgctxt "SaveCard"
+msgid "Workspace"
+msgstr "סביבה"
+
+#: ui/pages/capture.slint:123
+msgctxt "SaveCard"
+msgid "Save to"
+msgstr "שמירה אל"
+
+#: ui/pages/capture.slint:128
+msgctxt "SaveCard"
+msgid "Workspace to save to"
+msgstr "הסביבה לשמירה"
+
+#: ui/pages/capture.slint:133
+msgctxt "SaveCard"
+msgid "Or a new workspace"
+msgstr "או סביבה חדשה"
+
+#: ui/pages/capture.slint:135
+msgctxt "SaveCard"
+msgid "New workspace name"
+msgstr "שם סביבה חדשה"
+
+#: ui/pages/capture.slint:144
+msgctxt "SaveCard"
+msgid "Nothing selected"
+msgstr "לא נבחר דבר"
+
+#: ui/pages/capture.slint:145
+msgctxt "SaveCard"
+msgid "Add found items to save them to the workspace."
+msgstr "הוסיפו פריטים שנמצאו כדי לשמור אותם בסביבה."
+
+#: ui/pages/capture.slint:159
+msgctxt "SaveCard"
+msgid "Also add items already in the workspace"
+msgstr "הוסף גם פריטים שכבר נמצאים בסביבה"
+
+#: ui/pages/capture.slint:163
+msgctxt "SaveCard"
+msgid "Save {n} item"
+msgid_plural "Save {n} items"
+msgstr[0] "שמור פריט אחד"
+msgstr[1] "שמור {n} פריטים"
+
+#: ui/pages/capture.slint:180
+msgctxt "CapturePage"
+msgid "Capture open items"
+msgstr "לכידת פריטים פתוחים"
+
+#: ui/pages/capture.slint:186
+msgctxt "CapturePage"
+msgid "Scan again"
+msgstr "סרוק שוב"
+
+#: ui/pages/capture.slint:191
+msgctxt "CapturePage"
+msgid "Scan all browser tabs"
+msgstr "סרוק את כל לשוניות הדפדפן"
+
+#: ui/pages/capture.slint:199
+msgctxt "CapturePage"
+msgid ""
+"Scanning all tabs briefly switches between the tabs in each browser window."
+msgstr "סריקת כל הלשוניות עוברת לרגע בין הלשוניות בכל חלון דפדפן."
+
+#: ui/pages/categories.slint:23
+msgctxt "CategoryItem"
+msgid "Its workspaces will move to General."
+msgstr "הסביבות שלה יעברו לקטגוריה „כללי”."
+
+#: ui/pages/categories.slint:28
+msgctxt "CategoryItem"
+msgid "New name for {0}"
+msgstr "שם חדש עבור {0}"
+
+#: ui/pages/categories.slint:38
+msgctxt "CategoryItem"
+msgid "Selected"
+msgstr "נבחרה"
+
+#: ui/pages/categories.slint:38
+msgctxt "CategoryItem"
+msgid "Choose"
+msgstr "בחר"
+
+#: ui/pages/categories.slint:44
+msgctxt "CategoryItem"
+msgid "Rename {0}"
+msgstr "שינוי שם של {0}"
+
+#: ui/pages/categories.slint:53
+msgctxt "CategoryItem"
+msgid "Delete {0}"
+msgstr "מחיקת {0}"
+
+#: ui/pages/categories.slint:59
+msgctxt "CategoryItem"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/categories.slint:67
+msgctxt "CategoryItem"
+msgid "Save name"
+msgstr "שמור שם"
+
+#: ui/pages/categories.slint:77
+msgctxt "CategoryItem"
+msgid "Delete category"
+msgstr "מחק קטגוריה"
+
+#: ui/pages/categories.slint:94
+msgctxt "CategoriesPage"
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: ui/pages/categories.slint:95
+msgctxt "CategoriesPage"
+msgid "Choose a category for {0}."
+msgstr "בחרו קטגוריה עבור {0}."
+
+#: ui/pages/categories.slint:100
+msgctxt "CategoriesPage"
+msgid "New category name"
+msgstr "שם קטגוריה חדשה"
+
+#: ui/pages/categories.slint:105
+msgctxt "CategoriesPage"
+msgid "Add"
+msgstr "הוסף"
+
+#: ui/pages/categories.slint:122
+msgctxt "CategoriesPage"
+msgid "General"
+msgstr "כללי"
+
+#: ui/pages/categories.slint:123
+msgctxt "CategoriesPage"
+msgid "Default category"
+msgstr "קטגוריית ברירת המחדל"
+
+#: ui/pages/categories.slint:127
+msgctxt "CategoriesPage"
+msgid "Selected"
+msgstr "נבחרה"
+
+#: ui/pages/categories.slint:127
+msgctxt "CategoriesPage"
+msgid "Choose"
+msgstr "בחר"
+
+#: ui/pages/details.slint:28
+msgctxt "ResourceItem"
+msgid "Open {0}"
+msgstr "פתח את {0}"
+
+#: ui/pages/details.slint:34
+msgctxt "ResourceItem"
+msgid "Close editor"
+msgstr "סגירת העורך"
+
+#: ui/pages/details.slint:34
+msgctxt "ResourceItem"
+msgid "Edit {0}"
+msgstr "עריכת {0}"
+
+#: ui/pages/details.slint:48
+msgctxt "ResourceItem"
+msgid "Name"
+msgstr "שם"
+
+#: ui/pages/details.slint:51
+msgctxt "ResourceItem"
+msgid "Item name"
+msgstr "שם הפריט"
+
+#: ui/pages/details.slint:56
+msgctxt "ResourceItem"
+msgid "Description"
+msgstr "תיאור"
+
+#: ui/pages/details.slint:59
+msgctxt "ResourceItem"
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: ui/pages/details.slint:60
+msgctxt "ResourceItem"
+msgid "Item description"
+msgstr "תיאור הפריט"
+
+#: ui/pages/details.slint:65
+msgctxt "ResourceItem"
+msgid "Open with"
+msgstr "פתח באמצעות"
+
+#: ui/pages/details.slint:69
+msgctxt "ResourceItem"
+msgid "Default program"
+msgstr "תוכנת ברירת המחדל"
+
+#: ui/pages/details.slint:70
+msgctxt "ResourceItem"
+msgid "Browser or program to open this item with"
+msgstr "הדפדפן או התוכנה לפתיחת הפריט"
+
+#: ui/pages/details.slint:78
+msgctxt "ResourceItem"
+msgid "Move up"
+msgstr "הזז למעלה"
+
+#: ui/pages/details.slint:84
+msgctxt "ResourceItem"
+msgid "Move down"
+msgstr "הזז למטה"
+
+#: ui/pages/details.slint:90
+msgctxt "ResourceItem"
+msgid "Remove from workspace"
+msgstr "הסר מהסביבה"
+
+#: ui/pages/details.slint:100
+msgctxt "ResourceItem"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/details.slint:105
+msgctxt "ResourceItem"
+msgid "Save"
+msgstr "שמור"
+
+#: ui/pages/details.slint:139
+msgctxt "DetailsPage"
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "פריט אחד"
+msgstr[1] "{n} פריטים"
+
+#: ui/pages/details.slint:142
+msgctxt "DetailsPage"
+msgid "Delete workspace"
+msgstr "מחק סביבה"
+
+#: ui/pages/details.slint:148
+msgctxt "DetailsPage"
+msgid "Launch"
+msgstr "שגר"
+
+#: ui/pages/details.slint:164 ui/pages/details.slint:338
+msgctxt "DetailsPage"
+msgid "Name"
+msgstr "שם"
+
+#: ui/pages/details.slint:167
+msgctxt "DetailsPage"
+msgid "Workspace name"
+msgstr "שם הסביבה"
+
+#: ui/pages/details.slint:172
+msgctxt "DetailsPage"
+msgid "Category"
+msgstr "קטגוריה"
+
+#: ui/pages/details.slint:175
+msgctxt "DetailsPage"
+msgid "General"
+msgstr "כללי"
+
+#: ui/pages/details.slint:183
+msgctxt "DetailsPage"
+msgid "Description"
+msgstr "תיאור"
+
+#: ui/pages/details.slint:186 ui/pages/details.slint:340
+msgctxt "DetailsPage"
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: ui/pages/details.slint:187
+msgctxt "DetailsPage"
+msgid "Workspace description"
+msgstr "תיאור הסביבה"
+
+#: ui/pages/details.slint:195
+msgctxt "DetailsPage"
+msgid "Close card style"
+msgstr "סגור עיצוב כרטיס"
+
+#: ui/pages/details.slint:195
+msgctxt "DetailsPage"
+msgid "Card style"
+msgstr "עיצוב כרטיס"
+
+#: ui/pages/details.slint:206
+msgctxt "DetailsPage"
+msgid "Unsaved changes"
+msgstr "שינויים שלא נשמרו"
+
+#: ui/pages/details.slint:210
+msgctxt "DetailsPage"
+msgid "Discard"
+msgstr "בטל שינויים"
+
+#: ui/pages/details.slint:215
+msgctxt "DetailsPage"
+msgid "Save"
+msgstr "שמור"
+
+#: ui/pages/details.slint:227
+msgctxt "DetailsPage"
+msgid "Color"
+msgstr "צבע"
+
+#: ui/pages/details.slint:232
+msgctxt "DetailsPage"
+msgid "Card color"
+msgstr "צבע הכרטיס"
+
+#: ui/pages/details.slint:237
+msgctxt "DetailsPage"
+msgid "Image"
+msgstr "תמונה"
+
+#: ui/pages/details.slint:241
+msgctxt "DetailsPage"
+msgid "Full path to an image"
+msgstr "נתיב מלא לתמונה"
+
+#: ui/pages/details.slint:242
+msgctxt "DetailsPage"
+msgid "Card image path"
+msgstr "נתיב תמונת הכרטיס"
+
+#: ui/pages/details.slint:248
+msgctxt "DetailsPage"
+msgid "Choose a card image"
+msgstr "בחירת תמונה לכרטיס"
+
+#: ui/pages/details.slint:255
+msgctxt "DetailsPage"
+msgid "Save style"
+msgstr "שמור עיצוב"
+
+#: ui/pages/details.slint:273
+msgctxt "DetailsPage"
+msgid "Items"
+msgstr "פריטים"
+
+#: ui/pages/details.slint:276 ui/pages/details.slint:304
+msgctxt "DetailsPage"
+msgid "Add apps"
+msgstr "הוספת יישומים"
+
+#: ui/pages/details.slint:283
+msgctxt "DetailsPage"
+msgid "Copy from other workspaces"
+msgstr "העתק מסביבות אחרות"
+
+#: ui/pages/details.slint:292
+msgctxt "DetailsPage"
+msgid "Add from open items"
+msgstr "הוסף ממה שפתוח"
+
+#: ui/pages/details.slint:301
+msgctxt "DetailsPage"
+msgid "No items yet"
+msgstr "אין עדיין פריטים"
+
+#: ui/pages/details.slint:302
+msgctxt "DetailsPage"
+msgid ""
+"Pick installed apps, or add a link, file, folder, or program below. "
+"Everything here opens together when you launch the workspace."
+msgstr "בחרו יישומים מותקנים, או הוסיפו למטה קישור, קובץ, תיקייה או תוכנה. כל מה שכאן נפתח יחד כשמשגרים את הסביבה."
+
+#: ui/pages/details.slint:324
+msgctxt "DetailsPage"
+msgid "Type"
+msgstr "סוג"
+
+#: ui/pages/details.slint:341
+msgctxt "DetailsPage"
+msgid "Item name"
+msgstr "שם הפריט"
+
+#: ui/pages/details.slint:346 ui/pages/details.slint:351
+msgctxt "DetailsPage"
+msgid "Address"
+msgstr "כתובת"
+
+#: ui/pages/details.slint:346 ui/pages/details.slint:351
+msgctxt "DetailsPage"
+msgid "Full path"
+msgstr "נתיב מלא"
+
+#: ui/pages/details.slint:358
+msgctxt "DetailsPage"
+msgid "Browse"
+msgstr "עיון"
+
+#: ui/pages/details.slint:365
+msgctxt "DetailsPage"
+msgid "Add"
+msgstr "הוסף"
+
+#: ui/pages/home.slint:73
+msgctxt "WorkspaceTile"
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "פריט אחד"
+msgstr[1] "{n} פריטים"
+
+#: ui/pages/home.slint:80
+msgctxt "WorkspaceTile"
+msgid "Edit {0}"
+msgstr "עריכת {0}"
+
+#: ui/pages/home.slint:85
+msgctxt "WorkspaceTile"
+msgid "Launch"
+msgstr "שגר"
+
+#: ui/pages/home.slint:108
+msgctxt "HomePage"
+msgid "Workspaces"
+msgstr "סביבות"
+
+#: ui/pages/home.slint:113
+msgctxt "HomePage"
+msgid "Capture"
+msgstr "לכידה"
+
+#: ui/pages/home.slint:120
+msgctxt "HomePage"
+msgid "Settings"
+msgstr "הגדרות"
+
+#: ui/pages/home.slint:130
+msgctxt "HomePage"
+msgid "New workspace name"
+msgstr "שם סביבה חדשה"
+
+#: ui/pages/home.slint:135
+msgctxt "HomePage"
+msgid "Create"
+msgstr "צור"
+
+#: ui/pages/home.slint:145
+msgctxt "HomePage"
+msgid "Search workspaces"
+msgstr "חיפוש סביבות"
+
+#: ui/pages/home.slint:154
+msgctxt "HomePage"
+msgid "No workspaces yet"
+msgstr "אין עדיין סביבות"
+
+#: ui/pages/home.slint:156
+msgctxt "HomePage"
+msgid ""
+"Name a workspace above, or capture what is open on your desktop right now."
+msgstr "תנו שם לסביבה למעלה, או לכדו את מה שפתוח כרגע בשולחן העבודה."
+
+#: ui/pages/home.slint:157
+msgctxt "HomePage"
+msgid ""
+"Name a workspace above, then add the links, files, folders, and programs it "
+"should open."
+msgstr "תנו שם לסביבה למעלה, ואז הוסיפו את הקישורים, הקבצים, התיקיות והתוכנות שהיא צריכה לפתוח."
+
+#: ui/pages/home.slint:159
+msgctxt "HomePage"
+msgid "Capture open items"
+msgstr "לכידת פריטים פתוחים"
+
+#: ui/pages/home.slint:173
+msgctxt "HomePage"
+msgid "No workspaces match"
+msgstr "אין סביבות תואמות"
+
+#: ui/pages/home.slint:176
+msgctxt "HomePage"
+msgid "Clear search"
+msgstr "נקה חיפוש"
+
+#: ui/pages/launch.slint:16
+msgctxt "Footer"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/launch.slint:36
+msgctxt "LaunchPage"
+msgid "{0} of {1} selected"
+msgstr "{0} מתוך {1} נבחרו"
+
+#: ui/pages/launch.slint:39
+msgctxt "LaunchPage"
+msgid "Select none"
+msgstr "בטל בחירה"
+
+#: ui/pages/launch.slint:39
+msgctxt "LaunchPage"
+msgid "Select all"
+msgstr "בחר הכול"
+
+#: ui/pages/launch.slint:50
+msgctxt "LaunchPage"
+msgid "This workspace has no items yet"
+msgstr "בסביבה הזו אין עדיין פריטים"
+
+#: ui/pages/launch.slint:53
+msgctxt "LaunchPage"
+msgid "Add items"
+msgstr "הוסף פריטים"
+
+#: ui/pages/launch.slint:89
+msgctxt "LaunchPage"
+msgid "Launch {n} item"
+msgid_plural "Launch {n} items"
+msgstr[0] "שגר פריט אחד"
+msgstr[1] "שגר {n} פריטים"
+
+#: ui/pages/launch.slint:101
+msgctxt "ReviewPage"
+msgid "Review before opening"
+msgstr "בדיקה לפני פתיחה"
+
+#: ui/pages/launch.slint:102
+msgctxt "ReviewPage"
+msgid ""
+"Unavailable items are skipped. Select any open items you want to open again."
+msgstr "פריטים שאינם זמינים ידולגו. סמנו פריטים פתוחים שתרצו לפתוח שוב."
+
+#: ui/pages/launch.slint:116
+msgctxt "ReviewPage"
+msgid "Open {0} again"
+msgstr "פתח שוב את {0}"
+
+#: ui/pages/launch.slint:130
+msgctxt "ReviewPage"
+msgid "Unavailable: {0}"
+msgstr "לא זמין: {0}"
+
+#: ui/pages/launch.slint:139
+msgctxt "ReviewPage"
+msgid "Continue opening"
+msgstr "המשך בפתיחה"
+
+#: ui/pages/picker.slint:26
+msgctxt "PickerItem"
+msgid "This item is already in the workspace."
+msgstr "הפריט הזה כבר נמצא בסביבה."
+
+#: ui/pages/picker.slint:29
+msgctxt "PickerItem"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/picker.slint:34
+msgctxt "PickerItem"
+msgid "Add anyway"
+msgstr "הוסף בכל זאת"
+
+#: ui/pages/picker.slint:41
+msgctxt "PickerItem"
+msgid "Add {0}"
+msgstr "הוסף את {0}"
+
+#: ui/pages/picker.slint:57
+msgctxt "PickerPage"
+msgid "Copy from other workspaces"
+msgstr "העתק מסביבות אחרות"
+
+#: ui/pages/picker.slint:58
+msgctxt "PickerPage"
+msgid "Add saved items to {0}."
+msgstr "הוספת פריטים שמורים אל {0}."
+
+#: ui/pages/picker.slint:63
+msgctxt "PickerPage"
+msgid "Search by name, address, or workspace"
+msgstr "חיפוש לפי שם, כתובת או סביבה"
+
+#: ui/pages/picker.slint:73
+msgctxt "PickerPage"
+msgid "No other saved items"
+msgstr "אין פריטים שמורים אחרים"
+
+#: ui/pages/picker.slint:73
+msgctxt "PickerPage"
+msgid "No saved items match"
+msgstr "אין פריטים שמורים תואמים"
+
+#: ui/pages/picker.slint:74
+msgctxt "PickerPage"
+msgid "Items saved in your other workspaces appear here."
+msgstr "פריטים ששמרתם בסביבות האחרות יופיעו כאן."
+
+#: ui/pages/picker.slint:74
+msgctxt "PickerPage"
+msgid "Try a shorter or different search."
+msgstr "נסו חיפוש קצר יותר או שונה."
+
+#: ui/pages/settings.slint:10
+msgctxt "SettingsPage"
+msgid "Settings"
+msgstr "הגדרות"
+
+#: ui/pages/settings.slint:11
+msgctxt "SettingsPage"
+msgid "Changes apply right away."
+msgstr "השינויים חלים מיד."
+
+#: ui/pages/settings.slint:23
+msgctxt "SettingsPage"
+msgid "General"
+msgstr "כללי"
+
+#: ui/pages/settings.slint:27 ui/pages/settings.slint:34
+msgctxt "SettingsPage"
+msgid "Language"
+msgstr "שפה"
+
+#: ui/pages/settings.slint:41
+msgctxt "SettingsPage"
+msgid "Appearance"
+msgstr "מראה"
+
+#: ui/pages/settings.slint:42
+msgctxt "SettingsPage"
+msgid "System follows your desktop's light or dark setting."
+msgstr "מצב „מערכת” עוקב אחר הגדרת הבהיר או הכהה של שולחן העבודה."
+
+#: ui/pages/settings.slint:45
+msgctxt "SettingsPage"
+msgid "Light"
+msgstr "בהיר"
+
+#: ui/pages/settings.slint:46
+msgctxt "SettingsPage"
+msgid "Dark"
+msgstr "כהה"
+
+#: ui/pages/settings.slint:47
+msgctxt "SettingsPage"
+msgid "System"
+msgstr "מערכת"
+
+#: ui/pages/settings.slint:57
+msgctxt "SettingsPage"
+msgid "Launching"
+msgstr "שיגור"
+
+#: ui/pages/settings.slint:61 ui/pages/settings.slint:65
+msgctxt "SettingsPage"
+msgid "Check what is already open"
+msgstr "בדיקת מה שכבר פתוח"
+
+#: ui/pages/settings.slint:62
+msgctxt "SettingsPage"
+msgid "Before launching, list items that are already open so you can skip them."
+msgstr "לפני שיגור, הצגת פריטים שכבר פתוחים כדי שתוכלו לדלג עליהם."
+
+#: ui/pages/settings.slint:72
+msgctxt "SettingsPage"
+msgid "Data"
+msgstr "נתונים"
+
+#: ui/pages/settings.slint:76
+msgctxt "SettingsPage"
+msgid "Workspace data folder"
+msgstr "תיקיית נתוני הסביבות"
+
+#: ui/pages/settings.slint:80
+msgctxt "SettingsPage"
+msgid "Open folder"
+msgstr "פתח תיקייה"
+
+#: ui/pages/settings.slint:89
+msgctxt "SettingsPage"
+msgid "About"
+msgstr "אודות"
+
+#: ui/pages/settings.slint:94
+msgctxt "SettingsPage"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+#: ui/pages/settings.slint:103
+msgctxt "SettingsPage"
+msgid "Source code"
+msgstr "קוד מקור"
+
+#: ui/pages/settings.slint:110
+msgctxt "SettingsPage"
+msgid "Report a problem"
+msgstr "דיווח על בעיה"
+
+#: ui/pages/settings.slint:117
+msgctxt "SettingsPage"
+msgid "Release history"
+msgstr "היסטוריית גרסאות"
+
+#: ui/pages/settings.slint:124
+msgctxt "SettingsPage"
+msgid "License"
+msgstr "רישיון"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "General"
+msgstr "כללי"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Select a workspace first."
+msgstr "בחרו קודם סביבה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a name without control characters."
+msgstr "הזינו שם ללא תווי בקרה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a description of up to 500 characters."
+msgstr "הזינו תיאור של עד 500 תווים."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace saved."
+msgstr "הסביבה נשמרה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace details saved."
+msgstr "פרטי הסביבה נשמרו."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Choose a category from the managed list."
+msgstr "בחרו קטגוריה מהרשימה המנוהלת."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Categories saved."
+msgstr "הקטגוריות נשמרו."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Card design saved."
+msgstr "עיצוב הכרטיס נשמר."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a color as #RRGGBB."
+msgstr "הזינו צבע בתבנית ‎#RRGGBB."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter the full path to a readable image."
+msgstr "הזינו נתיב מלא לתמונה קריאה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace deleted."
+msgstr "הסביבה נמחקה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource saved."
+msgstr "הפריט נשמר."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Select a resource type."
+msgstr "בחרו סוג פריט."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item copied."
+msgstr "הפריט הועתק."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Choose an item from another workspace."
+msgstr "בחרו פריט מסביבה אחרת."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "The source item no longer exists."
+msgstr "פריט המקור כבר לא קיים."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "This item is already in the workspace."
+msgstr "הפריט הזה כבר נמצא בסביבה."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item saved."
+msgstr "הפריט נשמר."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item no longer exists."
+msgstr "הפריט כבר לא קיים."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Programs cannot use an alternate handler."
+msgstr "לא ניתן להגדיר לתוכנה תוכנת פתיחה חלופית."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item moved."
+msgstr "הפריט הועבר."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item position is no longer available."
+msgstr "מיקום הפריט כבר לא זמין."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource removed."
+msgstr "הפריט הוסר."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource no longer exists."
+msgstr "הפריט כבר לא קיים."
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "Added {n} app."
+msgid_plural "Added {n} apps."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "Could not list installed apps: {0}"
+msgstr "לא ניתן להציג את היישומים המותקנים: {0}"
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "These apps are already in the workspace."
+msgstr "היישומים האלה כבר נמצאים בסביבה."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Captured items saved. Skipped {n} duplicate."
+msgid_plural "Captured items saved. Skipped {n} duplicates."
+msgstr[0] "הפריטים שנלכדו נשמרו. דולגה כפילות אחת."
+msgstr[1] "הפריטים שנלכדו נשמרו. דולגו {n} כפילויות."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "This item is already staged."
+msgstr "הפריט הזה כבר נבחר."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Captured items saved."
+msgstr "הפריטים שנלכדו נשמרו."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Unknown captured item type."
+msgstr "סוג פריט לכוד לא מוכר."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr "אין פריטים חדשים לשמירה. בחרו פריטים נוספים או אפשרו כפילויות."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Looking for open items…"
+msgstr "מחפש פריטים פתוחים…"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Could not start capture: {0}"
+msgstr "לא ניתן להתחיל לכידה: {0}"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Could not open the file picker: {0}"
+msgstr "לא ניתן לפתוח את בוחר הקבצים: {0}"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Never opened"
+msgstr "טרם נפתחה"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened today at {0}"
+msgstr "נפתחה היום ב־{0}"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened yesterday at {0}"
+msgstr "נפתחה אתמול ב־{0}"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened {0}"
+msgstr "נפתחה ב־{0}"
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a target without surrounding whitespace or control characters."
+msgstr "הזינו יעד ללא רווחים בקצוות וללא תווי בקרה."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link."
+msgstr "הזינו קישור HTTP או HTTPS מלא."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link with an unambiguous host."
+msgstr "הזינו קישור HTTP או HTTPS מלא עם שם מארח חד־משמעי."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full filesystem path."
+msgstr "הזינו נתיב מלא במערכת הקבצים."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Alternate data streams are unavailable."
+msgstr "זרמי נתונים חלופיים אינם נתמכים."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Select a Windows .exe program."
+msgstr "בחרו תוכנת ‎.exe של Windows."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "This target can run code through its default handler."
+msgstr "היעד הזה עלול להריץ קוד דרך תוכנת ברירת המחדל שלו."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The path crosses a filesystem link or reparse point."
+msgstr "הנתיב עובר דרך קישור או נקודת הפניה במערכת הקבצים."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved target is a different resource type."
+msgstr "היעד השמור הוא מסוג פריט אחר."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved launch preference does not match this resource."
+msgstr "העדפת הפתיחה השמורה אינה מתאימה לפריט הזה."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved handler is an interpreter."
+msgstr "תוכנת הפתיחה השמורה היא מפרש פקודות."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Windows local app data is unavailable."
+msgstr "תיקיית נתוני היישום המקומית של Windows אינה זמינה."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "The macOS home directory is unavailable."
+msgstr "תיקיית הבית של macOS אינה זמינה."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Local app data is unavailable."
+msgstr "תיקיית נתוני היישום המקומית אינה זמינה."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Could not load workspaces: {0}"
+msgstr "לא ניתן לטעון את הסביבות: {0}"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "{0} Could not save the launch time: {1}"
+msgstr "{0} לא ניתן לשמור את זמן השיגור: {1}"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Select at least one item to launch."
+msgstr "בחרו לפחות פריט אחד לשיגור."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Checking selected items…"
+msgstr "בודק את הפריטים שנבחרו…"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Already open"
+msgstr "כבר פתוח"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not check selected items: {0}"
+msgstr "לא ניתן לבדוק את הפריטים שנבחרו: {0}"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "No open requests were sent."
+msgstr "לא נשלחו בקשות פתיחה."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Sending open requests…"
+msgstr "שולח בקשות פתיחה…"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Open request sent"
+msgstr "בקשת הפתיחה נשלחה"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Sent {0} of {1} open requests."
+msgstr "נשלחו {0} מתוך {1} בקשות פתיחה."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not start opening resources: {0}"
+msgstr "לא ניתן להתחיל לפתוח את הפריטים: {0}"
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "Applications: {0}"
+msgstr "יישומים: {0}"
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The selected path is not valid Unicode."
+msgstr "הנתיב שנבחר אינו Unicode תקין."
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "Could not start the file picker: {0}"
+msgstr "לא ניתן להפעיל את בוחר הקבצים: {0}"
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The X11 window manager does not expose its application list."
+msgstr "מנהל החלונות של X11 אינו חושף את רשימת היישומים."
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The X11 application list is unavailable."
+msgstr "רשימת היישומים של X11 אינה זמינה."
+
+#: src/platform/macos.rs
+msgctxt "Rust"
+msgid "Finder folders: {0}"
+msgstr "תיקיות Finder: {0}"
+
+#: src/platform/macos.rs
+msgctxt "Rust"
+msgid "Browser tabs: {0}"
+msgstr "לשוניות דפדפן: {0}"
+
+#: src/platform/windows/mod.rs
+msgctxt "Rust"
+msgid "Explorer folders: {0}"
+msgstr "תיקיות סייר הקבצים: {0}"
+
+#: src/platform/windows/mod.rs
+msgctxt "Rust"
+msgid "Some browser tabs could not be read consistently."
+msgstr "לא ניתן היה לקרוא חלק מלשוניות הדפדפן באופן עקבי."
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "System default"
+msgstr "ברירת המחדל של המערכת"
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not save settings: {0}"
+msgstr "לא ניתן לשמור את ההגדרות: {0}"
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Settings saved."
+msgstr "ההגדרות נשמרו."
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the page: {0}"
+msgstr "לא ניתן לפתוח את הדף: {0}"
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the data folder: {0}"
+msgstr "לא ניתן לפתוח את תיקיית הנתונים: {0}"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Unsupported store schema {0}"
+msgstr "גרסת מאגר לא נתמכת {0}"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid catalog item"
+msgstr "פריט לא תקין בקטלוג"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid or duplicate workspace"
+msgstr "סביבה לא תקינה או כפולה"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Workspace references a missing item"
+msgstr "הסביבה מפנה לפריט חסר"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Duplicate workspace item ID"
+msgstr "מזהה פריט כפול בסביבה"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Choose a custom category."
+msgstr "בחרו קטגוריה מותאמת."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Enter a category name of up to 100 characters without control characters."
+msgstr "הזינו שם קטגוריה של עד 100 תווים, ללא תווי בקרה."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "This category already exists."
+msgstr "הקטגוריה הזו כבר קיימת."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Store path has no parent"
+msgstr "לנתיב המאגר אין תיקיית אב"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Cannot lock workspace store: {0}"
+msgstr "לא ניתן לנעול את מאגר הסביבות: {0}"
+
+#: ui/pages/apps.slint:11
+msgctxt "InstalledAppsDialog"
+msgid "Add apps"
+msgstr "הוספת יישומים"
+
+#: ui/pages/apps.slint:24
+msgctxt "InstalledAppsDialog"
+msgid "Search installed apps"
+msgstr "חיפוש ביישומים המותקנים"
+
+#: ui/pages/apps.slint:34
+msgctxt "InstalledAppsDialog"
+msgid "Finding installed apps…"
+msgstr "מחפש יישומים מותקנים…"
+
+#: ui/pages/apps.slint:39
+msgctxt "InstalledAppsDialog"
+msgid "No installed apps were found"
+msgstr "לא נמצאו יישומים מותקנים"
+
+#: ui/pages/apps.slint:39
+msgctxt "InstalledAppsDialog"
+msgid "No apps match"
+msgstr "אין יישומים תואמים"
+
+#: ui/pages/apps.slint:66
+msgctxt "InstalledAppsDialog"
+msgid "{n} app selected"
+msgid_plural "{n} apps selected"
+msgstr[0] "נבחר יישום אחד"
+msgstr[1] "נבחרו {n} יישומים"
+
+#: ui/pages/apps.slint:71
+msgctxt "InstalledAppsDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/apps.slint:76
+msgctxt "InstalledAppsDialog"
+msgid "Add {n} app"
+msgid_plural "Add {n} apps"
+msgstr[0] "הוספת יישום אחד"
+msgstr[1] "הוספת {n} יישומים"
+
+#: ui/pages/categories.slint:87
+msgctxt "CategoriesDialog"
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: ui/pages/categories.slint:101 ui/pages/categories.slint:102
+msgctxt "CategoriesDialog"
+msgid "New category name"
+msgstr "שם קטגוריה חדשה"
+
+#: ui/pages/categories.slint:107
+msgctxt "CategoriesDialog"
+msgid "Add"
+msgstr "הוסף"
+
+#: ui/pages/categories.slint:126
+msgctxt "CategoriesDialog"
+msgid "General"
+msgstr "כללי"
+
+#: ui/pages/categories.slint:127
+msgctxt "CategoriesDialog"
+msgid "Default category"
+msgstr "קטגוריית ברירת המחדל"
+
+#: ui/pages/categories.slint:131
+msgctxt "CategoriesDialog"
+msgid "Selected"
+msgstr "נבחרה"
+
+#: ui/pages/categories.slint:131
+msgctxt "CategoriesDialog"
+msgid "Choose"
+msgstr "בחר"
+
+#: ui/pages/details.slint:30
+msgctxt "ResourceItem"
+msgid "Move {0} up"
+msgstr "העברת {0} למעלה"
+
+#: ui/pages/details.slint:36
+msgctxt "ResourceItem"
+msgid "Move {0} down"
+msgstr "העברת {0} למטה"
+
+#: ui/pages/details.slint:127
+msgctxt "DetailsPage"
+msgid "Workspace settings"
+msgstr "הגדרות סביבת העבודה"
+
+#: ui/pages/details.slint:174
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace settings"
+msgstr "הגדרות סביבת העבודה"
+
+#: ui/pages/details.slint:191
+msgctxt "WorkspaceSettingsDialog"
+msgid "Name"
+msgstr "שם"
+
+#: ui/pages/details.slint:194
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace name"
+msgstr "שם הסביבה"
+
+#: ui/pages/details.slint:198
+msgctxt "WorkspaceSettingsDialog"
+msgid "Category"
+msgstr "קטגוריה"
+
+#: ui/pages/details.slint:201
+msgctxt "WorkspaceSettingsDialog"
+msgid "General"
+msgstr "כללי"
+
+#: ui/pages/details.slint:208
+msgctxt "WorkspaceSettingsDialog"
+msgid "Description"
+msgstr "תיאור"
+
+#: ui/pages/details.slint:211
+msgctxt "WorkspaceSettingsDialog"
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: ui/pages/details.slint:212
+msgctxt "WorkspaceSettingsDialog"
+msgid "Workspace description"
+msgstr "תיאור הסביבה"
+
+#: ui/pages/details.slint:217
+msgctxt "WorkspaceSettingsDialog"
+msgid "Card style"
+msgstr "עיצוב כרטיס"
+
+#: ui/pages/details.slint:232
+msgctxt "WorkspaceSettingsDialog"
+msgid "Color"
+msgstr "צבע"
+
+#: ui/pages/details.slint:237
+msgctxt "WorkspaceSettingsDialog"
+msgid "Card color"
+msgstr "צבע הכרטיס"
+
+#: ui/pages/details.slint:242
+msgctxt "WorkspaceSettingsDialog"
+msgid "Image"
+msgstr "תמונה"
+
+#: ui/pages/details.slint:246
+msgctxt "WorkspaceSettingsDialog"
+msgid "Full path to an image"
+msgstr "נתיב מלא לתמונה"
+
+#: ui/pages/details.slint:247
+msgctxt "WorkspaceSettingsDialog"
+msgid "Card image path"
+msgstr "נתיב תמונת הכרטיס"
+
+#: ui/pages/details.slint:253
+msgctxt "WorkspaceSettingsDialog"
+msgid "Choose a card image"
+msgstr "בחירת תמונה לכרטיס"
+
+#: ui/pages/details.slint:260
+msgctxt "WorkspaceSettingsDialog"
+msgid "Save style"
+msgstr "שמור עיצוב"
+
+#: ui/pages/details.slint:274
+msgctxt "WorkspaceSettingsDialog"
+msgid "Delete workspace"
+msgstr "מחק סביבה"
+
+#: ui/pages/details.slint:282
+msgctxt "WorkspaceSettingsDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/details.slint:287
+msgctxt "WorkspaceSettingsDialog"
+msgid "Save"
+msgstr "שמור"
+
+#: ui/pages/home.slint:103
+msgctxt "HomePage"
+msgid "New workspace"
+msgstr "סביבת עבודה חדשה"
+
+#: ui/pages/picker.slint:57
+msgctxt "CopyItemsDialog"
+msgid "Copy from other workspaces"
+msgstr "העתק מסביבות אחרות"
+
+#: ui/pages/picker.slint:63
+msgctxt "CopyItemsDialog"
+msgid "Search by name, address, or workspace"
+msgstr "חיפוש לפי שם, כתובת או סביבה"
+
+#: ui/pages/picker.slint:73
+msgctxt "CopyItemsDialog"
+msgid "No other saved items"
+msgstr "אין פריטים שמורים אחרים"
+
+#: ui/pages/picker.slint:73
+msgctxt "CopyItemsDialog"
+msgid "No saved items match"
+msgstr "אין פריטים שמורים תואמים"
+
+#: ui/pages/workspace-dialogs.slint:55
+msgctxt "WorkspaceDialog"
+msgid "Close"
+msgstr "סגירה"
+
+#: ui/pages/workspace-dialogs.slint:74
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace"
+msgstr "סביבת עבודה חדשה"
+
+#: ui/pages/workspace-dialogs.slint:89
+msgctxt "NewWorkspaceDialog"
+msgid "Name"
+msgstr "שם"
+
+#: ui/pages/workspace-dialogs.slint:91
+msgctxt "NewWorkspaceDialog"
+msgid "Workspace name"
+msgstr "שם הסביבה"
+
+#: ui/pages/workspace-dialogs.slint:92
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace name"
+msgstr "שם סביבה חדשה"
+
+#: ui/pages/workspace-dialogs.slint:100
+msgctxt "NewWorkspaceDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/workspace-dialogs.slint:105
+msgctxt "NewWorkspaceDialog"
+msgid "Create"
+msgstr "צור"
+
+#: ui/pages/workspace-dialogs.slint:115
+msgctxt "AddResourceDialog"
+msgid "Address"
+msgstr "כתובת"
+
+#: ui/pages/workspace-dialogs.slint:115
+msgctxt "AddResourceDialog"
+msgid "Full path"
+msgstr "נתיב מלא"
+
+#: ui/pages/workspace-dialogs.slint:116
+msgctxt "AddResourceDialog"
+msgid "Add {0}"
+msgstr "הוספת {0}"
+
+#: ui/pages/workspace-dialogs.slint:139
+msgctxt "AddResourceDialog"
+msgid "Browse"
+msgstr "עיון"
+
+#: ui/pages/workspace-dialogs.slint:147 ui/pages/workspace-dialogs.slint:149
+msgctxt "AddResourceDialog"
+msgid "Name (optional)"
+msgstr "שם (רשות)"
+
+#: ui/pages/workspace-dialogs.slint:157
+msgctxt "AddResourceDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+#: ui/pages/workspace-dialogs.slint:163
+msgctxt "AddResourceDialog"
+msgid "Add"
+msgstr "הוסף"
+
+#: ui/pages/workspace-dialogs.slint:172
+msgctxt "AddItemMenu"
+msgid "Add item"
+msgstr "הוספת פריט"
+
+#: ui/pages/workspace-dialogs.slint:199
+msgctxt "AddItemMenu"
+msgid "Installed apps"
+msgstr "יישומים מותקנים"
+
+#: ui/pages/workspace-dialogs.slint:217
+msgctxt "AddItemMenu"
+msgid "Copy from workspace"
+msgstr "העתקה מסביבת עבודה"
+
+#: ui/pages/workspace-dialogs.slint:229
+msgctxt "AddItemMenu"
+msgid "Add from open items"
+msgstr "הוסף ממה שפתוח"

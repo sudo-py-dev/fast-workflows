@@ -1,0 +1,418 @@
+use super::*;
+use crate::app::AppState;
+use crate::app::model;
+use crate::opening::observed_resource_indices;
+use crate::store::Kind;
+use slint::Model;
+
+#[test]
+fn confirms_already_open_resources_by_kind_and_full_path() {
+    let candidates = vec![
+        (0, Kind::Program, "C:/Tools/a.exe".into()),
+        (2, Kind::Program, "D:/Tools/a.exe".into()),
+        (3, Kind::Folder, "C:/Tools/".into()),
+        (4, Kind::File, "C:/Tools".into()),
+    ];
+    let open = crate::platform::OpenNow {
+        programs: vec![r"c:\tools\A.exe".into()],
+        folders: vec![r"C:\tools".into()],
+        links: vec!["https://example.com/".into()],
+    };
+    assert_eq!(
+        observed_resource_indices(&candidates, &open, true),
+        vec![0, 3]
+    );
+}
+
+#[test]
+fn workspace_callbacks_keep_selection_and_storage_in_sync() {
+    i_slint_backend_testing::init_no_event_loop();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("store.json");
+    let (repository, store) = Repository::open(path.clone(), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let state = Rc::new(RefCell::new(Session::new(repository, store)));
+    state.borrow().refresh(&ui);
+    connect(&ui, state.clone());
+    let app = ui.app();
+
+    assert!(app.invoke_create_workspace("First".into()));
+    assert!(app.invoke_add_resource(0, "Example".into(), "https://example.com".into()));
+    assert!(app.invoke_create_workspace("Second".into()));
+    assert_eq!(app.get_selected(), 1);
+    assert_eq!(app.get_resources().row_count(), 0);
+
+    app.set_capture_rows(model(vec![CaptureRow {
+        kind_index: 0,
+        name: "Captured example".into(),
+        target: "https://example.net".into(),
+        description: "".into(),
+        ..Default::default()
+    }]));
+    app.invoke_stage_capture(0);
+    app.invoke_stage_capture(0);
+    assert_eq!(app.get_staged_capture().row_count(), 1);
+    assert_eq!(app.get_resources().row_count(), 0);
+    app.invoke_unstage_capture(0);
+    assert_eq!(app.get_staged_capture().row_count(), 0);
+    app.invoke_stage_capture(0);
+    assert!(app.invoke_edit_staged_capture(0, "Staged site".into(), "Capture notes".into()));
+    assert!(app.invoke_save_capture(false, "".into()));
+    assert_eq!(
+        app.get_resources().row_data(0).unwrap().description,
+        "Capture notes"
+    );
+    app.invoke_stage_capture(0);
+    assert!(!app.invoke_save_capture(false, "".into()));
+    assert!(app.invoke_save_capture(true, "".into()));
+    assert_eq!(app.get_resources().row_count(), 2);
+    app.invoke_remove_resource(1);
+    app.invoke_remove_resource(0);
+    app.invoke_select_workspace(0);
+    assert_eq!(app.get_resources().row_count(), 1);
+    assert!(!app.invoke_add_resource(0, "Invalid".into(), "file:///temp".into()));
+    assert_eq!(app.get_resources().row_count(), 1);
+    app.set_launch_panel(true);
+    app.invoke_toggle_resource(0, false);
+    app.invoke_launch_resources(-1);
+    assert!(app.get_launch_panel());
+    assert!(!app.get_busy());
+    assert_eq!(app.get_status(), "Select at least one item to launch.");
+    app.invoke_select_workspace(0);
+    assert!(app.get_resources().row_data(0).unwrap().checked);
+    assert!(app.invoke_edit_resource(0, "Local name".into(), "Local notes".into(), "".into()));
+    assert!(!app.invoke_edit_resource(0, "Unsaved".into(), "".into(), "relative.exe".into()));
+    assert_eq!(app.get_resources().row_data(0).unwrap().name, "Local name");
+    let browser = if cfg!(windows) {
+        r"C:\Apps\browser.exe"
+    } else {
+        "/opt/browser"
+    };
+    assert!(app.invoke_edit_resource(0, "Local name".into(), "Local notes".into(), browser.into()));
+    assert_eq!(app.get_resources().row_data(0).unwrap().handler, browser);
+    assert!(app.invoke_add_resource(0, "Second link".into(), "https://example.org".into()));
+    app.invoke_move_resource(1, 0);
+    assert_eq!(app.get_resources().row_data(1).unwrap().name, "Local name");
+    assert_eq!(
+        app.get_resources().row_data(1).unwrap().description,
+        "Local notes"
+    );
+    assert!(app.invoke_manage_category("".into(), "Work".into(), false));
+    assert!(!app.invoke_manage_category("".into(), "work".into(), false));
+    assert!(app.invoke_save_details("Renamed".into(), "Notes".into(), "Work".into()));
+    assert!(app.invoke_manage_category("Work".into(), "Projects".into(), false));
+    assert_eq!(app.get_category(), "Projects");
+    assert!(app.invoke_manage_category("Projects".into(), "".into(), true));
+    assert_eq!(app.get_category(), "");
+    assert!(app.invoke_manage_category("".into(), "Work".into(), false));
+    assert!(app.invoke_save_details("Renamed".into(), "Notes".into(), "Work".into()));
+    app.invoke_launch_finished("Sent 1 open request.".into(), "2026-11-28T15:00:00Z".into());
+    let card = app.get_workspaces().row_data(0).unwrap();
+    assert_eq!(card.name, "Renamed");
+    assert_eq!(card.category, "Work");
+    assert!(!app.invoke_save_card_design("red".into(), "".into()));
+    assert!(app.invoke_save_card_design("#BBD7FA".into(), "".into()));
+    assert_eq!(
+        app.get_workspaces()
+            .row_data(0)
+            .unwrap()
+            .accent
+            .as_argb_encoded(),
+        0xffbb_d7fa
+    );
+    assert!(!app.invoke_save_card_design("#000000".into(), "missing.png".into()));
+    assert_eq!(app.get_card_color(), "#BBD7FA");
+    assert!(
+        card.last_opened.starts_with("Opened "),
+        "{}",
+        card.last_opened
+    );
+    assert_eq!(
+        state.borrow().store.workspaces[0].last_opened_at.as_deref(),
+        Some("2026-11-28T15:00:00Z")
+    );
+    app.invoke_select_workspace(1);
+    app.invoke_filter_picker("example.com".into());
+    let row = app.get_picker_rows().row_data(0).unwrap();
+    assert!(!row.duplicate);
+    assert!(app.invoke_copy_resource(row.workspace_index, row.member_index, false));
+    assert!(!app.invoke_copy_resource(row.workspace_index, row.member_index, false));
+    assert_eq!(
+        app.get_resources().row_data(0).unwrap().description,
+        "Local notes"
+    );
+    assert!(app.invoke_edit_resource(0, "Copied name".into(), "Copied notes".into(), "".into()));
+    app.invoke_select_workspace(0);
+    assert_eq!(app.get_resources().row_data(1).unwrap().name, "Local name");
+    app.invoke_select_workspace(1);
+    app.invoke_remove_resource(0);
+    app.invoke_select_workspace(0);
+    assert!(app.invoke_delete_workspace());
+    assert_eq!(app.get_workspaces().row_data(0).unwrap().name, "Second");
+    drop(ui);
+    drop(state);
+
+    // Read the saved file directly: the UI callbacks may still own the store's lock.
+    let reopened: crate::store::Store =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    assert_eq!(reopened.workspaces.len(), 1);
+    assert_eq!(reopened.workspaces[0].name, "Second");
+    assert!(reopened.items.is_empty());
+}
+
+#[test]
+fn settings_changes_are_saved_and_applied() {
+    i_slint_backend_testing::init_no_event_loop();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("store.json");
+    let (repository, store) = Repository::open(path.clone(), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let mut session = Session::new(repository, store);
+    session.settings_path = Some(settings::path_for(&path));
+    let state = Rc::new(RefCell::new(session));
+    connect(&ui, state.clone());
+    let app = ui.app();
+
+    app.invoke_set_appearance(2);
+    app.invoke_set_check_open_items(false);
+    assert_eq!(app.get_appearance_index(), 2);
+    assert!(!app.get_check_open_items());
+    assert_eq!(
+        ui.global::<Theme>().get_color_scheme(),
+        slint::language::ColorScheme::Dark
+    );
+    assert_eq!(
+        app.get_data_folder(),
+        directory.path().display().to_string()
+    );
+
+    let saved = Settings::load(&settings::path_for(&path));
+    assert_eq!(saved.appearance, settings::Appearance::Dark);
+    assert!(!saved.check_open_items);
+}
+
+#[test]
+fn launch_choices_search_and_unsaved_details_guide_the_user() {
+    i_slint_backend_testing::init_no_event_loop();
+    let directory = tempfile::tempdir().unwrap();
+    let (repository, store) = Repository::open(directory.path().join("store.json"), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let state = Rc::new(RefCell::new(Session::new(repository, store)));
+    connect(&ui, state.clone());
+    let app = ui.app();
+
+    for name in ["Alpha", "Beta", "Gamma"] {
+        assert!(app.invoke_create_workspace(name.into()));
+    }
+    assert!(app.invoke_add_resource(0, "".into(), "https://one.example".into()));
+    assert!(app.invoke_add_resource(0, "".into(), "https://two.example".into()));
+    assert_eq!(app.get_status_tone(), 1);
+
+    // The launch button counts what will open.
+    app.invoke_reset_launch_choices();
+    assert_eq!(app.get_launch_count(), 2);
+    app.invoke_toggle_resource(0, false);
+    assert_eq!(app.get_launch_count(), 1);
+    app.invoke_select_all_resources(false);
+    assert_eq!(app.get_launch_count(), 0);
+    // Search keeps each card's position in the full list.
+    app.set_workspace_query("gam".into());
+    app.invoke_filter_workspaces("gam".into());
+    assert_eq!(app.get_launch_count(), 0);
+    assert!(!app.invoke_create_workspace(" ".into()));
+    assert_eq!(app.get_workspace_query(), "gam");
+    assert_eq!(app.get_workspace_total(), 3);
+    assert_eq!(app.get_workspaces().row_count(), 1);
+    let card = app.get_workspaces().row_data(0).unwrap();
+    assert_eq!(
+        (card.name.as_str(), card.index, card.item_count),
+        ("Gamma", 2, 2)
+    );
+    assert!(app.invoke_create_workspace("Delta".into()));
+    assert_eq!(app.get_workspace_query(), "");
+    assert_eq!(app.get_workspaces().row_count(), 4);
+
+    // Back asks before discarding unsaved details, and errors use the error tone.
+    app.invoke_open_details(0);
+    app.set_draft_name("Renamed".into());
+    assert!(app.get_details_dirty());
+    app.invoke_back();
+    assert!(app.get_details() && app.get_confirm_discard());
+    app.invoke_back();
+    assert!(!app.get_details());
+    assert_eq!(state.borrow().store.workspaces[0].name, "Alpha");
+    assert!(!app.invoke_add_resource(0, "".into(), "not a link".into()));
+    assert_eq!(app.get_status_tone(), 2);
+}
+
+#[cfg(debug_assertions)]
+#[test]
+fn workspace_dialogs_and_item_order_work_from_the_ui() {
+    use i_slint_backend_testing::ElementHandle;
+    use slint::platform::{Key, PointerEventButton, WindowEvent};
+    use slint::{LogicalSize, SharedString};
+
+    i_slint_backend_testing::init_no_event_loop();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("store.json");
+    let (repository, store) = Repository::open(path.clone(), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let mut session = Session::new(repository, store);
+    session.settings.language = "en".into();
+    settings_page::apply(&ui, &session.settings);
+    let state = Rc::new(RefCell::new(session));
+    state.borrow().refresh(&ui);
+    connect(&ui, state);
+    ui.window().set_size(LogicalSize::new(760.0, 540.0));
+    ui.show().unwrap();
+    let app = ui.app();
+
+    let click = |label| {
+        let element = ElementHandle::find_by_accessible_label(&ui, label)
+            .next()
+            .unwrap_or_else(|| panic!("Missing control: {label}"));
+        element.mock_single_click(PointerEventButton::Left);
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(20));
+    };
+    let press = |text: SharedString| {
+        ui.window()
+            .dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
+        ui.window()
+            .dispatch_event(WindowEvent::KeyReleased { text });
+        slint::platform::update_timers_and_animations();
+    };
+    let type_text = |text: &str| {
+        for character in text.chars() {
+            press(character.to_string().into());
+        }
+    };
+
+    click("Settings");
+    assert!(app.get_settings());
+    assert_eq!(app.get_page(), Page::Home);
+    click("Dark");
+    assert_eq!(app.get_appearance_index(), 2);
+    press(Key::Escape.into());
+    assert!(!app.get_settings());
+    click("Settings");
+    click("Close");
+    assert!(!app.get_settings());
+
+    click("New workspace");
+    assert!(app.get_creating_workspace());
+    type_text("Planning");
+    press(Key::Return.into());
+    assert_eq!(app.get_workspace_name(), "Planning");
+    assert!(app.get_details());
+
+    click("Add item");
+    press(Key::Escape.into());
+    assert!(app.get_details());
+    click("Add item");
+    click("Link");
+    assert_eq!(app.get_adding_kind(), 0);
+    type_text("invalid");
+    press(Key::Return.into());
+    assert_eq!(app.get_status_tone(), 2);
+    assert_eq!(app.get_draft_target(), "invalid");
+    press(Key::Escape.into());
+    assert_eq!(app.get_adding_kind(), -1);
+
+    click("Add item");
+    click("Link");
+    type_text("https://example.com");
+    press(Key::Return.into());
+    assert_eq!(app.get_adding_kind(), -1);
+    assert!(app.invoke_add_resource(0, "Second link".into(), "https://example.org".into()));
+    let first = app.get_resources().row_data(0).unwrap();
+    click("Move Second link up");
+    assert_eq!(app.get_resources().row_data(0).unwrap().name, "Second link");
+    click("Move Second link down");
+    assert_eq!(
+        app.get_resources().row_data(0).unwrap().target,
+        first.target
+    );
+    click("Move Second link up");
+
+    crate::apps_page::preload(Vec::new());
+    click("Add item");
+    click("Installed apps");
+    assert!(app.get_apps());
+    press(Key::Escape.into());
+    assert!(!app.get_apps());
+
+    click("Workspace settings");
+    click("Delete workspace");
+    assert!(app.get_confirm_delete());
+    press(Key::Escape.into());
+    assert!(!app.get_confirm_delete());
+    assert!(app.get_workspace_settings());
+    click("General");
+    assert!(app.get_categories());
+    type_text("Projects");
+    press(Key::Return.into());
+    assert_eq!(app.get_custom_categories().row_data(0).unwrap(), "Projects");
+    click("Choose");
+    assert!(!app.get_categories());
+    click("Save");
+    assert_eq!(app.get_category(), "Projects");
+    assert!(!app.get_workspace_settings());
+
+    let saved: crate::store::Store =
+        serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let workspace = &saved.workspaces[0];
+    assert_eq!(workspace.category.as_deref(), Some("Projects"));
+    assert_eq!(
+        saved.items[&workspace.items[0].item_id].target,
+        "https://example.org"
+    );
+
+    // A failed write keeps the workspace and leaves its confirmation open.
+    std::fs::remove_file(&path).unwrap();
+    std::fs::create_dir(&path).unwrap();
+    click("Workspace settings");
+    click("Delete workspace");
+    click("Delete");
+    assert!(app.get_confirm_delete());
+    assert_eq!(app.get_status_tone(), 2);
+    assert_eq!(app.get_workspace_name(), "Planning");
+    press(Key::Escape.into());
+    assert!(!app.get_confirm_delete());
+}
+
+#[test]
+fn rebrand_imports_workspaces_and_preferences_without_touching_previous_files() {
+    let directory = tempfile::tempdir().unwrap();
+    let previous = directory.path().join("previous/store.json");
+    let current = directory.path().join("fast-workflows/store.json");
+    let (repository, mut store) = Repository::open(previous.clone(), None).unwrap();
+    store.create_workspace("Existing workspace".into());
+    repository.save(&store).unwrap();
+    drop(repository);
+
+    let preferences = Settings {
+        appearance: settings::Appearance::Dark,
+        ..Settings::default()
+    };
+    let previous_settings = settings::path_for(&previous);
+    preferences.save(&previous_settings).unwrap();
+    let previous_data = std::fs::read(&previous).unwrap();
+    let previous_preferences = std::fs::read(&previous_settings).unwrap();
+
+    let session = open_session(
+        current.clone(),
+        &[
+            directory.path().join("missing/store.json"),
+            previous.clone(),
+        ],
+    )
+    .unwrap();
+    assert_eq!(session.store.workspaces[0].name, "Existing workspace");
+    assert_eq!(session.settings, preferences);
+    assert_eq!(Settings::load(&settings::path_for(&current)), preferences);
+    assert_eq!(std::fs::read(&previous).unwrap(), previous_data);
+    assert_eq!(
+        std::fs::read(&previous_settings).unwrap(),
+        previous_preferences
+    );
+}

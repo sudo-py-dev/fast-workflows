@@ -1,0 +1,266 @@
+use crate::i18n::tr;
+use crate::store::{Item, Kind, Launch, Result};
+use std::path::Path;
+use std::process::Command;
+use url::Url;
+
+const SHELL_EXTENSIONS: &[&str] = &[
+    "exe",
+    "com",
+    "scr",
+    "pif",
+    "bat",
+    "cmd",
+    "msi",
+    "msp",
+    "msc",
+    "cpl",
+    "ps1",
+    "psm1",
+    "ps1xml",
+    "vbs",
+    "vbe",
+    "js",
+    "jse",
+    "wsf",
+    "wsh",
+    "hta",
+    "lnk",
+    "url",
+    "reg",
+    "inf",
+    "scf",
+    "jar",
+    "application",
+    "appref-ms",
+    "gadget",
+    "xbap",
+    "cer",
+    "settingcontent-ms",
+    "library-ms",
+    "search-ms",
+    "appx",
+    "msix",
+    "diagcab",
+    "desktop",
+    "sh",
+];
+
+const INTERPRETERS: &[&str] = &[
+    "cmd",
+    "powershell",
+    "pwsh",
+    "wscript",
+    "cscript",
+    "mshta",
+    "rundll32",
+    "regsvr32",
+    "msiexec",
+    "bash",
+    "sh",
+    "wsl",
+    "python",
+    "pythonw",
+    "node",
+    "java",
+    "javaw",
+    "msbuild",
+    "installutil",
+    "regasm",
+    "forfiles",
+    "schtasks",
+    "at",
+    "explorer",
+];
+
+pub fn validate_target(kind: Kind, target: &str) -> Result<()> {
+    if target.is_empty() || target.trim() != target || target.chars().any(char::is_control) {
+        return Err(
+            tr!("Enter a target without surrounding whitespace or control characters.").into(),
+        );
+    }
+    if kind == Kind::Link {
+        let (scheme, rest) = target
+            .split_once("://")
+            .ok_or_else(|| tr!("Enter a full HTTP or HTTPS link."))?;
+        let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+        let valid_scheme =
+            scheme.eq_ignore_ascii_case("http") || scheme.eq_ignore_ascii_case("https");
+        if !valid_scheme
+            || authority.is_empty()
+            || !authority.is_ascii()
+            || authority.contains(['@', '%'])
+            || target.contains('\\')
+            || target.chars().any(char::is_whitespace)
+            || !Url::parse(target).is_ok_and(|url| url.has_host())
+        {
+            return Err(tr!("Enter a full HTTP or HTTPS link with an unambiguous host.").into());
+        }
+        return Ok(());
+    }
+    let path = Path::new(target);
+    if !path.is_absolute()
+        || (cfg!(windows) && target.starts_with(r"\\?\"))
+        || (cfg!(windows) && target.starts_with(r"\\.\"))
+    {
+        return Err(tr!("Enter a full filesystem path.").into());
+    }
+    if cfg!(windows) {
+        let rest = if target.as_bytes().get(1) == Some(&b':') {
+            &target[2..]
+        } else {
+            target
+        };
+        if rest.contains(':') {
+            return Err(tr!("Alternate data streams are unavailable.").into());
+        }
+    }
+    let extension = Path::new(target.trim_end_matches(['.', ' ']))
+        .extension()
+        .and_then(|value| value.to_str())
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if kind == Kind::Program && cfg!(windows) && extension != "exe" {
+        return Err(tr!("Select a Windows .exe program.").into());
+    }
+    if matches!(kind, Kind::File | Kind::Folder) && SHELL_EXTENSIONS.contains(&extension.as_str()) {
+        return Err(tr!("This target can run code through its default handler.").into());
+    }
+    Ok(())
+}
+
+fn check_path(target: &str, folder: bool) -> Result<()> {
+    let path = Path::new(target);
+    for ancestor in path.ancestors() {
+        let metadata = ancestor.symlink_metadata()?;
+        #[cfg(windows)]
+        let redirected = {
+            use std::os::windows::fs::MetadataExt;
+            metadata.file_attributes() & 0x400 != 0
+        };
+        #[cfg(not(windows))]
+        let redirected = metadata.is_symlink();
+        if redirected {
+            return Err(tr!("The path crosses a filesystem link or reparse point.").into());
+        }
+    }
+    let metadata = path.metadata()?;
+    if (folder && !metadata.is_dir()) || (!folder && !metadata.is_file()) {
+        return Err(tr!("The saved target is a different resource type.").into());
+    }
+    Ok(())
+}
+
+fn is_app_bundle(path: &str) -> bool {
+    cfg!(target_os = "macos")
+        && Path::new(path)
+            .extension()
+            .and_then(|ext| ext.to_str())
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("app"))
+}
+
+pub fn preflight<'a>(item: &Item, preference: Option<&'a Launch>) -> Result<Option<&'a str>> {
+    validate_target(item.kind, &item.target)?;
+    if item.kind != Kind::Link {
+        check_path(
+            &item.target,
+            item.kind == Kind::Folder
+                || (item.kind == Kind::Program && is_app_bundle(&item.target)),
+        )?;
+    }
+    let executable = match (item.kind, preference) {
+        (Kind::Link, Some(config)) if config.open_with.is_none() => config.browser.as_deref(),
+        (Kind::File | Kind::Folder, Some(config)) if config.browser.is_none() => {
+            config.open_with.as_deref()
+        }
+        (_, None)
+        | (
+            Kind::Program,
+            Some(Launch {
+                open_with: None,
+                browser: None,
+            }),
+        ) => None,
+        _ => return Err(tr!("The saved launch preference does not match this resource.").into()),
+    };
+    if let Some(program) = executable {
+        validate_handler(program)?;
+        check_path(program, is_app_bundle(program))?;
+    }
+    Ok(executable)
+}
+
+pub fn launch(item: &Item, preference: Option<&Launch>) -> Result<()> {
+    if let Some(program) = preflight(item, preference)? {
+        if is_app_bundle(program) {
+            let result = Command::new("/usr/bin/open")
+                .arg("-a")
+                .arg(program)
+                .arg(&item.target)
+                .status()?;
+            if !result.success() {
+                return Err(
+                    "macOS did not accept the request to open with the saved application.".into(),
+                );
+            }
+        } else {
+            start(Command::new(program).arg(&item.target))?;
+        }
+    } else if item.kind == Kind::Program && !is_app_bundle(&item.target) {
+        start(&mut Command::new(&item.target))?;
+    } else {
+        open::that_detached(&item.target)?;
+    }
+    Ok(())
+}
+
+pub fn validate_handler(program: &str) -> Result<()> {
+    validate_target(Kind::Program, program)?;
+    let name = Path::new(program)
+        .file_stem()
+        .and_then(|value| value.to_str())
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if INTERPRETERS.contains(&name.as_str()) {
+        return Err(tr!("The saved handler is an interpreter.").into());
+    }
+    Ok(())
+}
+
+fn start(command: &mut Command) -> Result<()> {
+    let child = command.spawn()?;
+    #[cfg(unix)]
+    {
+        let mut child = child;
+        // Reap exited programs without keeping the workspace launch worker busy.
+        std::thread::spawn(move || {
+            let _ = child.wait();
+        });
+    }
+    #[cfg(not(unix))]
+    drop(child);
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn enforces_explicit_urls_and_paths() {
+        for target in [
+            "file:///tmp/test",
+            "https:///example.com",
+            "https://user@example.com",
+            "https://%65xample.com",
+            "https://example.com\\launch",
+            "https://example.com/a b",
+        ] {
+            assert!(validate_target(Kind::Link, target).is_err(), "{target}");
+        }
+        assert!(validate_target(Kind::Link, "https://example.com/a?b=c").is_ok());
+        assert!(validate_target(Kind::Program, "notepad").is_err());
+        let path = std::env::temp_dir().join("tool.CmD. ");
+        assert!(validate_target(Kind::File, path.to_str().unwrap()).is_err());
+    }
+}

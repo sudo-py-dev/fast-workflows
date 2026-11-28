@@ -1,0 +1,160 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { WorkspaceCard } from "../types.slint";
+import { Action, Caption, Card, Chip, EmptyState, IconAction, Icons, PageHeader, Row, SearchField } from "../components.slint";
+
+component WorkspaceTile inherits Rectangle {
+    in property <WorkspaceCard> data;
+    background: touch.has-hover && !App.busy ? Theme.hover : Theme.surface;
+    border-color: Theme.line;
+    border-width: 1px;
+    border-radius: Theme.radius-lg;
+    animate background { duration: Theme.motion-fast; }
+
+    touch := TouchArea {
+        mouse-cursor: App.busy ? default : pointer;
+        clicked => {
+            if !App.busy {
+                App.open-details(root.data.index);
+            }
+        }
+    }
+
+    Row {
+        padding: Theme.space-3;
+        padding-left: Theme.space-4;
+        padding-right: Theme.space-3;
+        spacing: Theme.space-3;
+
+        Rectangle {
+            width: 44px;
+            height: 44px;
+            border-radius: Theme.radius-md;
+            clip: true;
+            background: root.data.accent.alpha > 0 ? root.data.accent : Theme.tint;
+            Text {
+                text: root.data.monogram;
+                color: root.data.accent.alpha > 0 ? root.data.ink : Theme.accent;
+                font-size: 18px;
+                font-weight: 700;
+                accessible-role: none;
+            }
+            if root.data.artwork.width > 0: Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.data.artwork;
+                image-fit: cover;
+                accessible-role: none;
+            }
+        }
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            alignment: center;
+            spacing: Theme.space-1;
+            Text {
+                text: root.data.name;
+                color: Theme.text;
+                font-size: Theme.font-title;
+                font-weight: 650;
+                horizontal-alignment: Theme.start;
+                overflow: elide;
+            }
+            Row {
+                spacing: Theme.space-2;
+                Chip {
+                    text: root.data.category;
+                    icon: Icons.tag;
+                }
+                Caption {
+                    horizontal-stretch: 1;
+                    text: @tr("{n} item" | "{n} items" % root.data.item-count) + "  ·  " + root.data.last-opened;
+                }
+            }
+        }
+
+        IconAction {
+            icon: Icons.edit;
+            label: @tr("Edit {0}", root.data.name);
+            enabled: !App.busy;
+            clicked => { App.open-details(root.data.index); }
+        }
+        Action {
+            text: @tr("Launch");
+            icon: Icons.launch;
+            enabled: !App.busy;
+            clicked => { App.open-launch(root.data.index); }
+        }
+    }
+}
+
+export component HomePage inherits VerticalLayout {
+    spacing: Theme.space-4;
+
+    PageHeader {
+        can-go-back: false;
+        title: @tr("Workspaces");
+        Action {
+            text: @tr("New workspace");
+            icon: Icons.plus;
+            primary: true;
+            enabled: !App.busy;
+            clicked => { App.status = ""; App.creating-workspace = true; }
+        }
+        if App.capture-supported: Action {
+            text: @tr("Capture");
+            icon: Icons.capture;
+            enabled: !App.busy;
+            clicked => { App.open-capture(); }
+        }
+        IconAction {
+            icon: Icons.settings;
+            label: @tr("Settings");
+            enabled: !App.busy;
+            clicked => { App.settings = true; }
+        }
+    }
+
+    if App.workspace-total > 4: SearchField {
+        text <=> App.workspace-query;
+        placeholder: @tr("Search workspaces");
+        edited(text) => { App.filter-workspaces(text); }
+    }
+
+    if App.workspace-total == 0: Card {
+        vertical-stretch: 1;
+        EmptyState {
+            vertical-stretch: 1;
+            title: @tr("No workspaces yet");
+        }
+    }
+
+    if App.workspace-total > 0 && App.workspaces.length == 0: Card {
+        vertical-stretch: 1;
+        EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.search;
+            title: @tr("No workspaces match");
+            Action {
+                text: @tr("Clear search");
+                icon: Icons.close;
+                clicked => {
+                    App.workspace-query = "";
+                    App.filter-workspaces("");
+                }
+            }
+        }
+    }
+
+    if App.workspaces.length > 0: ListView {
+        vertical-stretch: 1;
+        for workspace in App.workspaces: VerticalLayout {
+            padding-bottom: Theme.space-2;
+            WorkspaceTile {
+                data: workspace;
+            }
+        }
+    }
+}

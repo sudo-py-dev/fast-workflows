@@ -1,0 +1,130 @@
+import { ComboBox, ScrollView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App, AboutLink } from "../state.slint";
+import { WorkspaceDialog } from "workspace-dialogs.slint";
+import { Action, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
+
+export component SettingsPage inherits WorkspaceDialog {
+    title: @tr("Settings");
+    subtitle: @tr("Changes apply right away.");
+    panel-width: 960px;
+    panel-height: root.height;
+    dismissed => { App.settings = false; }
+
+    ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: Theme.space-2;
+            padding-bottom: Theme.space-2;
+            // Keeps the cards clear of the scroll bar.
+            padding-right: Theme.space-3;
+
+            GroupTitle { text: @tr("General"); }
+            ListCard {
+                SettingRow {
+                    icon: Icons.language;
+                    title: @tr("Language");
+                    ComboBox {
+                        width: 200px;
+                        horizontal-stretch: 0;
+                        model: App.language-names;
+                        current-index: App.language-index;
+                        accessible-label: @tr("Language");
+                        selected => { App.set-language(self.current-index); }
+                    }
+                }
+                RowDivider { }
+                SettingRow {
+                    icon: Icons.appearance;
+                    title: @tr("Appearance");
+                    description: @tr("System follows your desktop's light or dark setting.");
+                    Segmented {
+                        options: [
+                            { label: @tr("Light"), icon: Icons.sun },
+                            { label: @tr("Dark"), icon: Icons.moon },
+                            { label: @tr("System"), icon: Icons.system },
+                        ];
+                        // Settings store System, Light, Dark; the control shows Light, Dark, System.
+                        current: App.appearance-index == 0 ? 2 : App.appearance-index - 1;
+                        chosen(index) => { App.set-appearance(index == 2 ? 0 : index + 1); }
+                    }
+                }
+            }
+
+            Rectangle { height: Theme.space-2; }
+            GroupTitle { text: @tr("Launching"); }
+            ListCard {
+                SettingRow {
+                    icon: Icons.launch;
+                    title: @tr("Check what is already open");
+                    description: @tr("Before launching, list items that are already open so you can skip them.");
+                    Toggle {
+                        checked: App.check-open-items;
+                        label: @tr("Check what is already open");
+                        toggled(on) => { App.set-check-open-items(on); }
+                    }
+                }
+            }
+
+            Rectangle { height: Theme.space-2; }
+            GroupTitle { text: @tr("Data"); }
+            ListCard {
+                SettingRow {
+                    icon: Icons.database;
+                    title: @tr("Workspace data folder");
+                    description: App.data-folder;
+                    description-is-path: true;
+                    Rectangle {
+                        width: open-folder.preferred-width;
+                        height: Theme.control;
+                        open-folder := Action {
+                            width: parent.width;
+                            text: @tr("Open folder");
+                            icon: Icons.folder;
+                            enabled: App.data-folder != "";
+                            clicked => { App.open-data-folder(); }
+                        }
+                    }
+                }
+            }
+
+            Rectangle { height: Theme.space-2; }
+            GroupTitle { text: @tr("About"); }
+            ListCard {
+                SettingRow {
+                    icon: Icons.brand;
+                    full-color-icon: true;
+                    title: @tr("Fast Workflows");
+                    Chip {
+                        text: "v" + App.version;
+                    }
+                }
+                RowDivider { }
+                LinkRow {
+                    icon: Icons.github;
+                    title: @tr("Source code");
+                    clicked => { App.open-link(AboutLink.source); }
+                }
+                RowDivider { }
+                LinkRow {
+                    icon: Icons.bug;
+                    title: @tr("Report a problem");
+                    clicked => { App.open-link(AboutLink.issues); }
+                }
+                RowDivider { }
+                LinkRow {
+                    icon: Icons.tag;
+                    title: @tr("Release history");
+                    clicked => { App.open-link(AboutLink.releases); }
+                }
+                RowDivider { }
+                LinkRow {
+                    icon: Icons.license;
+                    title: @tr("License");
+                    clicked => { App.open-link(AboutLink.license); }
+                }
+            }
+        }
+    }
+}

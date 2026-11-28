@@ -1,0 +1,142 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { Action, Card, Chip, EmptyState, Icons, ItemIcon, ItemText, ListRow, PageHeader, Row, Spacer, TickBox } from "../components.slint";
+
+// Cancel and the page's main action at the trailing end.
+component Footer inherits Row {
+    in property <string> confirm;
+    in property <image> confirm-icon: Icons.launch;
+    in property <bool> confirm-enabled: true;
+    callback cancel();
+    callback confirmed();
+
+    Spacer { }
+    Action {
+        text: @tr("Cancel");
+        quiet: true;
+        clicked => { root.cancel(); }
+    }
+    Action {
+        text: root.confirm;
+        icon: root.confirm-icon;
+        primary: true;
+        enabled: root.confirm-enabled && !App.busy;
+        clicked => { root.confirmed(); }
+    }
+}
+
+export component LaunchPage inherits VerticalLayout {
+    spacing: Theme.space-4;
+    property <bool> all-checked: App.launch-count == App.resources.length;
+
+    PageHeader {
+        title: App.workspace-name;
+        subtitle: App.resources.length > 0
+            ? @tr("{0} of {1} selected", App.launch-count, App.resources.length)
+            : "";
+        if App.resources.length > 1: Action {
+            text: root.all-checked ? @tr("Select none") : @tr("Select all");
+            quiet: true;
+            clicked => { App.select-all-resources(!root.all-checked); }
+        }
+    }
+
+    if App.resources.length == 0: Card {
+        vertical-stretch: 1;
+        EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.plus;
+            title: @tr("This workspace has no items yet");
+            Action {
+                text: @tr("Add items");
+                icon: Icons.plus;
+                primary: true;
+                clicked => {
+                    App.launch-panel = false;
+                    App.details = true;
+                }
+            }
+        }
+    }
+
+    if App.resources.length > 0: Card {
+        vertical-stretch: 1;
+        pad: Theme.space-2;
+        ListView {
+            vertical-stretch: 1;
+            for resource[index] in App.resources: ListRow {
+                last: index == App.resources.length - 1;
+                TickBox {
+                    checked: resource.checked;
+                    label: resource.name;
+                    toggled(on) => { App.toggle-resource(index, on); }
+                }
+                ItemIcon {
+                    kind: resource.kind-index;
+                    icon: resource.icon;
+                }
+                ItemText {
+                    name: resource.name;
+                    target: resource.target;
+                }
+            }
+        }
+    }
+
+    if App.resources.length > 0: Footer {
+        confirm: @tr("Launch {n} item" | "Launch {n} items" % App.launch-count);
+        confirm-enabled: App.launch-count > 0;
+        cancel => { App.launch-panel = false; }
+        confirmed => { App.launch-resources(-1); }
+    }
+}
+
+export component ReviewPage inherits VerticalLayout {
+    spacing: Theme.space-4;
+
+    PageHeader {
+        can-go-back: false;
+        title: @tr("Review before opening");
+        subtitle: @tr("Unavailable items are skipped. Select any open items you want to open again.");
+    }
+
+    Card {
+        vertical-stretch: 1;
+        pad: Theme.space-2;
+        ListView {
+            vertical-stretch: 1;
+            for app[index] in App.open-programs: ListRow {
+                last: index == App.open-programs.length - 1;
+                dimmed: app.blocked;
+                TickBox {
+                    checked: app.checked;
+                    enabled: !app.blocked;
+                    label: @tr("Open {0} again", app.name);
+                    toggled(on) => { App.toggle-open-program(index, on); }
+                }
+                ItemIcon {
+                    kind: app.kind-index;
+                    icon: app.icon;
+                }
+                ItemText {
+                    name: app.name;
+                    target: app.target;
+                }
+                Chip {
+                    max-width: 320px;
+                    icon: app.blocked ? Icons.warning : Icons.info;
+                    text: app.blocked ? @tr("Unavailable: {0}", app.detail) : app.detail;
+                    fill: app.blocked ? Theme.danger-tint : Theme.warning-tint;
+                    ink: app.blocked ? Theme.danger : Theme.warning;
+                }
+            }
+        }
+    }
+
+    Footer {
+        confirm: @tr("Continue opening");
+        cancel => { App.finish-open-program-review(false); }
+        confirmed => { App.finish-open-program-review(true); }
+    }
+}

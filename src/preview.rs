@@ -1,0 +1,224 @@
+//! Renders the main screens to PNG files for visual review without a display.
+//!
+//! ```sh
+//! FAST_WORKFLOWS_PREVIEW_DIR=/tmp/previews cargo test preview -- --ignored
+//! FAST_WORKFLOWS_PREVIEW_DIR=/tmp/previews FAST_WORKFLOWS_LANG=he cargo test preview -- --ignored
+//! ```
+
+use crate::app::{AppState, Session, connect};
+use crate::settings::{Appearance, Settings};
+use crate::store::Kind;
+use crate::store::Repository;
+use crate::{MainWindow, Theme};
+use crate::{icons, platform, settings_page};
+use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
+use slint::platform::{Platform, WindowAdapter};
+use slint::{ComponentHandle, PhysicalSize};
+use std::{cell::RefCell, path::Path, rc::Rc};
+
+struct Preview(Rc<MinimalSoftwareWindow>);
+
+impl Platform for Preview {
+    fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
+        Ok(self.0.clone())
+    }
+}
+
+fn save(ui: &MainWindow, window: &MinimalSoftwareWindow, dir: &Path, name: &str) {
+    // Let layouts, list views, and fade-ins settle before capturing.
+    for _ in 0..6 {
+        std::thread::sleep(std::time::Duration::from_millis(60));
+        slint::platform::update_timers_and_animations();
+        window.request_redraw();
+        // Render each frame like an event loop does, so animations advance.
+        let size = window.size();
+        let mut frame = vec![
+            slint::platform::software_renderer::PremultipliedRgbaColor::default();
+            (size.width * size.height) as usize
+        ];
+        window.draw_if_needed(|renderer| {
+            renderer.render(&mut frame, size.width as usize);
+        });
+    }
+    let snapshot = ui.window().take_snapshot().unwrap();
+    let file = std::fs::File::create(dir.join(format!("{name}.png"))).unwrap();
+    let mut encoder = png::Encoder::new(file, snapshot.width(), snapshot.height());
+    encoder.set_color(png::ColorType::Rgba);
+    encoder.set_depth(png::BitDepth::Eight);
+    encoder
+        .write_header()
+        .unwrap()
+        .write_image_data(snapshot.as_bytes())
+        .unwrap();
+}
+
+#[test]
+#[ignore = "writes PNG previews to FAST_WORKFLOWS_PREVIEW_DIR"]
+fn preview() {
+    let dir =
+        std::env::var_os("FAST_WORKFLOWS_PREVIEW_DIR").expect("set FAST_WORKFLOWS_PREVIEW_DIR");
+    let dir = Path::new(&dir);
+    std::fs::create_dir_all(dir).unwrap();
+    let window = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
+    slint::platform::set_platform(Box::new(Preview(window.clone()))).unwrap();
+    window.set_size(PhysicalSize::new(1080, 720));
+
+    let store_dir = tempfile::tempdir().unwrap();
+    let (repository, store) = Repository::open(store_dir.path().join("store.json"), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let language = std::env::var("FAST_WORKFLOWS_LANG").unwrap_or_else(|_| "en".into());
+    let mut settings = Settings {
+        language: language.clone(),
+        ..Settings::default()
+    };
+    settings_page::apply(&ui, &settings);
+    let rtl = ui.global::<Theme>().get_rtl();
+    let suffix = if language == "en" {
+        String::new()
+    } else {
+        format!("-{language}")
+    };
+    let save = |ui: &MainWindow, window: &MinimalSoftwareWindow, dir: &Path, name: &str| {
+        icons::fill_now(ui);
+        save(ui, window, dir, &format!("{name}{suffix}"))
+    };
+    let session = Rc::new(RefCell::new(Session::new(repository, store)));
+    session.borrow().refresh(&ui);
+    connect(&ui, session);
+    let app = ui.app();
+    ui.show().unwrap();
+    save(&ui, &window, dir, "home-empty");
+
+    // Real applications from this desktop, so the previews show their icons.
+    let programs: Vec<_> = platform::scan(false)
+        .found
+        .into_iter()
+        .filter(|found| found.kind == Kind::Program)
+        .take(3)
+        .collect();
+    let names = if rtl {
+        [
+            "פוקוס של בוקר",
+            "סקירת לקוח — עיצוב מחדש",
+            "קריאה לסוף השבוע",
+        ]
+    } else {
+        [
+            "Morning focus",
+            "Client review — Northwind redesign",
+            "Weekend reading",
+        ]
+    };
+    for name in names {
+        assert!(app.invoke_create_workspace(name.into()));
+        for link in [
+            "https://figma.example.com/file/42",
+            "https://docs.example.com/brief",
+        ] {
+            assert!(app.invoke_add_resource(0, "".into(), link.into()));
+        }
+        for program in &programs {
+            assert!(app.invoke_add_resource(
+                3,
+                program.name.as_str().into(),
+                program.target.as_str().into()
+            ));
+        }
+        let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".into());
+        assert!(app.invoke_add_resource(2, "".into(), home.into()));
+    }
+    for name in if rtl {
+        ["מחקר", "חשבונות"]
+    } else {
+        ["Research", "Finances"]
+    } {
+        assert!(app.invoke_create_workspace(name.into()));
+    }
+    assert!(app.invoke_save_card_design("#2f6f4f".into(), "".into()));
+    app.invoke_select_workspace(0);
+    app.set_status(crate::i18n::translate("Workspace details saved.").into());
+    save(&ui, &window, dir, "home");
+
+    app.invoke_open_details(1);
+    app.invoke_reset_details();
+    save(&ui, &window, dir, "details");
+
+    app.set_draft_description("Quarterly review with the design team".into());
+    app.invoke_back();
+    save(&ui, &window, dir, "details-unsaved");
+    app.invoke_reset_details();
+    app.set_confirm_discard(false);
+
+    app.set_confirm_delete(true);
+    save(&ui, &window, dir, "confirm-delete");
+    app.set_confirm_delete(false);
+
+    crate::apps_page::preload(platform::installed());
+    app.invoke_open_installed();
+    app.invoke_toggle_installed(1, true);
+    app.invoke_toggle_installed(3, true);
+    save(&ui, &window, dir, "apps");
+    app.set_apps(false);
+
+    app.invoke_reset_launch_choices();
+    app.set_launch_panel(true);
+    save(&ui, &window, dir, "launch");
+    app.set_launch_panel(false);
+
+    app.set_launch_results(crate::app::model(vec![
+        crate::LaunchResultRow {
+            ok: true,
+            name: "figma.example.com".into(),
+            target: "https://figma.example.com/file/42".into(),
+            message: crate::i18n::translate("Open request sent").into(),
+        },
+        crate::LaunchResultRow {
+            ok: false,
+            name: "Projects".into(),
+            target: "/home/user/Projects".into(),
+            message: crate::i18n::translate("Enter a full filesystem path.").into(),
+        },
+    ]));
+    app.set_showing_results(true);
+    save(&ui, &window, dir, "results");
+    app.set_showing_results(false);
+    app.set_details(false);
+
+    app.set_capture(true);
+    let mut rows: Vec<crate::CaptureRow> = programs
+        .iter()
+        .map(|found| crate::CaptureRow {
+            kind_index: found.kind.index(),
+            name: found.name.as_str().into(),
+            target: found.target.as_str().into(),
+            ..Default::default()
+        })
+        .collect();
+    rows.push(crate::CaptureRow {
+        kind_index: Kind::Link.index(),
+        name: "docs.example.com".into(),
+        target: "https://docs.example.com/brief".into(),
+        ..Default::default()
+    });
+    app.set_capture_rows(crate::app::model(rows));
+    app.invoke_stage_capture(0);
+    app.set_status("".into());
+    save(&ui, &window, dir, "capture");
+    app.set_capture(false);
+
+    app.set_settings(true);
+    save(&ui, &window, dir, "settings");
+    app.set_settings(false);
+
+    assert!(!app.invoke_add_resource(0, "".into(), "not a link".into()));
+    save(&ui, &window, dir, "home-error");
+
+    settings.appearance = Appearance::Dark;
+    settings_page::apply(&ui, &settings);
+    save(&ui, &window, dir, "home-dark");
+    app.invoke_open_details(1);
+    save(&ui, &window, dir, "details-dark");
+    app.set_details(false);
+    app.set_settings(true);
+    save(&ui, &window, dir, "settings-dark");
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fast Workflows
+Comment=Reopen saved groups of applications, folders, files, and links
+Exec=fast-workflows
+Icon=fast-workflows
+Terminal=false
+Categories=Utility;

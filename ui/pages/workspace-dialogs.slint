@@ -1,0 +1,279 @@
+import { App } from "../state.slint";
+import { Theme } from "../theme.slint";
+import { Action, Caption, Card, Field, IconAction, Icons, Kinds, SectionTitle, Spacer, TextField } from "../components.slint";
+
+export component WorkspaceDialog inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <length> panel-width: 480px;
+    in property <length> panel-height;
+    property <bool> has-error: App.status-tone == 2 && App.status != "";
+    callback dismissed();
+    callback focus-content();
+    focus-content => { close-button.focus(); }
+
+    background: Theme.dark ? #000000a6 : #0f172a73;
+    opacity: 0;
+    init => { self.opacity = 1; }
+    animate opacity { duration: Theme.motion-fast; }
+
+    // A popup takes focus from its opener after first measuring its contents.
+    Timer {
+        interval: 1ms;
+        triggered => {
+            self.stop();
+            root.focus-content();
+        }
+    }
+
+    TouchArea { }
+    FocusScope {
+        key-pressed(event) => {
+            if event.text == Key.Escape && !App.busy {
+                root.dismissed();
+                return accept;
+            }
+            reject
+        }
+
+        Card {
+            width: min(root.panel-width, root.width - 2 * Theme.space-5);
+            height: min(root.panel-height + (root.has-error ? 56px : 0px), root.height - 2 * Theme.space-5);
+            x: (root.width - self.width) / 2;
+            y: (root.height - self.height) / 2;
+            pad: Theme.space-5;
+            gap: Theme.space-4;
+            accessible-role: groupbox;
+            accessible-label: root.title;
+
+            HorizontalLayout {
+                spacing: Theme.space-2;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    spacing: 2px;
+                    SectionTitle {
+                        text: root.title;
+                        font-size: root.subtitle == "" ? Theme.font-title : Theme.font-display;
+                        font-weight: root.subtitle == "" ? 650 : 700;
+                    }
+                    if root.subtitle != "": Caption {
+                        text: root.subtitle;
+                        font-size: Theme.font-body;
+                    }
+                }
+                close-button := IconAction {
+                    icon: Icons.close;
+                    label: @tr("Close");
+                    enabled: !App.busy;
+                    clicked => { root.dismissed(); }
+                }
+            }
+            if root.has-error: Text {
+                text: App.status;
+                height: 40px;
+                vertical-alignment: center;
+                color: Theme.danger;
+                wrap: word-wrap;
+                horizontal-alignment: Theme.start;
+            }
+            @children
+        }
+    }
+}
+
+export component NewWorkspaceDialog inherits WorkspaceDialog {
+    title: @tr("New workspace");
+    panel-height: 216px;
+    dismissed => { App.creating-workspace = false; }
+    focus-content => { name-input.focus(); }
+
+    function create() {
+        if !App.busy && name-input.text != "" && App.create-workspace(name-input.text) {
+            App.creating-workspace = false;
+            App.reset-details();
+            App.editing-item = -1;
+            App.details = true;
+        }
+    }
+
+    Field {
+        label: @tr("Name");
+        name-input := TextField {
+            label: @tr("Workspace name");
+            placeholder: @tr("New workspace name");
+            accepted => { root.create(); }
+        }
+    }
+    HorizontalLayout {
+        spacing: Theme.space-2;
+        Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            clicked => { root.dismissed(); }
+        }
+        Action {
+            text: @tr("Create");
+            primary: true;
+            enabled: !App.busy && name-input.text != "";
+            clicked => { root.create(); }
+        }
+    }
+}
+
+export component AddResourceDialog inherits WorkspaceDialog {
+    property <int> kind: App.adding-kind;
+    property <string> target-label: root.kind == 0 ? @tr("Address") : @tr("Full path");
+    title: @tr("Add {0}", Kinds.label(root.kind));
+    panel-height: 284px;
+    dismissed => { App.adding-kind = -1; }
+    focus-content => { target.focus(); }
+
+    function add() {
+        if !App.busy && target.text != "" && App.add-resource(root.kind, item-name.text, target.text) {
+            App.adding-kind = -1;
+        }
+    }
+
+    Field {
+        label: root.target-label;
+        HorizontalLayout {
+            spacing: Theme.space-2;
+            target := TextField {
+                text <=> App.draft-target;
+                left-to-right: true;
+                placeholder: root.kind == 0 ? "https://" : "";
+                label: root.target-label;
+                accepted => { root.add(); }
+            }
+            if App.file-picker-supported && root.kind > 0: Action {
+                text: @tr("Browse");
+                icon: Icons.folder;
+                enabled: !App.busy;
+                clicked => { App.pick-path(root.kind); }
+            }
+        }
+    }
+    Field {
+        label: @tr("Name (optional)");
+        item-name := TextField {
+            label: @tr("Name (optional)");
+            accepted => { root.add(); }
+        }
+    }
+    HorizontalLayout {
+        spacing: Theme.space-2;
+        Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            enabled: !App.busy;
+            clicked => { root.dismissed(); }
+        }
+        Action {
+            text: @tr("Add");
+            primary: true;
+            enabled: !App.busy && target.text != "";
+            clicked => { root.add(); }
+        }
+    }
+}
+
+export component AddItemMenu inherits Action {
+    text: @tr("Add item");
+    icon: Icons.arrow-down;
+    enabled: !App.busy;
+    clicked => { menu.show(); }
+
+    function add-kind(kind: int) {
+        menu.close();
+        App.status = "";
+        App.draft-target = "";
+        App.adding-kind = kind;
+    }
+
+    menu := PopupWindow {
+        width: 232px;
+        property <int> option-count: 5 + (App.workspace-total > 1 ? 1 : 0) + (App.capture-supported ? 1 : 0);
+        height: self.option-count * Theme.control + (self.option-count - 1) * Theme.space-1 + 2 * Theme.space-2;
+        x: Theme.rtl ? 0px : root.width - self.width;
+        y: root.height + Theme.space-1;
+        close-policy: close-on-click-outside;
+        init => { installed-apps.focus(); }
+        Card {
+            pad: 0px;
+            gap: 0px;
+            VerticalLayout {
+                padding: Theme.space-2;
+                spacing: Theme.space-1;
+                installed-apps := Action {
+                    text: @tr("Installed apps");
+                    icon: Icons.apps;
+                    quiet: true;
+                    horizontal-stretch: 1;
+                    clicked => {
+                        menu.close();
+                        App.status = "";
+                        App.open-installed();
+                    }
+                }
+                for kind in [0, 1, 2, 3]: Action {
+                    text: Kinds.label(kind);
+                    icon: Kinds.icon(kind);
+                    quiet: true;
+                    horizontal-stretch: 1;
+                    clicked => { root.add-kind(kind); }
+                }
+                if App.workspace-total > 1: Action {
+                    text: @tr("Copy from workspace");
+                    icon: Icons.copy;
+                    quiet: true;
+                    horizontal-stretch: 1;
+                    clicked => {
+                        menu.close();
+                        App.status = "";
+                        App.filter-picker("");
+                        App.picker = true;
+                    }
+                }
+                if App.capture-supported: Action {
+                    text: @tr("Add from open items");
+                    icon: Icons.capture;
+                    quiet: true;
+                    horizontal-stretch: 1;
+                    clicked => {
+                        menu.close();
+                        App.open-capture();
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Dialog lists use a fixed row height so their scroll area can size independently.
+export component DialogListRow inherits Rectangle {
+    in property <bool> last;
+    height: 56px;
+    border-radius: Theme.radius-md;
+    background: hover.has-hover ? Theme.hover : transparent;
+    animate background { duration: Theme.motion-fast; }
+
+    hover := TouchArea { }
+
+    HorizontalLayout {
+        padding-left: Theme.space-2;
+        padding-right: Theme.space-2;
+        spacing: Theme.space-3;
+        cross-axis-alignment: center;
+        @children
+    }
+
+    if !root.last: Rectangle {
+        y: parent.height - 1px;
+        width: parent.width;
+        height: 1px;
+        background: Theme.line;
+    }
+}

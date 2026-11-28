@@ -1,0 +1,296 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { AddItemMenu, WorkspaceDialog } from "workspace-dialogs.slint";
+import { ResourceRow } from "../types.slint";
+import { Action, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
+
+component ResourceItem inherits VerticalLayout {
+    in property <ResourceRow> data;
+    in property <int> index;
+    in property <bool> last;
+    in property <bool> editing;
+    callback toggle-editor();
+    property <string> handler-text: root.data.handler;
+    padding-bottom: root.editing ? Theme.space-2 : 0;
+
+    ListRow {
+        last: root.last || root.editing;
+        ItemIcon {
+            kind: root.data.kind-index;
+            icon: root.data.icon;
+        }
+        ItemText {
+            name: root.data.name;
+            target: root.data.target;
+            note: root.data.description;
+        }
+        IconAction {
+            icon: Icons.arrow-up;
+            label: @tr("Move {0} up", root.data.name);
+            enabled: !App.busy && App.editing-item < 0 && root.index > 0;
+            clicked => { App.move-resource(root.index, root.index - 1); }
+        }
+        IconAction {
+            icon: Icons.arrow-down;
+            label: @tr("Move {0} down", root.data.name);
+            enabled: !App.busy && App.editing-item < 0 && root.index + 1 < App.resources.length;
+            clicked => { App.move-resource(root.index, root.index + 1); }
+        }
+        IconAction {
+            icon: Icons.open;
+            label: @tr("Open {0}", root.data.name);
+            enabled: !App.busy && !root.editing;
+            clicked => { App.launch-resources(root.index); }
+        }
+        IconAction {
+            icon: root.editing ? Icons.close : Icons.edit;
+            label: root.editing ? @tr("Close editor") : @tr("Edit {0}", root.data.name);
+            enabled: !App.busy;
+            clicked => {
+                root.handler-text = root.data.handler;
+                root.toggle-editor();
+            }
+        }
+    }
+
+    if root.editing: Inset {
+        Row {
+            spacing: Theme.space-3;
+            Field {
+                horizontal-stretch: 1;
+                label: @tr("Name");
+                item-name := TextField {
+                    text: root.data.name;
+                    label: @tr("Item name");
+                }
+            }
+            Field {
+                horizontal-stretch: 2;
+                label: @tr("Description");
+                item-description := TextField {
+                    text: root.data.description;
+                    placeholder: @tr("Optional");
+                    label: @tr("Item description");
+                }
+            }
+            if root.data.handler-available: Field {
+                horizontal-stretch: 2;
+                label: @tr("Open with");
+                TextField {
+                    text: root.data.handler;
+                    left-to-right: true;
+                    placeholder: @tr("Default program");
+                    label: @tr("Browser or program to open this item with");
+                    edited(text) => { root.handler-text = text; }
+                }
+            }
+        }
+        Row {
+            IconAction {
+                icon: Icons.trash;
+                label: @tr("Remove from workspace");
+                danger: true;
+                enabled: !App.busy;
+                clicked => {
+                    root.toggle-editor();
+                    App.remove-resource(root.index);
+                }
+            }
+            Spacer { }
+            Action {
+                text: @tr("Cancel");
+                quiet: true;
+                clicked => { root.toggle-editor(); }
+            }
+            Action {
+                text: @tr("Save");
+                primary: true;
+                enabled: !App.busy;
+                clicked => {
+                    if App.edit-resource(root.index, item-name.text, item-description.text, root.handler-text) {
+                        root.toggle-editor();
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component DetailsPage inherits VerticalLayout {
+    spacing: Theme.space-4;
+
+    PageHeader {
+        title: App.workspace-name;
+        subtitle: @tr("{n} item" | "{n} items" % App.resources.length);
+        Action {
+            text: @tr("Workspace settings");
+            icon: Icons.settings;
+            enabled: !App.busy;
+            clicked => { App.status = ""; App.workspace-settings = true; }
+        }
+        Action {
+            text: @tr("Launch");
+            icon: Icons.launch;
+            primary: true;
+            enabled: !App.busy && App.resources.length > 0;
+            clicked => {
+                App.reset-launch-choices();
+                App.launch-panel = true;
+            }
+        }
+    }
+
+    Card {
+        vertical-stretch: 1;
+        Row {
+            SectionTitle {
+                horizontal-stretch: 1;
+                text: @tr("Items");
+            }
+            AddItemMenu { }
+        }
+
+        if App.resources.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.plus;
+            title: @tr("No items yet");
+        }
+        if App.resources.length > 0: ListView {
+            vertical-stretch: 1;
+            for resource[index] in App.resources: ResourceItem {
+                data: resource;
+                index: index;
+                editing: index == App.editing-item;
+                toggle-editor => { App.editing-item = self.editing ? -1 : index; }
+                last: index == App.resources.length - 1;
+            }
+        }
+    }
+}
+
+export component WorkspaceSettingsDialog inherits WorkspaceDialog {
+    title: @tr("Workspace settings");
+    panel-height: App.editing-design ? 464px : 400px;
+    dismissed => { App.close-workspace-settings(); }
+
+    focus-content => { workspace-name.focus(); }
+
+    function save() {
+        if App.save-details(App.draft-name, App.draft-description, App.draft-category) {
+            App.close-workspace-settings();
+        }
+    }
+
+    VerticalLayout {
+        spacing: Theme.space-4;
+        VerticalLayout {
+            spacing: Theme.space-3;
+            Field {
+                label: @tr("Name");
+                workspace-name := TextField {
+                    text <=> App.draft-name;
+                    label: @tr("Workspace name");
+                }
+            }
+            Field {
+                label: @tr("Category");
+                Action {
+                    horizontal-stretch: 1;
+                    text: App.draft-category == "" ? @tr("General") : App.draft-category;
+                    icon: Icons.tag;
+                    enabled: !App.busy;
+                    clicked => { App.status = ""; App.categories = true; }
+                }
+            }
+            Field {
+                label: @tr("Description");
+                TextField {
+                    text <=> App.draft-description;
+                    placeholder: @tr("Optional");
+                    label: @tr("Workspace description");
+                }
+            }
+        }
+        Action {
+            text: @tr("Card style");
+            icon: Icons.palette;
+            enabled: !App.busy;
+            clicked => {
+                if !App.editing-design {
+                    App.draft-image-path = App.card-image-path;
+                }
+                App.editing-design = !App.editing-design;
+            }
+        }
+        if App.editing-design: Inset {
+            HorizontalLayout {
+                spacing: Theme.space-3;
+                Field {
+                    horizontal-stretch: 1;
+                    label: @tr("Color");
+                    color-input := TextField {
+                        text: App.card-color;
+                        left-to-right: true;
+                        placeholder: "#RRGGBB";
+                        label: @tr("Card color");
+                    }
+                }
+                Field {
+                    horizontal-stretch: 3;
+                    label: @tr("Image");
+                    image-path := TextField {
+                        text <=> App.draft-image-path;
+                        left-to-right: true;
+                        placeholder: @tr("Full path to an image");
+                        label: @tr("Card image path");
+                    }
+                }
+                if App.file-picker-supported: Field {
+                    IconAction {
+                        icon: Icons.folder;
+                        label: @tr("Choose a card image");
+                        enabled: !App.busy;
+                        clicked => { App.pick-path(0); }
+                    }
+                }
+                Field {
+                    Action {
+                        text: @tr("Save style");
+                        enabled: !App.busy;
+                        clicked => {
+                            if App.save-card-design(color-input.text, image-path.text) {
+                                App.editing-design = false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        HorizontalLayout {
+            spacing: Theme.space-2;
+            Action {
+                text: @tr("Delete workspace");
+                icon: Icons.trash;
+                quiet: true;
+                enabled: !App.busy;
+                clicked => {
+                    App.status = "";
+                    App.confirm-delete = true;
+                }
+            }
+            Spacer { }
+            Action {
+                text: @tr("Cancel");
+                quiet: true;
+                clicked => { App.close-workspace-settings(); }
+            }
+            Action {
+                text: @tr("Save");
+                primary: true;
+                enabled: !App.busy && App.details-dirty;
+                clicked => { root.save(); }
+            }
+        }
+    }
+}

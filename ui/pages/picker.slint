@@ -1,0 +1,84 @@
+import { ListView } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { App } from "../state.slint";
+import { DialogListRow, WorkspaceDialog } from "workspace-dialogs.slint";
+import { PickerRow } from "../types.slint";
+import { Action, Card, EmptyState, IconAction, Icons, ItemIcon, ItemText, SearchField } from "../components.slint";
+
+component PickerItem inherits DialogListRow {
+    in property <PickerRow> data;
+    in property <string> query;
+    property <bool> confirm-duplicate;
+
+    function add(anyway: bool) {
+        if App.copy-resource(root.data.workspace-index, root.data.member-index, anyway) {
+            App.filter-picker(root.query);
+            root.confirm-duplicate = false;
+        }
+    }
+
+    ItemIcon {
+        kind: root.data.kind-index;
+        icon: root.data.icon;
+    }
+    ItemText {
+        name: root.data.name;
+        target: root.data.workspace + " · " + root.data.target;
+        note: root.confirm-duplicate ? @tr("This item is already in the workspace.") : "";
+    }
+    if root.confirm-duplicate: Action {
+        text: @tr("Cancel");
+        quiet: true;
+        clicked => { root.confirm-duplicate = false; }
+    }
+    if root.confirm-duplicate: Action {
+        text: @tr("Add anyway");
+        primary: true;
+        enabled: !App.busy;
+        clicked => { root.add(true); }
+    }
+    if !root.confirm-duplicate: IconAction {
+        icon: Icons.plus;
+        label: @tr("Add {0}", root.data.name);
+        enabled: !App.busy;
+        clicked => {
+            if root.data.duplicate {
+                root.confirm-duplicate = true;
+            } else {
+                root.add(false);
+            }
+        }
+    }
+}
+
+export component CopyItemsDialog inherits WorkspaceDialog {
+    panel-width: 640px;
+    panel-height: 488px;
+    title: @tr("Copy from other workspaces");
+    dismissed => { App.picker = false; }
+    focus-content => { search.focus(); }
+
+    search := SearchField {
+        horizontal-stretch: 0;
+        placeholder: @tr("Search by name, address, or workspace");
+        edited(text) => { App.filter-picker(text); }
+    }
+
+    Card {
+        vertical-stretch: 1;
+        pad: Theme.space-2;
+        if App.picker-rows.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.search;
+            title: search.text == "" ? @tr("No other saved items") : @tr("No saved items match");
+        }
+        if App.picker-rows.length > 0: ListView {
+            vertical-stretch: 1;
+            for item[index] in App.picker-rows: PickerItem {
+                data: item;
+                query: search.text;
+                last: index == App.picker-rows.length - 1;
+            }
+        }
+    }
+}
