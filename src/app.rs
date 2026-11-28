@@ -140,6 +140,7 @@ impl Session {
                         .clone()
                         .unwrap_or_else(|| tr!("General"))
                         .into(),
+                    custom_category: workspace.category.is_some(),
                     last_opened: crate::i18n::last_opened(workspace.last_opened_at.as_deref())
                         .into(),
                 })

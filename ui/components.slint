@@ -16,8 +16,8 @@ export global Icons {
     out property <image> settings: @image-url("icons/settings.svg");
     out property <image> capture: @image-url("icons/capture.svg");
     out property <image> launch: @image-url("icons/launch.svg");
-    out property <image> open: @image-url("icons/open.svg");
-    out property <image> external: @image-url("icons/external.svg");
+    out property <image> open: Theme.rtl ? @image-url("icons/open-rtl.svg") : @image-url("icons/open.svg");
+    out property <image> external: Theme.rtl ? @image-url("icons/external-rtl.svg") : @image-url("icons/external.svg");
     out property <image> edit: @image-url("icons/edit.svg");
     out property <image> trash: @image-url("icons/trash.svg");
     out property <image> refresh: @image-url("icons/refresh.svg");
@@ -123,6 +123,11 @@ export component Glyph inherits Image {
 export component Action inherits Rectangle {
     in property <string> text;
     in property <image> icon;
+    in property <bool> full-color-icon;
+    in property <image> trailing-icon;
+    property <length> inset: Theme.space-3 + 2px;
+    property <length> leading-space: root.icon.width > 0 ? 16px + Theme.space-2 : 0px;
+    property <length> trailing-space: root.trailing-icon.width > 0 ? 16px + Theme.space-2 : 0px;
     in property <bool> primary;
     in property <bool> danger;
     in property <bool> quiet;
@@ -134,6 +139,7 @@ export component Action inherits Rectangle {
     property <color> ink: root.inactive ? Theme.muted : root.filled ? #ffffff : Theme.text;
     height: Theme.control;
     min-width: Theme.control;
+    preferred-width: label.preferred-width + 2 * root.inset + root.leading-space + root.trailing-space;
     horizontal-stretch: 0;
     vertical-stretch: 0;
     forward-focus: focus;
@@ -166,24 +172,34 @@ export component Action inherits Rectangle {
         }
     }
 
-    Row {
-        padding-left: Theme.space-3 + 2px;
-        padding-right: Theme.space-3 + 2px;
-        spacing: Theme.space-2;
-        if root.icon.width > 0: Glyph {
-            size: 16px;
-            source: root.icon;
-            colorize: root.inactive ? Theme.muted : root.filled ? #ffffff : Theme.accent;
-        }
-        Text {
-            text: root.text;
-            color: root.ink;
-            font-size: Theme.font-body;
-            font-weight: root.filled ? 600 : 500;
-            vertical-alignment: center;
-            overflow: elide;
-            min-width: 0px;
-        }
+    if root.icon.width > 0: Glyph {
+        x: Theme.rtl ? root.width - root.inset - self.width : root.inset;
+        y: (parent.height - self.height) / 2;
+        size: 16px;
+        source: root.icon;
+        colorize: root.full-color-icon ? transparent
+            : root.inactive ? Theme.muted : root.filled ? #ffffff : Theme.accent;
+    }
+
+    label := Text {
+        x: root.inset + (Theme.rtl ? root.trailing-space : root.leading-space);
+        width: max(0px, root.width - 2 * root.inset - root.leading-space - root.trailing-space);
+        height: root.height;
+        text: root.text;
+        color: root.ink;
+        font-size: Theme.font-body;
+        font-weight: root.filled ? 600 : 500;
+        horizontal-alignment: Theme.start;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    if root.trailing-icon.width > 0: Glyph {
+        x: Theme.rtl ? root.inset : root.width - root.inset - self.width;
+        y: (parent.height - self.height) / 2;
+        size: 16px;
+        source: root.trailing-icon;
+        colorize: root.ink;
     }
 
     touch := TouchArea {
@@ -265,6 +281,8 @@ export component IconAction inherits Rectangle {
     }
 
     Glyph {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
         size: 18px;
         source: root.icon;
         colorize: root.primary ? #ffffff
@@ -325,6 +343,116 @@ export component ListCard inherits Rectangle {
 
     VerticalLayout {
         @children
+    }
+}
+
+// Choices open in a popup so they sit above the next row instead of covering it.
+export component ChoiceMenu inherits Rectangle {
+    in property <[string]> choices;
+    in property <[image]> choice-icons;
+    in property <int> current-index: -1;
+    in property <string> field-label;
+    in property <bool> enabled: true;
+    callback selected(int);
+
+    property <int> highlighted;
+    property <int> open-tick;
+    property <length> options-height: min(4, root.choices.length) * Theme.control + 2 * Theme.space-1;
+    height: Theme.control;
+    horizontal-stretch: 1;
+    vertical-stretch: 0;
+    forward-focus: opener;
+
+    function icon-at(index: int) -> image {
+        if index >= 0 && index < root.choice-icons.length {
+            return root.choice-icons[index];
+        }
+        return @image-url("");
+    }
+
+    function close-menu() {
+        menu.close();
+        opener.focus();
+    }
+
+    function choose(index: int) {
+        root.close-menu();
+        root.selected(index);
+    }
+
+    opener := Action {
+        width: parent.width;
+        horizontal-stretch: 1;
+        text: root.current-index >= 0 && root.current-index < root.choices.length ? root.choices[root.current-index] : "";
+        icon: root.icon-at(root.current-index);
+        full-color-icon: true;
+        trailing-icon: Icons.arrow-down;
+        enabled: root.enabled && root.choices.length > 0;
+        accessible-label: root.field-label;
+        accessible-value: self.text;
+        clicked => {
+            root.highlighted = max(0, root.current-index);
+            root.open-tick += 1;
+            menu.show();
+        }
+    }
+
+    menu := PopupWindow {
+        x: 0px;
+        y: root.height + Theme.space-1;
+        width: root.width;
+        height: root.options-height;
+        close-policy: close-on-click-outside;
+        property <int> opened: root.open-tick;
+        changed opened => {
+            if root.open-tick > 0 {
+                navigation.focus();
+                options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
+            }
+        }
+
+        navigation := FocusScope {
+            width: parent.width;
+            height: parent.height;
+
+            key-pressed(event) => {
+                if event.text == Key.Escape {
+                    root.close-menu();
+                    return accept;
+                }
+                if event.text == Key.UpArrow || event.text == Key.DownArrow {
+                    root.highlighted = clamp(root.highlighted + (event.text == Key.DownArrow ? 1 : -1), 0, root.choices.length - 1);
+                    options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
+                    return accept;
+                }
+                if event.text == Key.Return || event.text == Key.Space {
+                    root.choose(root.highlighted);
+                    return accept;
+                }
+                reject
+            }
+
+            Card {
+                width: parent.width;
+                height: parent.height;
+                pad: Theme.space-1;
+                gap: 0px;
+                options := ListView {
+                    for choice[index] in root.choices: Action {
+                        width: parent.width;
+                        horizontal-stretch: 1;
+                        text: choice;
+                        icon: root.icon-at(index);
+                        full-color-icon: true;
+                        primary: index == root.highlighted;
+                        quiet: true;
+                        accessible-checkable: true;
+                        accessible-checked: index == root.current-index;
+                        clicked => { root.choose(index); }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -432,8 +560,8 @@ export component SearchField inherits Rectangle {
     }
 
     Row {
-        padding-left: Theme.space-3;
-        padding-right: Theme.space-1;
+        padding-left: Theme.rtl ? Theme.space-1 : Theme.space-3;
+        padding-right: Theme.rtl ? Theme.space-3 : Theme.space-1;
         spacing: Theme.space-2;
         Glyph {
             size: 16px;
@@ -953,8 +1081,8 @@ export component StatusBar inherits Rectangle {
         // The message wraps, so this is a plain layout with each end placed for the
         // reading direction: icon at the start, actions at the end.
         HorizontalLayout {
-            padding-left: Theme.space-3;
-            padding-right: Theme.space-1;
+            padding-left: Theme.rtl ? Theme.space-1 : Theme.space-3;
+            padding-right: Theme.rtl ? Theme.space-3 : Theme.space-1;
             spacing: Theme.space-2;
             min-height: Theme.control;
             if Theme.rtl && !App.busy: VerticalLayout {
@@ -1245,7 +1373,7 @@ export component ConfirmDialog inherits Rectangle {
             content := VerticalLayout {
                 padding: Theme.space-5;
                 spacing: Theme.space-4;
-                HorizontalLayout {
+                Row {
                     spacing: Theme.space-3;
                     IconTile {
                         icon: root.danger ? Icons.trash : Icons.warning;
@@ -1276,7 +1404,7 @@ export component ConfirmDialog inherits Rectangle {
                     horizontal-alignment: Theme.start;
                     wrap: word-wrap;
                 }
-                HorizontalLayout {
+                Row {
                     spacing: Theme.space-2;
                     Spacer { }
                     cancel := Action {

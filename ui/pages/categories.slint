@@ -2,7 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { DialogListRow, WorkspaceDialog } from "workspace-dialogs.slint";
-import { Action, Card, IconAction, IconTile, Icons, ItemText, TextField } from "../components.slint";
+import { Action, Card, IconAction, IconTile, Icons, ItemText, TextField, Row } from "../components.slint";
 
 component CategoryItem inherits DialogListRow {
     in property <string> name;
@@ -95,7 +95,7 @@ export component CategoriesDialog inherits WorkspaceDialog {
         }
     }
 
-    HorizontalLayout {
+    Row {
         spacing: Theme.space-2;
         new-category := TextField {
             placeholder: @tr("New category name");
@@ -115,7 +115,7 @@ export component CategoriesDialog inherits WorkspaceDialog {
         height: 240px;
         pad: Theme.space-2;
         gap: 0;
-        HorizontalLayout {
+        Row {
             padding: Theme.space-2;
             spacing: Theme.space-3;
             height: Theme.control + 2 * Theme.space-2;

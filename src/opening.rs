@@ -61,14 +61,42 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     let staged = pending.clone();
     ui.app().on_review_open_programs(move |rows| {
         let Some(ui) = weak.upgrade() else { return };
-        if rows.row_count() == 0 {
-            start_launch(&ui, std::mem::take(&mut *staged.borrow_mut()));
+        let requests = std::mem::take(&mut *staged.borrow_mut());
+        // Unavailable items are reported with the results. Items already open are skipped.
+        // Neither case opens a confirmation screen.
+        let mut blocked = Vec::new();
+        let mut skip = HashSet::new();
+        for row in rows.iter() {
+            let Ok(index) = usize::try_from(row.index) else {
+                continue;
+            };
+            skip.insert(index);
+            if row.blocked {
+                blocked.push(LaunchResultRow {
+                    ok: false,
+                    name: row.name,
+                    target: row.target,
+                    message: row.detail,
+                });
+            }
+        }
+        let launchable = requests
+            .into_iter()
+            .enumerate()
+            .filter(|(index, _)| !skip.contains(index))
+            .map(|(_, request)| request)
+            .collect::<Vec<_>>();
+        if launchable.is_empty() {
+            ui.app().set_busy(false);
+            if blocked.is_empty() {
+                ui.notify(Tone::Info, tr!("These items are already open."));
+                return;
+            }
+            ui.app().set_launch_results(model(blocked));
+            ui.notify(Tone::Error, tr!("Could not open the selected items."));
             return;
         }
-        ui.app().set_open_programs(rows);
-        ui.app().set_open_program_panel(true);
-        ui.app().set_busy(false);
-        ui.notify(Tone::Info, "");
+        start_launch(&ui, launchable, blocked);
     });
 
     let weak = ui.as_weak();
@@ -110,6 +138,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                     .enumerate()
                     .filter_map(|(index, request)| (!skipped.contains(&index)).then_some(request))
                     .collect(),
+                Vec::new(),
             );
         }
     });
@@ -277,10 +306,19 @@ pub(crate) fn observed_resource_indices(
         .collect()
 }
 
-fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>) {
+fn start_launch(
+    ui: &MainWindow,
+    requests: Vec<LaunchRequest>,
+    blocked: Vec<LaunchResultRow>,
+) {
     if requests.is_empty() {
         ui.app().set_busy(false);
-        ui.notify(Tone::Info, tr!("No open requests were sent."));
+        if blocked.is_empty() {
+            ui.notify(Tone::Info, tr!("No open requests were sent."));
+        } else {
+            ui.app().set_launch_results(model(blocked));
+            ui.notify(Tone::Error, tr!("Could not open the selected items."));
+        }
         return;
     }
     ui.app().set_busy(true);
@@ -306,7 +344,8 @@ fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>) {
                 })
                 .collect::<Vec<_>>()
         },
-        |ui, results| {
+        move |ui, mut results| {
+            results.extend(blocked);
             let total = results.len();
             let sent = results.iter().filter(|row| row.ok).count();
             let opened_at = if sent > 0 {

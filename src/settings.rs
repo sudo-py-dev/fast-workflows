@@ -1,5 +1,6 @@
 //! User preferences, saved as `settings.json` beside the workspace store.
 
+use crate::i18n::tr;
 use crate::store::Result;
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -24,7 +25,7 @@ pub struct Settings {
     /// A language code such as `he`, or empty to follow the system.
     pub language: String,
     pub appearance: Appearance,
-    /// Look for items that are already open before launching a workspace.
+    /// Skip apps, folders, and links that are already open, without asking first.
     pub check_open_items: bool,
 }
 
@@ -49,7 +50,9 @@ impl Settings {
 
     /// Replaces the settings file atomically.
     pub fn save(&self, path: &Path) -> Result<()> {
-        let parent = path.parent().ok_or("The settings path has no folder.")?;
+        let parent = path
+            .parent()
+            .ok_or_else(|| tr!("The settings path has no folder."))?;
         std::fs::create_dir_all(parent)?;
         let mut file = tempfile::NamedTempFile::new_in(parent)?;
         file.write_all(&serde_json::to_vec_pretty(self)?)?;

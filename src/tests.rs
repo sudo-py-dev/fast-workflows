@@ -255,10 +255,13 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     ui.show().unwrap();
     let app = ui.app();
 
-    let click = |label| {
-        let element = ElementHandle::find_by_accessible_label(&ui, label)
+    let control = |label| {
+        ElementHandle::find_by_accessible_label(&ui, label)
             .next()
-            .unwrap_or_else(|| panic!("Missing control: {label}"));
+            .unwrap_or_else(|| panic!("Missing control: {label}"))
+    };
+    let click = |label| {
+        let element = control(label);
         element.mock_single_click(PointerEventButton::Left);
         i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(20));
     };
@@ -278,6 +281,22 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Settings");
     assert!(app.get_settings());
     assert_eq!(app.get_page(), Page::Home);
+    click("Language");
+    click("English");
+    assert_eq!(app.get_language_index(), 1);
+    let theme = ui.global::<Theme>();
+    assert!(control("Close").absolute_position().x > 380.0);
+    theme.set_rtl(true);
+    assert!(control("Close").absolute_position().x < 380.0);
+    click("Language");
+    control("English");
+    assert!(
+        app.get_settings(),
+        "Opening the RTL dropdown closed Settings"
+    );
+    press(Key::Escape.into());
+    assert!(app.get_settings());
+    theme.set_rtl(false);
     click("Dark");
     assert_eq!(app.get_appearance_index(), 2);
     press(Key::Escape.into());

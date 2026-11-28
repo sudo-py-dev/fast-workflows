@@ -1,8 +1,8 @@
-import { ComboBox, ScrollView } from "std-widgets.slint";
+import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App, AboutLink } from "../state.slint";
 import { WorkspaceDialog } from "workspace-dialogs.slint";
-import { Action, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
+import { Action, ChoiceMenu, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
 
 export component SettingsPage inherits WorkspaceDialog {
     title: @tr("Settings");
@@ -25,13 +25,21 @@ export component SettingsPage inherits WorkspaceDialog {
                 SettingRow {
                     icon: Icons.language;
                     title: @tr("Language");
-                    ComboBox {
+                    Rectangle {
                         width: 200px;
-                        horizontal-stretch: 0;
-                        model: App.language-names;
-                        current-index: App.language-index;
-                        accessible-label: @tr("Language");
-                        selected => { App.set-language(self.current-index); }
+                        height: language-menu.height;
+                        language-menu := ChoiceMenu {
+                            width: parent.width;
+                            choices: App.language-names;
+                            choice-icons: [
+                                @image-url(""),
+                                @image-url("../assets/flags/gb.svg"),
+                                @image-url("../assets/flags/il.svg"),
+                            ];
+                            current-index: App.language-index;
+                            field-label: @tr("Language");
+                            selected(index) => { App.set-language(index); }
+                        }
                     }
                 }
                 RowDivider { }
@@ -57,11 +65,11 @@ export component SettingsPage inherits WorkspaceDialog {
             ListCard {
                 SettingRow {
                     icon: Icons.launch;
-                    title: @tr("Check what is already open");
-                    description: @tr("Before launching, list items that are already open so you can skip them.");
+                    title: @tr("Skip what is already open");
+                    description: @tr("Leave apps, folders, and links that are already open instead of asking first.");
                     Toggle {
                         checked: App.check-open-items;
-                        label: @tr("Check what is already open");
+                        label: @tr("Skip what is already open");
                         toggled(on) => { App.set-check-open-items(on); }
                     }
                 }
