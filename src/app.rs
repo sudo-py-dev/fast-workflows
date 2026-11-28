@@ -6,7 +6,7 @@ use crate::{
     App, MainWindow, PickerRow, ResourceRow, WorkspaceCard, apps_page, capture_flow, launch,
     opening, settings_page,
 };
-use slint::{Color, ComponentHandle, Image, ModelRc, VecModel};
+use slint::{ComponentHandle, Image, ModelRc, VecModel};
 use std::{cell::RefCell, path::PathBuf, rc::Rc};
 
 pub(crate) struct Session {
@@ -93,18 +93,6 @@ impl Session {
                 .unwrap_or("")
                 .into(),
         );
-        app.set_card_color(
-            workspace
-                .and_then(|workspace| workspace.color.as_deref())
-                .unwrap_or("")
-                .into(),
-        );
-        app.set_card_image_path(
-            workspace
-                .and_then(|workspace| workspace.image_path.as_deref())
-                .unwrap_or("")
-                .into(),
-        );
         app.set_custom_categories(model(
             self.store
                 .custom_categories
@@ -136,38 +124,24 @@ impl Session {
                 .iter()
                 .enumerate()
                 .filter(|(_, workspace)| matches(workspace))
-                .map(|(index, workspace)| {
-                    let accent = workspace
-                        .color
-                        .as_deref()
-                        .and_then(parse_card_color)
-                        .unwrap_or_default();
-                    WorkspaceCard {
-                        index: index as i32,
-                        item_count: workspace.items.len() as i32,
-                        name: workspace.name.as_str().into(),
-                        ink: ink_for(accent),
-                        monogram: workspace
-                            .name
-                            .chars()
-                            .find(|char| char.is_alphanumeric())
-                            .map(|char| char.to_uppercase().collect::<String>())
-                            .unwrap_or_default()
-                            .into(),
-                        accent,
-                        artwork: workspace
-                            .image_path
-                            .as_deref()
-                            .and_then(|path| Image::load_from_path(std::path::Path::new(path)).ok())
-                            .unwrap_or_default(),
-                        category: workspace
-                            .category
-                            .clone()
-                            .unwrap_or_else(|| tr!("General"))
-                            .into(),
-                        last_opened: crate::i18n::last_opened(workspace.last_opened_at.as_deref())
-                            .into(),
-                    }
+                .map(|(index, workspace)| WorkspaceCard {
+                    index: index as i32,
+                    item_count: workspace.items.len() as i32,
+                    name: workspace.name.as_str().into(),
+                    monogram: workspace
+                        .name
+                        .chars()
+                        .find(|char| char.is_alphanumeric())
+                        .map(|char| char.to_uppercase().collect::<String>())
+                        .unwrap_or_default()
+                        .into(),
+                    category: workspace
+                        .category
+                        .clone()
+                        .unwrap_or_else(|| tr!("General"))
+                        .into(),
+                    last_opened: crate::i18n::last_opened(workspace.last_opened_at.as_deref())
+                        .into(),
                 })
                 .collect(),
         ));
@@ -274,35 +248,6 @@ pub(crate) fn optional_description(description: &str) -> Result<Option<String>> 
     Ok((!description.trim().is_empty()).then(|| description.to_owned()))
 }
 
-/// Black or white, whichever reads better on the card's accent color.
-fn ink_for(accent: Color) -> Color {
-    let channel = |value: u8| {
-        let value = f32::from(value) / 255.0;
-        if value <= 0.04045 {
-            value / 12.92
-        } else {
-            ((value + 0.055) / 1.055).powf(2.4)
-        }
-    };
-    let luminance = 0.2126 * channel(accent.red())
-        + 0.7152 * channel(accent.green())
-        + 0.0722 * channel(accent.blue());
-    if luminance > 0.179 {
-        Color::from_rgb_u8(0x11, 0x12, 0x14)
-    } else {
-        Color::from_rgb_u8(0xff, 0xff, 0xff)
-    }
-}
-
-fn parse_card_color(input: &str) -> Option<Color> {
-    let hex = input.strip_prefix('#')?;
-    if hex.len() != 6 || !hex.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-        return None;
-    }
-    let rgb = u32::from_str_radix(hex, 16).ok()?;
-    Some(Color::from_argb_encoded(0xff00_0000 | rgb))
-}
-
 pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
     let session = state.clone();
@@ -397,36 +342,6 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 .set_draft_category(if delete { "".into() } else { new });
         }
         saved
-    });
-
-    let weak = ui.as_weak();
-    let session = state.clone();
-    ui.app().on_save_card_design(move |color, image_path| {
-        let Some(ui) = weak.upgrade() else {
-            return false;
-        };
-        session
-            .borrow_mut()
-            .change(&ui, &tr!("Card design saved."), |draft, current| {
-                let workspace = &mut draft.workspaces[selected(current)?];
-                let color = color.trim();
-                let image_path = image_path.trim();
-                if !color.is_empty() && parse_card_color(color).is_none() {
-                    return Err(tr!("Enter a color as #RRGGBB.").into());
-                }
-                if !image_path.is_empty() && workspace.image_path.as_deref() != Some(image_path) {
-                    let path = std::path::Path::new(image_path);
-                    if !path.is_absolute()
-                        || image_path.chars().any(char::is_control)
-                        || Image::load_from_path(path).is_err()
-                    {
-                        return Err(tr!("Enter the full path to a readable image.").into());
-                    }
-                }
-                workspace.color = (!color.is_empty()).then(|| color.to_owned());
-                workspace.image_path = (!image_path.is_empty()).then(|| image_path.to_owned());
-                Ok(current)
-            })
     });
 
     let weak = ui.as_weak();

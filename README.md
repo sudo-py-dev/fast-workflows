@@ -1,3 +1,5 @@
+<img src="ui/assets/fast-workflows.svg" width="96" alt="Fast Workflows app icon">
+
 # Fast Workflows
 
 Save the apps, files, folders, and websites you use together, then reopen them from one workspace.

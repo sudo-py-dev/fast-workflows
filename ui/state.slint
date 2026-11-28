@@ -21,8 +21,6 @@ export global App {
     in-out property <string> workspace-name;
     in-out property <string> category;
     in-out property <string> description;
-    in-out property <string> card-color;
-    in-out property <string> card-image-path;
     in-out property <string> status;
     // 0 information, 1 success (dismissed after a few seconds), 2 error.
     in-out property <int> status-tone;
@@ -78,8 +76,6 @@ export global App {
     in-out property <string> draft-category;
     in-out property <string> draft-description;
     in-out property <string> draft-target;
-    in-out property <string> draft-image-path;
-    in-out property <bool> editing-design;
     out property <bool> details-dirty: draft-name != workspace-name
         || draft-description != description
         || draft-category != category;
@@ -89,7 +85,6 @@ export global App {
     callback select-workspace(int);
     callback create-workspace(string) -> bool;
     callback save-details(string, string, string) -> bool;
-    callback save-card-design(string, string) -> bool;
     callback manage-category(string, string, bool) -> bool;
     callback delete-workspace() -> bool;
     callback add-resource(int, string, string) -> bool;
@@ -130,18 +125,13 @@ export global App {
     }
 
     public function accept-picked-path(purpose: int, path: string) {
-        if purpose == 0 {
-            draft-image-path = path;
-        } else {
-            draft-target = path;
-        }
+        draft-target = path;
     }
 
     public function open-details(index: int) {
         select-workspace(index);
         confirm-delete = false;
         confirm-discard = false;
-        editing-design = false;
         editing-item = -1;
         details = true;
     }
@@ -159,7 +149,6 @@ export global App {
 
     public function close-workspace-settings() {
         reset-details();
-        editing-design = false;
         workspace-settings = false;
     }
 
@@ -191,7 +180,6 @@ export global App {
         reset-details();
         confirm-delete = false;
         confirm-discard = false;
-        editing-design = false;
         workspace-settings = false;
         editing-item = -1;
         details = false;

@@ -134,7 +134,6 @@ fn preview() {
     } {
         assert!(app.invoke_create_workspace(name.into()));
     }
-    assert!(app.invoke_save_card_design("#2f6f4f".into(), "".into()));
     app.invoke_select_workspace(0);
     app.set_status(crate::i18n::translate("Workspace details saved.").into());
     save(&ui, &window, dir, "home");

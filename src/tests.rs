@@ -110,18 +110,6 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
     let card = app.get_workspaces().row_data(0).unwrap();
     assert_eq!(card.name, "Renamed");
     assert_eq!(card.category, "Work");
-    assert!(!app.invoke_save_card_design("red".into(), "".into()));
-    assert!(app.invoke_save_card_design("#BBD7FA".into(), "".into()));
-    assert_eq!(
-        app.get_workspaces()
-            .row_data(0)
-            .unwrap()
-            .accent
-            .as_argb_encoded(),
-        0xffbb_d7fa
-    );
-    assert!(!app.invoke_save_card_design("#000000".into(), "missing.png".into()));
-    assert_eq!(app.get_card_color(), "#BBD7FA");
     assert!(
         card.last_opened.starts_with("Opened "),
         "{}",

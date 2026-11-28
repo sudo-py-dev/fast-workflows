@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-28 19:15+0000\n"
+"POT-Creation-Date: 2026-11-28 19:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,57 +12,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/components.slint:52
+#: ui/components.slint:51
 msgctxt "Kinds"
 msgid "Link"
 msgstr ""
 
-#: ui/components.slint:54
+#: ui/components.slint:53
 msgctxt "Kinds"
 msgid "File"
 msgstr ""
 
-#: ui/components.slint:56
+#: ui/components.slint:55
 msgctxt "Kinds"
 msgid "Folder"
 msgstr ""
 
-#: ui/components.slint:58
+#: ui/components.slint:57
 msgctxt "Kinds"
 msgid "Program"
 msgstr ""
 
-#: ui/components.slint:476
+#: ui/components.slint:475
 msgctxt "SearchField"
 msgid "Clear search"
 msgstr ""
 
-#: ui/components.slint:588
+#: ui/components.slint:587
 msgctxt "PageHeader"
 msgid "Back"
 msgstr ""
 
-#: ui/components.slint:1002 ui/components.slint:1044
+#: ui/components.slint:1001 ui/components.slint:1043
 msgctxt "StatusBar"
 msgid "Dismiss"
 msgstr ""
 
-#: ui/components.slint:1010 ui/components.slint:1036
+#: ui/components.slint:1009 ui/components.slint:1035
 msgctxt "StatusBar"
 msgid "Hide details"
 msgstr ""
 
-#: ui/components.slint:1010 ui/components.slint:1036
+#: ui/components.slint:1009 ui/components.slint:1035
 msgctxt "StatusBar"
 msgid "Details"
 msgstr ""
 
-#: ui/components.slint:1020
+#: ui/components.slint:1019
 msgctxt "StatusBar"
 msgid "Working…"
 msgstr ""
 
-#: ui/components.slint:1237
+#: ui/components.slint:1236
 msgctxt "ConfirmDialog"
 msgid "Cancel"
 msgstr ""
@@ -501,7 +501,7 @@ msgctxt "DetailsPage"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/details.slint:164 ui/pages/details.slint:338
+#: ui/pages/details.slint:164 ui/pages/details.slint:279
 msgctxt "DetailsPage"
 msgid "Name"
 msgstr ""
@@ -526,7 +526,7 @@ msgctxt "DetailsPage"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:186 ui/pages/details.slint:340
+#: ui/pages/details.slint:186 ui/pages/details.slint:281
 msgctxt "DetailsPage"
 msgid "Optional"
 msgstr ""
@@ -538,202 +538,152 @@ msgstr ""
 
 #: ui/pages/details.slint:195
 msgctxt "DetailsPage"
-msgid "Close card style"
+msgid "Discard changes"
 msgstr ""
 
-#: ui/pages/details.slint:195
-msgctxt "DetailsPage"
-msgid "Card style"
-msgstr ""
-
-#: ui/pages/details.slint:206
-msgctxt "DetailsPage"
-msgid "Unsaved changes"
-msgstr ""
-
-#: ui/pages/details.slint:210
-msgctxt "DetailsPage"
-msgid "Discard"
-msgstr ""
-
-#: ui/pages/details.slint:215
+#: ui/pages/details.slint:199
 msgctxt "DetailsPage"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/details.slint:227
-msgctxt "DetailsPage"
-msgid "Color"
-msgstr ""
-
-#: ui/pages/details.slint:232
-msgctxt "DetailsPage"
-msgid "Card color"
-msgstr ""
-
-#: ui/pages/details.slint:237
-msgctxt "DetailsPage"
-msgid "Image"
-msgstr ""
-
-#: ui/pages/details.slint:241
-msgctxt "DetailsPage"
-msgid "Full path to an image"
-msgstr ""
-
-#: ui/pages/details.slint:242
-msgctxt "DetailsPage"
-msgid "Card image path"
-msgstr ""
-
-#: ui/pages/details.slint:248
-msgctxt "DetailsPage"
-msgid "Choose a card image"
-msgstr ""
-
-#: ui/pages/details.slint:255
-msgctxt "DetailsPage"
-msgid "Save style"
-msgstr ""
-
-#: ui/pages/details.slint:273
+#: ui/pages/details.slint:214
 msgctxt "DetailsPage"
 msgid "Items"
 msgstr ""
 
-#: ui/pages/details.slint:276 ui/pages/details.slint:304
+#: ui/pages/details.slint:217 ui/pages/details.slint:245
 msgctxt "DetailsPage"
 msgid "Add apps"
 msgstr ""
 
-#: ui/pages/details.slint:283
+#: ui/pages/details.slint:224
 msgctxt "DetailsPage"
 msgid "Copy from other workspaces"
 msgstr ""
 
-#: ui/pages/details.slint:292
+#: ui/pages/details.slint:233
 msgctxt "DetailsPage"
 msgid "Add from open items"
 msgstr ""
 
-#: ui/pages/details.slint:301
+#: ui/pages/details.slint:242
 msgctxt "DetailsPage"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/details.slint:302
+#: ui/pages/details.slint:243
 msgctxt "DetailsPage"
 msgid ""
 "Pick installed apps, or add a link, file, folder, or program below. "
 "Everything here opens together when you launch the workspace."
 msgstr ""
 
-#: ui/pages/details.slint:324
+#: ui/pages/details.slint:265
 msgctxt "DetailsPage"
 msgid "Type"
 msgstr ""
 
-#: ui/pages/details.slint:341
+#: ui/pages/details.slint:282
 msgctxt "DetailsPage"
 msgid "Item name"
 msgstr ""
 
-#: ui/pages/details.slint:346 ui/pages/details.slint:351
+#: ui/pages/details.slint:287 ui/pages/details.slint:292
 msgctxt "DetailsPage"
 msgid "Address"
 msgstr ""
 
-#: ui/pages/details.slint:346 ui/pages/details.slint:351
+#: ui/pages/details.slint:287 ui/pages/details.slint:292
 msgctxt "DetailsPage"
 msgid "Full path"
 msgstr ""
 
-#: ui/pages/details.slint:358
+#: ui/pages/details.slint:299
 msgctxt "DetailsPage"
 msgid "Browse"
 msgstr ""
 
-#: ui/pages/details.slint:365
+#: ui/pages/details.slint:306
 msgctxt "DetailsPage"
 msgid "Add"
 msgstr ""
 
-#: ui/pages/home.slint:73
+#: ui/pages/home.slint:65
 msgctxt "WorkspaceTile"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/home.slint:80
+#: ui/pages/home.slint:72
 msgctxt "WorkspaceTile"
 msgid "Edit {0}"
 msgstr ""
 
-#: ui/pages/home.slint:85
+#: ui/pages/home.slint:77
 msgctxt "WorkspaceTile"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/home.slint:108
+#: ui/pages/home.slint:100
 msgctxt "HomePage"
 msgid "Workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:113
+#: ui/pages/home.slint:105
 msgctxt "HomePage"
 msgid "Capture"
 msgstr ""
 
-#: ui/pages/home.slint:120
+#: ui/pages/home.slint:112
 msgctxt "HomePage"
 msgid "Settings"
 msgstr ""
 
-#: ui/pages/home.slint:130
+#: ui/pages/home.slint:122
 msgctxt "HomePage"
 msgid "New workspace name"
 msgstr ""
 
-#: ui/pages/home.slint:135
+#: ui/pages/home.slint:127
 msgctxt "HomePage"
 msgid "Create"
 msgstr ""
 
-#: ui/pages/home.slint:145
+#: ui/pages/home.slint:137
 msgctxt "HomePage"
 msgid "Search workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:154
+#: ui/pages/home.slint:146
 msgctxt "HomePage"
 msgid "No workspaces yet"
 msgstr ""
 
-#: ui/pages/home.slint:156
+#: ui/pages/home.slint:148
 msgctxt "HomePage"
 msgid ""
 "Name a workspace above, or capture what is open on your desktop right now."
 msgstr ""
 
-#: ui/pages/home.slint:157
+#: ui/pages/home.slint:149
 msgctxt "HomePage"
 msgid ""
 "Name a workspace above, then add the links, files, folders, and programs it "
 "should open."
 msgstr ""
 
-#: ui/pages/home.slint:159
+#: ui/pages/home.slint:151
 msgctxt "HomePage"
 msgid "Capture open items"
 msgstr ""
 
-#: ui/pages/home.slint:173
+#: ui/pages/home.slint:165
 msgctxt "HomePage"
 msgid "No workspaces match"
 msgstr ""
 
-#: ui/pages/home.slint:176
+#: ui/pages/home.slint:168
 msgctxt "HomePage"
 msgid "Clear search"
 msgstr ""
@@ -999,21 +949,6 @@ msgstr ""
 #: src/app.rs
 msgctxt "Rust"
 msgid "Categories saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Card design saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Enter a color as #RRGGBB."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Enter the full path to a readable image."
 msgstr ""
 
 #: src/app.rs
@@ -1509,97 +1444,57 @@ msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:191
+#: ui/pages/details.slint:192
 msgctxt "WorkspaceSettingsDialog"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:194
+#: ui/pages/details.slint:195
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace name"
 msgstr ""
 
-#: ui/pages/details.slint:198
+#: ui/pages/details.slint:199
 msgctxt "WorkspaceSettingsDialog"
 msgid "Category"
 msgstr ""
 
-#: ui/pages/details.slint:201
+#: ui/pages/details.slint:202
 msgctxt "WorkspaceSettingsDialog"
 msgid "General"
 msgstr ""
 
-#: ui/pages/details.slint:208
+#: ui/pages/details.slint:209
 msgctxt "WorkspaceSettingsDialog"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:211
+#: ui/pages/details.slint:212
 msgctxt "WorkspaceSettingsDialog"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/details.slint:212
+#: ui/pages/details.slint:213
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace description"
 msgstr ""
 
-#: ui/pages/details.slint:217
-msgctxt "WorkspaceSettingsDialog"
-msgid "Card style"
-msgstr ""
-
-#: ui/pages/details.slint:232
-msgctxt "WorkspaceSettingsDialog"
-msgid "Color"
-msgstr ""
-
-#: ui/pages/details.slint:237
-msgctxt "WorkspaceSettingsDialog"
-msgid "Card color"
-msgstr ""
-
-#: ui/pages/details.slint:242
-msgctxt "WorkspaceSettingsDialog"
-msgid "Image"
-msgstr ""
-
-#: ui/pages/details.slint:246
-msgctxt "WorkspaceSettingsDialog"
-msgid "Full path to an image"
-msgstr ""
-
-#: ui/pages/details.slint:247
-msgctxt "WorkspaceSettingsDialog"
-msgid "Card image path"
-msgstr ""
-
-#: ui/pages/details.slint:253
-msgctxt "WorkspaceSettingsDialog"
-msgid "Choose a card image"
-msgstr ""
-
-#: ui/pages/details.slint:260
-msgctxt "WorkspaceSettingsDialog"
-msgid "Save style"
-msgstr ""
-
-#: ui/pages/details.slint:274
+#: ui/pages/details.slint:220
 msgctxt "WorkspaceSettingsDialog"
 msgid "Delete workspace"
 msgstr ""
 
-#: ui/pages/details.slint:282
+#: ui/pages/details.slint:228
 msgctxt "WorkspaceSettingsDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/details.slint:287
+#: ui/pages/details.slint:233
 msgctxt "WorkspaceSettingsDialog"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/home.slint:103
+#: ui/pages/home.slint:95
 msgctxt "HomePage"
 msgid "New workspace"
 msgstr ""

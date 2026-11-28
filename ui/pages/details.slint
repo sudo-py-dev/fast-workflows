@@ -171,14 +171,15 @@ export component DetailsPage inherits VerticalLayout {
 
 export component WorkspaceSettingsDialog inherits WorkspaceDialog {
     title: @tr("Workspace settings");
-    panel-height: App.editing-design ? 464px : 400px;
+    panel-height: 352px;
     dismissed => { App.close-workspace-settings(); }
 
     focus-content => { workspace-name.focus(); }
 
     function save() {
         if App.save-details(App.draft-name, App.draft-description, App.draft-category) {
-            App.close-workspace-settings();
+            App.reset-details();
+            App.workspace-settings = false;
         }
     }
 
@@ -209,61 +210,6 @@ export component WorkspaceSettingsDialog inherits WorkspaceDialog {
                     text <=> App.draft-description;
                     placeholder: @tr("Optional");
                     label: @tr("Workspace description");
-                }
-            }
-        }
-        Action {
-            text: @tr("Card style");
-            icon: Icons.palette;
-            enabled: !App.busy;
-            clicked => {
-                if !App.editing-design {
-                    App.draft-image-path = App.card-image-path;
-                }
-                App.editing-design = !App.editing-design;
-            }
-        }
-        if App.editing-design: Inset {
-            HorizontalLayout {
-                spacing: Theme.space-3;
-                Field {
-                    horizontal-stretch: 1;
-                    label: @tr("Color");
-                    color-input := TextField {
-                        text: App.card-color;
-                        left-to-right: true;
-                        placeholder: "#RRGGBB";
-                        label: @tr("Card color");
-                    }
-                }
-                Field {
-                    horizontal-stretch: 3;
-                    label: @tr("Image");
-                    image-path := TextField {
-                        text <=> App.draft-image-path;
-                        left-to-right: true;
-                        placeholder: @tr("Full path to an image");
-                        label: @tr("Card image path");
-                    }
-                }
-                if App.file-picker-supported: Field {
-                    IconAction {
-                        icon: Icons.folder;
-                        label: @tr("Choose a card image");
-                        enabled: !App.busy;
-                        clicked => { App.pick-path(0); }
-                    }
-                }
-                Field {
-                    Action {
-                        text: @tr("Save style");
-                        enabled: !App.busy;
-                        clicked => {
-                            if App.save-card-design(color-input.text, image-path.text) {
-                                App.editing-design = false;
-                            }
-                        }
-                    }
                 }
             }
         }

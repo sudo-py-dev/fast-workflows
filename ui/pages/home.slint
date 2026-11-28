@@ -31,20 +31,12 @@ component WorkspaceTile inherits Rectangle {
             width: 44px;
             height: 44px;
             border-radius: Theme.radius-md;
-            clip: true;
-            background: root.data.accent.alpha > 0 ? root.data.accent : Theme.tint;
+            background: Theme.tint;
             Text {
                 text: root.data.monogram;
-                color: root.data.accent.alpha > 0 ? root.data.ink : Theme.accent;
+                color: Theme.accent;
                 font-size: 18px;
                 font-weight: 700;
-                accessible-role: none;
-            }
-            if root.data.artwork.width > 0: Image {
-                width: parent.width;
-                height: parent.height;
-                source: root.data.artwork;
-                image-fit: cover;
                 accessible-role: none;
             }
         }
