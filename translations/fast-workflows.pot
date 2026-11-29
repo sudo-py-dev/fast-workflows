@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-29 04:59+0000\n"
+"POT-Creation-Date: 2026-11-29 05:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,37 +32,37 @@ msgctxt "Kinds"
 msgid "Program"
 msgstr ""
 
-#: ui/components.slint:599
+#: ui/components.slint:605
 msgctxt "SearchField"
 msgid "Clear search"
 msgstr ""
 
-#: ui/components.slint:710
+#: ui/components.slint:716
 msgctxt "PageHeader"
 msgid "Back"
 msgstr ""
 
-#: ui/components.slint:1087 ui/components.slint:1129
+#: ui/components.slint:1093 ui/components.slint:1135
 msgctxt "StatusBar"
 msgid "Dismiss"
 msgstr ""
 
-#: ui/components.slint:1095 ui/components.slint:1121
+#: ui/components.slint:1101 ui/components.slint:1127
 msgctxt "StatusBar"
 msgid "Hide details"
 msgstr ""
 
-#: ui/components.slint:1095 ui/components.slint:1121
+#: ui/components.slint:1101 ui/components.slint:1127
 msgctxt "StatusBar"
 msgid "Details"
 msgstr ""
 
-#: ui/components.slint:1105
+#: ui/components.slint:1111
 msgctxt "StatusBar"
 msgid "Working…"
 msgstr ""
 
-#: ui/components.slint:1323
+#: ui/components.slint:1329
 msgctxt "ConfirmDialog"
 msgid "Cancel"
 msgstr ""
@@ -770,93 +770,93 @@ msgctxt "SettingsPage"
 msgid "General"
 msgstr ""
 
-#: ui/pages/settings.slint:27
+#: ui/pages/settings.slint:27 ui/pages/settings.slint:40
 msgctxt "SettingsPage"
 msgid "Language"
 msgstr ""
 
-#: ui/pages/settings.slint:41
+#: ui/pages/settings.slint:48
 msgctxt "SettingsPage"
 msgid "Appearance"
 msgstr ""
 
-#: ui/pages/settings.slint:42
+#: ui/pages/settings.slint:49
 msgctxt "SettingsPage"
 msgid "System follows your desktop's light or dark setting."
 msgstr ""
 
-#: ui/pages/settings.slint:45
+#: ui/pages/settings.slint:52
 msgctxt "SettingsPage"
 msgid "Light"
 msgstr ""
 
-#: ui/pages/settings.slint:46
+#: ui/pages/settings.slint:53
 msgctxt "SettingsPage"
 msgid "Dark"
 msgstr ""
 
-#: ui/pages/settings.slint:47
+#: ui/pages/settings.slint:54
 msgctxt "SettingsPage"
 msgid "System"
 msgstr ""
 
-#: ui/pages/settings.slint:57
+#: ui/pages/settings.slint:64
 msgctxt "SettingsPage"
 msgid "Launching"
 msgstr ""
 
-#: ui/pages/settings.slint:61 ui/pages/settings.slint:65
+#: ui/pages/settings.slint:68 ui/pages/settings.slint:72
 msgctxt "SettingsPage"
 msgid "Skip what is already open"
 msgstr ""
 
-#: ui/pages/settings.slint:62
+#: ui/pages/settings.slint:69
 msgctxt "SettingsPage"
 msgid ""
 "Leave apps, folders, and links that are already open instead of asking first."
 msgstr ""
 
-#: ui/pages/settings.slint:72
+#: ui/pages/settings.slint:79
 msgctxt "SettingsPage"
 msgid "Data"
 msgstr ""
 
-#: ui/pages/settings.slint:76
+#: ui/pages/settings.slint:83
 msgctxt "SettingsPage"
 msgid "Workspace data folder"
 msgstr ""
 
-#: ui/pages/settings.slint:84
+#: ui/pages/settings.slint:91
 msgctxt "SettingsPage"
 msgid "Open folder"
 msgstr ""
 
-#: ui/pages/settings.slint:94
+#: ui/pages/settings.slint:101
 msgctxt "SettingsPage"
 msgid "About"
 msgstr ""
 
-#: ui/pages/settings.slint:99
+#: ui/pages/settings.slint:106
 msgctxt "SettingsPage"
 msgid "Fast Workflows"
 msgstr ""
 
-#: ui/pages/settings.slint:107
+#: ui/pages/settings.slint:114
 msgctxt "SettingsPage"
 msgid "Source code"
 msgstr ""
 
-#: ui/pages/settings.slint:113
+#: ui/pages/settings.slint:120
 msgctxt "SettingsPage"
 msgid "Report a problem"
 msgstr ""
 
-#: ui/pages/settings.slint:119
+#: ui/pages/settings.slint:126
 msgctxt "SettingsPage"
 msgid "Release history"
 msgstr ""
 
-#: ui/pages/settings.slint:125
+#: ui/pages/settings.slint:132
 msgctxt "SettingsPage"
 msgid "License"
 msgstr ""

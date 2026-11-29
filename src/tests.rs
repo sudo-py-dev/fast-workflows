@@ -239,7 +239,7 @@ fn launch_choices_search_and_unsaved_details_guide_the_user() {
 #[cfg(debug_assertions)]
 #[test]
 fn workspace_dialogs_and_item_order_work_from_the_ui() {
-    use i_slint_backend_testing::ElementHandle;
+    use i_slint_backend_testing::{AccessibleRole, ElementHandle};
     use slint::platform::{Key, PointerEventButton, WindowEvent};
     use slint::{LogicalSize, SharedString};
 
@@ -260,7 +260,7 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
 
     let control = |label| {
         ElementHandle::find_by_accessible_label(&ui, label)
-            .next()
+            .find(|element| element.accessible_role() != Some(AccessibleRole::Text))
             .unwrap_or_else(|| panic!("Missing control: {label}"))
     };
     let click = |label| {
@@ -284,11 +284,26 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Settings");
     assert!(app.get_settings());
     assert_eq!(app.get_page(), Page::Home);
-    click("עברית");
+    click("Language");
+    assert_eq!(control("Language").accessible_expanded(), Some(true));
+    control("עברית");
+    i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(20));
+    press(Key::DownArrow.into());
+    press(Key::Return.into());
     assert_eq!(app.get_language_index(), 2);
     let theme = ui.global::<Theme>();
     assert!(theme.get_rtl());
     assert!(control("סגירה").absolute_position().x < 380.0);
+    click("שפה");
+    control("English");
+    press(Key::Escape.into());
+    assert!(app.get_settings());
+    assert!(
+        ElementHandle::find_by_accessible_label(&ui, "English")
+            .next()
+            .is_none()
+    );
+    click("שפה");
     click("English");
     assert_eq!(app.get_language_index(), 1);
     assert!(!theme.get_rtl());

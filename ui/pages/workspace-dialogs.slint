@@ -182,7 +182,7 @@ export component AddResourceDialog inherits WorkspaceDialog {
 
 export component AddItemMenu inherits Action {
     text: @tr("Add item");
-    icon: Icons.arrow-down;
+    icon: Icons.plus;
     enabled: !App.busy;
     clicked => { menu.show(); }
 
