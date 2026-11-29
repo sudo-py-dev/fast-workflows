@@ -15,10 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      - name: Install translation tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-polib
-          cargo install --locked slint-tr-extractor@1.19.0
+      - name: Install Slint translation extractor
+        run: cargo install --locked slint-tr-extractor@1.19.0
+      - name: Test translation tools
+        run: cargo test --locked -p fast-workflows-i18n
       - name: Check translation coverage
-        run: /usr/bin/python3 tools/extract-strings.py --check
+        run: cargo run --locked -p fast-workflows-i18n -- --check

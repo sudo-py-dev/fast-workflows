@@ -1,0 +1,12 @@
+[package]
+name = "fast-workflows-i18n"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+proc-macro2 = "1"
+rspolib = "0.1.2"
+syn = "2"
+tempfile = "3"
