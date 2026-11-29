@@ -48,37 +48,31 @@ pub fn open_now(kinds: &[Kind]) -> OpenNow {
 }
 
 pub fn installed() -> Vec<Found> {
-    // Launchers that only mean something with arguments; a saved program runs without any.
-    const WRAPPERS: &[&str] = &[
-        "flatpak",
-        "snap",
-        "env",
-        "sh",
-        "bash",
-        "python3",
-        "python",
-        "perl",
-        "java",
-        "gtk-launch",
-        "xdg-open",
-        "gio",
-        "kioclient5",
-        "kioclient",
-    ];
     apps::entries()
         .into_iter()
-        .filter(|entry| {
-            Path::new(&entry.executable)
-                .file_name()
-                .and_then(|name| name.to_str())
-                .is_some_and(|name| !WRAPPERS.contains(&name))
-        })
-        .map(|entry| Found {
-            kind: Kind::Program,
-            name: entry.name,
-            target: entry.executable,
+        .filter_map(|entry| {
+            Some(Found {
+                kind: Kind::Program,
+                name: entry.name,
+                target: entry.desktop_file.to_str()?.to_owned(),
+            })
         })
         .collect()
+}
+
+pub(crate) fn validate_desktop_entry(path: &Path) -> Result<()> {
+    if apps::entries()
+        .iter()
+        .any(|entry| entry.desktop_file == path)
+    {
+        Ok(())
+    } else {
+        Err(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "The saved desktop entry is no longer available.",
+        )
+        .into())
+    }
 }
 
 /// Installed applications, read once per run.
@@ -91,7 +85,12 @@ pub fn icon(kind: Kind, target: &str) -> Option<Source> {
     if kind != Kind::Program {
         return None;
     }
-    let entry = apps::find(desktop_entries(), Path::new(target))?;
+    let path = Path::new(target);
+    let entries = desktop_entries();
+    let entry = entries
+        .iter()
+        .find(|entry| entry.desktop_file == path)
+        .or_else(|| apps::find(entries, path))?;
     icons::read_file(&apps::icon_file(entry.icon.as_deref()?)?)
 }
 

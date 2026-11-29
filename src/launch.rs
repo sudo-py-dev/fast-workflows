@@ -159,14 +159,29 @@ fn is_app_bundle(path: &str) -> bool {
             .is_some_and(|ext| ext.eq_ignore_ascii_case("app"))
 }
 
+#[cfg(target_os = "linux")]
+fn is_desktop_entry(target: &str) -> bool {
+    Path::new(target)
+        .extension()
+        .is_some_and(|ext| ext == "desktop")
+}
+
 pub fn preflight<'a>(item: &Item, preference: Option<&'a Launch>) -> Result<Option<&'a str>> {
     validate_target(item.kind, &item.target)?;
-    if item.kind != Kind::Link {
+    #[cfg(target_os = "linux")]
+    let desktop_entry = item.kind == Kind::Program && is_desktop_entry(&item.target);
+    #[cfg(not(target_os = "linux"))]
+    let desktop_entry = false;
+    if item.kind != Kind::Link && !desktop_entry {
         check_path(
             &item.target,
             item.kind == Kind::Folder
                 || (item.kind == Kind::Program && is_app_bundle(&item.target)),
         )?;
+    }
+    #[cfg(target_os = "linux")]
+    if desktop_entry {
+        crate::platform::validate_desktop_entry(Path::new(&item.target))?;
     }
     let executable = match (item.kind, preference) {
         (Kind::Link, Some(config)) if config.open_with.is_none() => config.browser.as_deref(),
@@ -191,7 +206,22 @@ pub fn preflight<'a>(item: &Item, preference: Option<&'a Launch>) -> Result<Opti
 }
 
 pub fn launch(item: &Item, preference: Option<&Launch>) -> Result<()> {
-    if let Some(program) = preflight(item, preference)? {
+    let executable = preflight(item, preference)?;
+    #[cfg(target_os = "linux")]
+    if item.kind == Kind::Program && is_desktop_entry(&item.target) {
+        let status = Command::new("/usr/bin/gio")
+            .arg("launch")
+            .arg(&item.target)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()?;
+        if !status.success() {
+            return Err(std::io::Error::other(format!("Desktop launch failed: {status}")).into());
+        }
+        return Ok(());
+    }
+    if let Some(program) = executable {
         if is_app_bundle(program) {
             let result = Command::new("/usr/bin/open")
                 .stdin(Stdio::null())
@@ -219,6 +249,10 @@ pub fn launch(item: &Item, preference: Option<&Launch>) -> Result<()> {
 
 pub fn validate_handler(program: &str) -> Result<()> {
     validate_target(Kind::Program, program)?;
+    #[cfg(target_os = "linux")]
+    if is_desktop_entry(program) {
+        return Err(tr!("The saved launch preference does not match this resource.").into());
+    }
     let name = Path::new(program)
         .file_stem()
         .and_then(|value| value.to_str())
@@ -249,17 +283,24 @@ fn start(command: &mut Command) -> Result<()> {
         const CREATE_NEW_PROCESS_GROUP: u32 = 0x0000_0200;
         command.creation_flags(CREATE_NEW_PROCESS_GROUP);
     }
-    let child = command.spawn()?;
     #[cfg(unix)]
     {
-        let mut child = child;
-        // Reap exited programs without keeping the workspace launch worker busy.
-        std::thread::spawn(move || {
-            let _ = child.wait();
-        });
+        let (send, receive) = std::sync::mpsc::channel::<std::process::Child>();
+        // Set up cleanup before launching so thread creation failure returns an error.
+        std::thread::Builder::new()
+            .name("child-reaper".into())
+            .spawn(move || {
+                if let Ok(mut child) = receive.recv() {
+                    let _ = child.wait();
+                }
+            })?;
+        if let Err(mut error) = send.send(command.spawn()?) {
+            // Keep ownership of the child if the receiver has gone away.
+            error.0.wait()?;
+        }
     }
     #[cfg(not(unix))]
-    drop(child);
+    command.spawn()?;
     Ok(())
 }
 
@@ -288,7 +329,10 @@ mod tests {
             }
             std::thread::sleep(std::time::Duration::from_millis(20));
         };
-        assert_eq!(text.lines().collect::<Vec<_>>(), ["/dev/null", "/dev/null", "1"]);
+        assert_eq!(
+            text.lines().collect::<Vec<_>>(),
+            ["/dev/null", "/dev/null", "1"]
+        );
     }
 
     #[test]

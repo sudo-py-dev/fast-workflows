@@ -84,13 +84,13 @@ fn extract(root: &Path, output: &Path) -> Result<()> {
     let mut slint_files = Vec::new();
     files_in(&root.join("ui"), "slint", &mut slint_files)?;
     slint_files.sort();
+    let relative_files = slint_files
+        .iter()
+        .map(|path| path.strip_prefix(root))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
     let status = Command::new("slint-tr-extractor")
         .current_dir(root)
-        .args(
-            slint_files
-                .iter()
-                .map(|path| path.strip_prefix(root).unwrap()),
-        )
+        .args(relative_files)
         .arg("-o")
         .arg(output)
         .status()?;
