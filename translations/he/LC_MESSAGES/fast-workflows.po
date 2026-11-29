@@ -1643,3 +1643,40 @@ msgstr[1] "{n} סביבות עבודה שמורות"
 msgctxt "WorkspaceTile"
 msgid "No items yet"
 msgstr "אין עדיין פריטים"
+
+#: ui/pages/home.slint:121
+msgctxt "HomePage"
+msgid "Save apps, folders, files, and links to reopen them together."
+msgstr "שמרו יישומים, תיקיות, קבצים וקישורים כדי לפתוח אותם שוב יחד."
+
+#: ui/pages/home.slint:157
+msgctxt "HomePage"
+msgid "Open everything for a task in one click"
+msgstr "פתחו את כל מה שצריך למשימה בלחיצה אחת"
+
+#: ui/pages/home.slint:158
+msgctxt "HomePage"
+msgid ""
+"A workspace remembers the apps, folders, files, and links you use together. "
+"Create one, or save what is open right now."
+msgstr "סביבת עבודה שומרת את היישומים, התיקיות, הקבצים והקישורים שמשמשים אתכם יחד. צרו סביבת עבודה חדשה או שמרו את מה שפתוח עכשיו."
+
+#: ui/pages/home.slint:170
+msgctxt "HomePage"
+msgid "Capture what is open"
+msgstr "לכידת פריטים פתוחים"
+
+#: ui/pages/home.slint:181
+msgctxt "HomePage"
+msgid "Try a shorter or different search."
+msgstr "נסו חיפוש קצר יותר או שונה."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "These items are already open."
+msgstr "הפריטים האלה כבר פתוחים."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not open the selected items."
+msgstr "לא ניתן היה לפתוח את הפריטים שנבחרו."
