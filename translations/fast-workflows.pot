@@ -506,6 +506,11 @@ msgctxt "DetailsPage"
 msgid "No items yet"
 msgstr ""
 
+#: ui/pages/details.slint:165
+msgctxt "DetailsPage"
+msgid "Use Add item to save an app, folder, file, or link."
+msgstr ""
+
 #: ui/pages/details.slint:174
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace settings"
@@ -573,14 +578,24 @@ msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/home.slint:67
-msgctxt "WorkspaceTile"
-msgid "Edit {0}"
-msgstr ""
-
 #: ui/pages/home.slint:83
 msgctxt "WorkspaceTile"
 msgid "Launch"
+msgstr ""
+
+#: ui/pages/home.slint:86
+msgctxt "WorkspaceTile"
+msgid "Details"
+msgstr ""
+
+#: ui/pages/home.slint:87
+msgctxt "WorkspaceTile"
+msgid "Details for {0}"
+msgstr ""
+
+#: ui/pages/home.slint:95
+msgctxt "WorkspaceTile"
+msgid "Launch {0}"
 msgstr ""
 
 #: ui/pages/home.slint:119
@@ -620,18 +635,6 @@ msgctxt "HomePage"
 msgid "Search workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:157
-msgctxt "HomePage"
-msgid "Open everything for a task in one click"
-msgstr ""
-
-#: ui/pages/home.slint:158
-msgctxt "HomePage"
-msgid ""
-"A workspace remembers the apps, folders, files, and links you use together. "
-"Create one, or save what is open right now."
-msgstr ""
-
 #: ui/pages/home.slint:170
 msgctxt "HomePage"
 msgid "Capture what is open"
@@ -650,6 +653,11 @@ msgstr ""
 #: ui/pages/home.slint:183
 msgctxt "HomePage"
 msgid "Clear search"
+msgstr ""
+
+#: ui/pages/home.slint:162
+msgctxt "HomePage"
+msgid "Create your first workspace"
 msgstr ""
 
 #: ui/pages/launch.slint:16

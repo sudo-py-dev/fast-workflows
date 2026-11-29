@@ -153,9 +153,9 @@ export component Action inherits Rectangle {
     }
     border-radius: Theme.radius-md;
     border-width: focus.ring ? 2px : root.filled || root.quiet ? 0px : 1px;
-    border-color: focus.ring ? Theme.accent : Theme.line;
+    border-color: focus.ring ? (root.filled ? #ffffff : Theme.accent) : Theme.line;
     background: root.inactive ? Theme.subtle
-        : root.danger ? (touch.pressed ? Theme.danger.darker(0.2) : touch.has-hover ? Theme.danger.darker(0.1) : Theme.danger)
+        : root.danger ? (touch.pressed ? Theme.danger-fill.darker(0.2) : touch.has-hover ? Theme.danger-fill.darker(0.1) : Theme.danger-fill)
         : root.primary ? (touch.pressed ? Theme.primary-pressed : touch.has-hover ? Theme.primary-hover : Theme.primary)
         : touch.pressed ? Theme.line : touch.has-hover ? Theme.subtle : root.quiet ? transparent : Theme.surface;
     opacity: root.enabled || root.inactive ? 1 : 0.45;
@@ -298,22 +298,6 @@ export component IconAction inherits Rectangle {
             focus.focus();
             root.clicked();
         }
-    }
-}
-
-// Fades its content in when it appears, such as a page or an inline editor.
-export component Reveal inherits Rectangle {
-    opacity: 0;
-    init => {
-        self.opacity = 1;
-    }
-    animate opacity {
-        duration: Theme.motion-medium;
-        easing: ease-out;
-    }
-
-    VerticalLayout {
-        @children
     }
 }
 
@@ -554,7 +538,7 @@ export component SearchField inherits Rectangle {
     border-width: input.has-focus ? 2px : 1px;
     border-color: input.has-focus ? Theme.accent : Theme.line;
 
-    function clear() {
+    public function clear() {
         input.focus();
         root.text = "";
         root.edited("");
@@ -750,7 +734,7 @@ export component EmptyState inherits VerticalLayout {
     in property <string> body;
     in property <image> icon: Icons.layers;
     alignment: center;
-    spacing: Theme.space-2;
+    spacing: Theme.space-3;
     padding: Theme.space-5;
 
     HorizontalLayout {
@@ -770,19 +754,23 @@ export component EmptyState inherits VerticalLayout {
     Text {
         text: root.title;
         color: Theme.text;
-        font-size: Theme.font-title;
+        font-size: Theme.font-heading;
         font-weight: 650;
         horizontal-alignment: center;
         wrap: word-wrap;
     }
-    if root.body != "": Text {
-        text: root.body;
-        color: Theme.muted;
-        font-size: Theme.font-body;
-        horizontal-alignment: center;
-        wrap: word-wrap;
+    if root.body != "": HorizontalLayout {
+        alignment: center;
+        Text {
+            text: root.body;
+            max-width: 440px;
+            color: Theme.muted;
+            font-size: Theme.font-body;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
     }
-    HorizontalLayout {
+    Row {
         alignment: center;
         spacing: Theme.space-2;
         padding-top: Theme.space-2;

@@ -127,6 +127,7 @@ impl Session {
                 .map(|(index, workspace)| WorkspaceCard {
                     index: index as i32,
                     item_count: workspace.items.len() as i32,
+                    description: workspace.description.as_deref().unwrap_or("").into(),
                     name: workspace.name.as_str().into(),
                     monogram: workspace
                         .name
