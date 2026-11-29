@@ -34,7 +34,7 @@ Darwin)
   (cd "$dist" && ditto -c -k --keepParent "Fast Workflows.app" "$archive")
   ;;
 *)
-  echo "Use the Windows packaging step in .github/workflows/ci.yml on Windows." >&2
+  echo "Use the Inno Setup step in .github/workflows/release.yml on Windows." >&2
   exit 1
   ;;
 esac

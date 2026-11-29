@@ -1,0 +1,175 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - id: version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          version=$(cargo metadata --locked --no-deps --format-version 1 | jq -er '.packages[0].version')
+          if [ "$REF_TYPE" = tag ] && [ "$REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $REF_NAME does not match Cargo.toml version $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, platform: linux, artifact: "*.deb" }
+          - { os: windows-latest, platform: windows, artifact: "*-setup.exe" }
+          - { os: macos-latest, platform: macos, artifact: "*.dmg" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release
+      - name: Install Debian build dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpkg-dev libfontconfig1-dev
+      - run: cargo test --locked
+      - name: Build Debian package
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --locked --release
+          packaging/linux/build-deb.sh "$VERSION" target/release dist
+          dpkg-deb --info dist/*.deb
+      - name: Build Inno Setup installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cargo build --locked --release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          function Find-Iscc {
+            foreach ($root in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
+              foreach ($version in @(7, 6)) {
+                $compiler = Join-Path $root "Inno Setup $version\ISCC.exe"
+                if (Test-Path $compiler) { return $compiler }
+              }
+            }
+          }
+
+          $iscc = Find-Iscc
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $iscc = Find-Iscc
+          }
+          if (-not $iscc) { throw "Could not find ISCC.exe" }
+
+          & $iscc /Qp "/DAppVersion=$env:VERSION" "/DBinDir=$pwd\target\release" "/DOutDir=$pwd\dist" packaging\windows\fast-workflows.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Windows installer payload
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = "dist/fast-workflows-$env:VERSION-windows-x64-setup.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP 'fast-workflows-install'
+          $setup = Start-Process -FilePath $installer -ArgumentList @(
+            '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER',
+            "/DIR=`"$installDir`""
+          ) -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { exit $setup.ExitCode }
+
+          $built = (Get-FileHash 'target/release/fast-workflows.exe').Hash
+          $installed = (Get-FileHash (Join-Path $installDir 'fast-workflows.exe')).Hash
+          if ($built -ne $installed) { throw 'Installed executable differs from the release build' }
+      - name: Build universal macOS disk image
+        if: runner.os == 'macOS'
+        run: packaging/macos/build-dmg.sh "$VERSION"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fast-workflows-${{ matrix.platform }}
+          path: dist/${{ matrix.artifact }}
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [version, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: fast-workflows-*
+          path: dist
+          merge-multiple: true
+      - name: Install Minisign
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends minisign
+      - name: Sign and verify release files
+        env:
+          SIGNING_KEY: ${{ secrets.FAST_WORKFLOWS_SIGNING_KEY }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          if [[ -z "$SIGNING_KEY" ]]; then
+            echo "::error::Set FAST_WORKFLOWS_SIGNING_KEY before publishing"
+            exit 1
+          fi
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          unset SIGNING_KEY
+
+          public_key=$(sed -n '2p' packaging/release-key.pub)
+          cd dist
+          files=(
+            "fast-workflows_${VERSION}_amd64.deb"
+            "fast-workflows-$VERSION-windows-x64-setup.exe"
+            "fast-workflows-$VERSION-macos-universal.dmg"
+          )
+          for file in "${files[@]}"; do
+            minisign -Sm "$file" -s "$key" -t "fast-workflows $VERSION $file"
+            minisign -Vm "$file" -P "$public_key"
+          done
+          sha256sum -- "${files[@]}" "${files[@]/%/.minisig}" > SHA256SUMS
+
+          cat > ../verification.md <<NOTES
+          ## Verify a download
+
+          Each installer has a detached Minisign signature. Keep the installer and
+          its matching .minisig file in the same directory, then run:
+
+          \`\`\`sh
+          minisign -Vm <installer> -P $public_key
+          \`\`\`
+
+          SHA256SUMS lists the checksums of the installers and signatures.
+          NOTES
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: gh release create "$RELEASE_TAG" dist/* --verify-tag --title "Fast Workflows $VERSION" --notes-file verification.md --generate-notes
