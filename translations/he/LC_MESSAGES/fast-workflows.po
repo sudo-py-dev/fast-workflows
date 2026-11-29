@@ -615,11 +615,6 @@ msgid_plural "{n} items"
 msgstr[0] "פריט אחד"
 msgstr[1] "{n} פריטים"
 
-#: ui/pages/home.slint:72
-msgctxt "WorkspaceTile"
-msgid "Edit {0}"
-msgstr "עריכת {0}"
-
 #: ui/pages/home.slint:77
 msgctxt "WorkspaceTile"
 msgid "Launch"
@@ -1649,18 +1644,6 @@ msgctxt "HomePage"
 msgid "Save apps, folders, files, and links to reopen them together."
 msgstr "שמרו יישומים, תיקיות, קבצים וקישורים כדי לפתוח אותם שוב יחד."
 
-#: ui/pages/home.slint:157
-msgctxt "HomePage"
-msgid "Open everything for a task in one click"
-msgstr "פתחו את כל מה שצריך למשימה בלחיצה אחת"
-
-#: ui/pages/home.slint:158
-msgctxt "HomePage"
-msgid ""
-"A workspace remembers the apps, folders, files, and links you use together. "
-"Create one, or save what is open right now."
-msgstr "סביבת עבודה שומרת את היישומים, התיקיות, הקבצים והקישורים שמשמשים אתכם יחד. צרו סביבת עבודה חדשה או שמרו את מה שפתוח עכשיו."
-
 #: ui/pages/home.slint:170
 msgctxt "HomePage"
 msgid "Capture what is open"
@@ -1680,3 +1663,28 @@ msgstr "הפריטים האלה כבר פתוחים."
 msgctxt "Rust"
 msgid "Could not open the selected items."
 msgstr "לא ניתן היה לפתוח את הפריטים שנבחרו."
+
+#: ui/pages/home.slint
+msgctxt "WorkspaceTile"
+msgid "Details for {0}"
+msgstr "פרטים עבור {0}"
+
+#: ui/pages/home.slint
+msgctxt "WorkspaceTile"
+msgid "Launch {0}"
+msgstr "הפעלת {0}"
+
+#: ui/pages/home.slint
+msgctxt "HomePage"
+msgid "Create your first workspace"
+msgstr "יצירת סביבת העבודה הראשונה"
+
+#: ui/pages/details.slint
+msgctxt "DetailsPage"
+msgid "Use Add item to save an app, folder, file, or link."
+msgstr "בחרו בהוספת פריט כדי לשמור יישום, תיקייה, קובץ או קישור."
+
+#: ui/pages/home.slint
+msgctxt "WorkspaceTile"
+msgid "Details"
+msgstr "פרטים"

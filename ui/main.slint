@@ -1,7 +1,7 @@
 import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.slint";
 import { Theme } from "theme.slint";
 import { App, AboutLink, Page } from "state.slint";
-import { ConfirmDialog, Icons, Reveal, StatusBar, TooltipLayer } from "components.slint";
+import { ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
 import { DetailsPage, WorkspaceSettingsDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
@@ -39,27 +39,11 @@ export component MainWindow inherits Window {
             padding: Theme.space-5;
             spacing: Theme.space-4;
 
-            // Each screen fades in as it opens.
-            if App.page == Page.home: Reveal {
-                vertical-stretch: 1;
-                HomePage { }
-            }
-            if App.page == Page.details: Reveal {
-                vertical-stretch: 1;
-                DetailsPage { }
-            }
-            if App.page == Page.capture: Reveal {
-                vertical-stretch: 1;
-                CapturePage { }
-            }
-            if App.page == Page.launch: Reveal {
-                vertical-stretch: 1;
-                LaunchPage { }
-            }
-            if App.page == Page.review: Reveal {
-                vertical-stretch: 1;
-                ReviewPage { }
-            }
+            if App.page == Page.home: HomePage { vertical-stretch: 1; }
+            if App.page == Page.details: DetailsPage { vertical-stretch: 1; }
+            if App.page == Page.capture: CapturePage { vertical-stretch: 1; }
+            if App.page == Page.launch: LaunchPage { vertical-stretch: 1; }
+            if App.page == Page.review: ReviewPage { vertical-stretch: 1; }
 
             if App.busy || App.status != "": StatusBar { }
         }

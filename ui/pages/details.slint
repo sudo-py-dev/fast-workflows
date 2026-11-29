@@ -3,7 +3,7 @@ import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { AddItemMenu, WorkspaceDialog } from "workspace-dialogs.slint";
 import { ResourceRow } from "../types.slint";
-import { Action, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
+import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
 
 component ResourceItem inherits VerticalLayout {
     in property <ResourceRow> data;
@@ -129,17 +129,23 @@ export component DetailsPage inherits VerticalLayout {
             enabled: !App.busy;
             clicked => { App.status = ""; App.workspace-settings = true; }
         }
-        Action {
+        if App.resources.length > 0: Action {
             text: @tr("Launch…");
             icon: Icons.launch;
             primary: true;
-            enabled: !App.busy && App.resources.length > 0;
+            enabled: !App.busy;
             clicked => {
                 App.reset-launch-choices();
                 App.status = "";
                 App.launch-panel = true;
             }
         }
+    }
+
+    if App.description != "": Caption {
+        text: App.description;
+        wrap: word-wrap;
+        max-height: 48px;
     }
 
     Card {
@@ -149,13 +155,14 @@ export component DetailsPage inherits VerticalLayout {
                 horizontal-stretch: 1;
                 text: @tr("Items");
             }
-            AddItemMenu { }
+            AddItemMenu { primary: App.resources.length == 0; }
         }
 
         if App.resources.length == 0: EmptyState {
             vertical-stretch: 1;
             icon: Icons.plus;
             title: @tr("No items yet");
+            body: @tr("Use Add item to save an app, folder, file, or link.");
         }
         if App.resources.length > 0: ListView {
             vertical-stretch: 1;

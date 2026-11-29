@@ -412,6 +412,25 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
         "https://example.org"
     );
 
+    // Search works with one workspace, and clearing a failed search restores keyboard focus.
+    click("Back");
+    click("Search workspaces");
+    type_text("missing");
+    assert_eq!(app.get_workspaces().row_count(), 0);
+    ElementHandle::find_by_accessible_label(&ui, "Clear search")
+        .filter(|element| element.accessible_role() == Some(AccessibleRole::Button))
+        .max_by(|a, b| a.absolute_position().y.total_cmp(&b.absolute_position().y))
+        .unwrap()
+        .mock_single_click(PointerEventButton::Left);
+    assert_eq!(app.get_workspace_query(), "");
+    assert_eq!(app.get_workspaces().row_count(), 1);
+    type_text("plan");
+    assert_eq!(app.get_workspace_query(), "plan");
+    press(Key::Tab.into());
+    press(Key::Tab.into());
+    press(Key::Return.into());
+    assert_eq!(app.get_page(), Page::Details);
+
     // A failed write keeps the workspace and leaves its confirmation open.
     std::fs::remove_file(&path).unwrap();
     std::fs::create_dir(&path).unwrap();

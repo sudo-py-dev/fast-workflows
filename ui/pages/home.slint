@@ -9,11 +9,11 @@ component WorkspaceTile inherits Rectangle {
     in property <WorkspaceCard> data;
     property <bool> hovered: touch.has-hover && !App.busy;
     clip: true;
-    background: Theme.surface;
+    background: root.hovered ? Theme.hover : Theme.surface;
     border-color: root.hovered ? Theme.accent.with-alpha(0.45) : Theme.line;
     border-width: 1px;
     border-radius: Theme.radius-lg;
-    animate border-color { duration: Theme.motion-fast; }
+    animate background, border-color { duration: Theme.motion-fast; }
 
     touch := TouchArea {
         mouse-cursor: App.busy ? default : pointer;
@@ -26,13 +26,13 @@ component WorkspaceTile inherits Rectangle {
 
     VerticalLayout {
         padding: Theme.space-4;
-        spacing: Theme.space-3;
+        spacing: Theme.space-2;
 
         Row {
             spacing: Theme.space-3;
             Rectangle {
-                width: 40px;
-                height: 40px;
+                width: 44px;
+                height: 44px;
                 border-radius: Theme.radius-md;
                 background: Theme.tint;
                 Text {
@@ -56,46 +56,57 @@ component WorkspaceTile inherits Rectangle {
                     horizontal-alignment: Theme.start;
                     overflow: elide;
                 }
-                Caption {
-                    text: root.data.item-count == 0
-                        ? @tr("No items yet")
-                        : @tr("{n} item" | "{n} items" % root.data.item-count) + "  ·  " + root.data.last-opened;
+                if root.data.description != "": Caption {
+                    text: root.data.description;
                 }
             }
-            IconAction {
-                icon: Icons.edit;
-                label: @tr("Edit {0}", root.data.name);
-                enabled: !App.busy;
-                clicked => { App.open-details(root.data.index); }
+            if root.data.custom-category: Chip {
+                min-width: 0px;
+                max-width: 112px;
+                text: root.data.category;
+                icon: Icons.tag;
             }
+        }
+
+        Caption {
+            text: root.data.item-count == 0
+                ? @tr("No items yet")
+                : @tr("{n} item" | "{n} items" % root.data.item-count) + "  ·  " + root.data.last-opened;
+            height: Theme.font-body + Theme.space-1;
+        }
+
+        Rectangle {
+            height: 1px;
+            background: Theme.line;
         }
 
         Row {
             spacing: Theme.space-2;
-            if root.data.custom-category: Chip {
-                min-width: 0px;
-                max-width: 160px;
-                text: root.data.category;
-                icon: Icons.tag;
+            Action {
+                text: @tr("Details");
+                accessible-label: @tr("Details for {0}", root.data.name);
+                quiet: true;
+                enabled: !App.busy;
+                clicked => { App.open-details(root.data.index); }
             }
             Spacer { }
-            Action {
+            if root.data.item-count > 0: Action {
                 text: @tr("Launch");
+                accessible-label: @tr("Launch {0}", root.data.name);
                 icon: Icons.launch;
-                primary: root.data.item-count > 0;
-                enabled: !App.busy && root.data.item-count > 0;
+                enabled: !App.busy;
                 clicked => { App.open-launch(root.data.index); }
             }
         }
     }
 }
 
-// Workspaces in a responsive grid: as many columns of at least 260px as fit. Cards are
+// Workspaces in a responsive grid: as many columns of at least 288px as fit. Cards are
 // placed by position, so the grid never depends on text that wraps.
 component WorkspaceGrid inherits ScrollView {
     property <length> gap: Theme.space-3;
-    property <length> card-height: 132px;
-    property <int> columns: max(1, floor((self.visible-width + root.gap) / (260px + root.gap)));
+    property <length> card-height: 156px;
+    property <int> columns: max(1, floor((self.visible-width + root.gap) / (288px + root.gap)));
     property <length> card-width: (self.visible-width - (root.columns - 1) * root.gap) / root.columns;
     property <int> rows: ceil(App.workspaces.length / root.columns);
     content-width: self.visible-width;
@@ -118,7 +129,7 @@ export component HomePage inherits VerticalLayout {
         can-go-back: false;
         title: @tr("Workspaces");
         subtitle: App.workspace-total == 0
-            ? @tr("Save apps, folders, files, and links to reopen them together.")
+            ? ""
             : @tr("{n} saved workspace" | "{n} saved workspaces" % App.workspace-total);
         if App.capture-supported && App.workspace-total > 0: Action {
             text: @tr("Capture");
@@ -144,18 +155,12 @@ export component HomePage inherits VerticalLayout {
         }
     }
 
-    if App.workspace-total > 4: SearchField {
-        text <=> App.workspace-query;
-        placeholder: @tr("Search workspaces");
-        edited(text) => { App.filter-workspaces(text); }
-    }
-
     // First run: two clear ways to start.
     if App.workspace-total == 0: EmptyState {
         vertical-stretch: 1;
         icon: Icons.layers;
-        title: @tr("Open everything for a task in one click");
-        body: @tr("A workspace remembers the apps, folders, files, and links you use together. Create one, or save what is open right now.");
+        title: @tr("Create your first workspace");
+        body: @tr("Save apps, folders, files, and links to reopen them together.");
         Action {
             text: @tr("New workspace");
             icon: Icons.plus;
@@ -174,22 +179,34 @@ export component HomePage inherits VerticalLayout {
         }
     }
 
-    if App.workspace-total > 0 && App.workspaces.length == 0: EmptyState {
+    if App.workspace-total > 0: VerticalLayout {
         vertical-stretch: 1;
-        icon: Icons.search;
-        title: @tr("No workspaces match");
-        body: @tr("Try a shorter or different search.");
-        Action {
-            text: @tr("Clear search");
-            icon: Icons.close;
-            clicked => {
-                App.workspace-query = "";
-                App.filter-workspaces("");
+        spacing: Theme.space-4;
+
+        Row {
+            search := SearchField {
+                max-width: 384px;
+                text <=> App.workspace-query;
+                placeholder: @tr("Search workspaces");
+                edited(text) => { App.filter-workspaces(text); }
+            }
+            Spacer { }
+        }
+
+        if App.workspaces.length == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.search;
+            title: @tr("No workspaces match");
+            body: @tr("Try a shorter or different search.");
+            Action {
+                text: @tr("Clear search");
+                icon: Icons.close;
+                clicked => { search.clear(); }
             }
         }
-    }
 
-    if App.workspaces.length > 0: WorkspaceGrid {
-        vertical-stretch: 1;
+        if App.workspaces.length > 0: WorkspaceGrid {
+            vertical-stretch: 1;
+        }
     }
 }
