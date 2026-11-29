@@ -389,6 +389,8 @@ export component ChoiceMenu inherits Rectangle {
         enabled: root.enabled && root.choices.length > 0;
         accessible-label: root.field-label;
         accessible-value: self.text;
+        accessible-expandable: true;
+        accessible-expanded: menu.is-open;
         clicked => {
             root.highlighted = max(0, root.current-index);
             menu.show();
@@ -401,9 +403,13 @@ export component ChoiceMenu inherits Rectangle {
         width: root.width;
         height: root.options-height;
         close-policy: close-on-click-outside;
-        init => {
-            navigation.focus();
-            options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
+        Timer {
+            interval: 1ms;
+            triggered => {
+                self.stop();
+                navigation.focus();
+                options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
+            }
         }
 
         navigation := FocusScope {

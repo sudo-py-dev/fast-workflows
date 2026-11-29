@@ -340,6 +340,16 @@ fn preview() {
 
     app.set_settings(true);
     save(&ui, &window, dir, "settings");
+    if cfg!(debug_assertions) {
+        let label = if rtl { "שפה" } else { "Language" };
+        i_slint_backend_testing::ElementHandle::find_by_accessible_label(&ui, label)
+            .find(|element| element.accessible_expanded().is_some())
+            .expect("language dropdown")
+            .invoke_accessible_default_action();
+        save(&ui, &window, dir, "settings-language");
+        escape();
+        assert!(app.get_settings());
+    }
     app.set_check_open_items(false);
     save(&ui, &window, dir, "settings-launch-review");
     app.set_check_open_items(true);
