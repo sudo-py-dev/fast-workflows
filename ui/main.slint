@@ -1,5 +1,6 @@
 import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.slint";
 import { Theme } from "theme.slint";
+import { TitleBar } from "title-bar.slint";
 import { App, AboutLink, Page } from "state.slint";
 import { ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
@@ -24,9 +25,24 @@ export component MainWindow inherits Window {
     background: Theme.bg;
     default-font-size: Theme.font-body;
     forward-focus: keys;
+    in property <bool> custom-frame;
+    no-frame: root.custom-frame;
+    callback close-window();
+    property <length> title-bar-height: root.custom-frame ? Theme.control + Theme.space-1 : 0px;
+
+    if root.custom-frame: TitleBar {
+        y: 0px;
+        height: root.title-bar-height;
+        maximized: root.maximized;
+        minimize => { root.minimized = true; }
+        toggle-maximize => { root.maximized = !root.maximized; }
+        close => { root.close-window(); }
+    }
 
     // Escape goes back one screen from anywhere that does not use the key itself.
     keys := FocusScope {
+        y: root.title-bar-height;
+        height: root.height - self.y;
         key-pressed(event) => {
             if event.text == Key.Escape && App.page != Page.home && !App.busy {
                 App.back();
