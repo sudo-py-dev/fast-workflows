@@ -48,3 +48,7 @@ debug = "line-tables-only"
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[workspace]
+members = ["tools/i18n"]
+default-members = ["."]

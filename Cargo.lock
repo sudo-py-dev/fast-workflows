@@ -1148,6 +1148,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast-workflows-i18n"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "rspolib",
+ "syn 2.0.119",
+ "tempfile",
+]
+
+[[package]]
 name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
