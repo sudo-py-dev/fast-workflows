@@ -45,6 +45,7 @@ export global App {
     in-out property <int> editing-item: -1;
     in-out property <bool> picker;
     in-out property <bool> capture;
+    in-out property <bool> confirm-discard-capture;
     in-out property <bool> launch-panel;
     in-out property <bool> open-program-panel;
     in-out property <bool> confirm-delete;
@@ -144,8 +145,16 @@ export global App {
     }
 
     public function open-capture() {
+        capture-rows = [];
         capture = true;
         scan-resources(false);
+    }
+
+    public function discard-capture() {
+        confirm-discard-capture = false;
+        staged-capture = [];
+        capture = false;
+        status = "";
     }
 
     public function close-workspace-settings() {
@@ -157,8 +166,11 @@ export global App {
         if open-program-panel {
             finish-open-program-review(false);
         } else if capture {
-            staged-capture = [];
-            capture = false;
+            if staged-capture.length > 0 {
+                confirm-discard-capture = true;
+            } else {
+                discard-capture();
+            }
         } else if categories {
             categories = false;
         } else if picker {

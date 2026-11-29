@@ -66,7 +66,7 @@ export component MainWindow inherits Window {
     }
 
     property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0
-        || App.settings || App.apps || App.picker || App.workspace-settings || App.categories || App.confirm-delete;
+        || App.settings || App.apps || App.picker || App.workspace-settings || App.categories || App.confirm-delete || App.confirm-discard-capture;
     changed workspace-dialog-open => {
         if root.workspace-dialog-open {
             workspace-dialog.show();
@@ -115,6 +115,16 @@ export component MainWindow inherits Window {
         if App.categories: CategoriesDialog {
             width: parent.width;
             height: parent.height;
+        }
+
+        if App.confirm-discard-capture: ConfirmDialog {
+            width: parent.width;
+            height: parent.height;
+            title: @tr("Discard captured items?");
+            message: @tr("Your selected items have not been saved to a workspace.");
+            confirm-text: @tr("Discard");
+            cancelled => { App.confirm-discard-capture = false; }
+            confirmed => { App.discard-capture(); }
         }
 
         if App.confirm-delete: ConfirmDialog {

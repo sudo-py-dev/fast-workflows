@@ -2,7 +2,7 @@ import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App, AboutLink } from "../state.slint";
 import { WorkspaceDialog } from "workspace-dialogs.slint";
-import { Action, ChoiceMenu, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
+import { Action, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
 
 export component SettingsPage inherits WorkspaceDialog {
     title: @tr("Settings");
@@ -25,21 +25,14 @@ export component SettingsPage inherits WorkspaceDialog {
                 SettingRow {
                     icon: Icons.language;
                     title: @tr("Language");
-                    Rectangle {
-                        width: 200px;
-                        height: language-menu.height;
-                        language-menu := ChoiceMenu {
-                            width: parent.width;
-                            choices: App.language-names;
-                            choice-icons: [
-                                @image-url(""),
-                                @image-url("../assets/flags/gb.svg"),
-                                @image-url("../assets/flags/il.svg"),
-                            ];
-                            current-index: App.language-index;
-                            field-label: @tr("Language");
-                            selected(index) => { App.set-language(index); }
-                        }
+                    Segmented {
+                        options: [
+                            { label: App.language-names[0] },
+                            { label: App.language-names[1] },
+                            { label: App.language-names[2] },
+                        ];
+                        current: App.language-index;
+                        chosen(index) => { App.set-language(index); }
                     }
                 }
                 RowDivider { }

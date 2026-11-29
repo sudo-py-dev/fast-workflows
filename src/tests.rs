@@ -56,6 +56,9 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
     app.invoke_unstage_capture(0);
     assert_eq!(app.get_staged_capture().row_count(), 0);
     app.invoke_stage_capture(0);
+    assert!(!app.invoke_save_capture(false, "  ".into()));
+    assert_eq!(app.get_staged_capture().row_count(), 1);
+    assert_eq!(app.get_resources().row_count(), 0);
     assert!(app.invoke_edit_staged_capture(0, "Staged site".into(), "Capture notes".into()));
     assert!(app.invoke_save_capture(false, "".into()));
     assert_eq!(
@@ -281,22 +284,15 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Settings");
     assert!(app.get_settings());
     assert_eq!(app.get_page(), Page::Home);
-    click("Language");
+    click("עברית");
+    assert_eq!(app.get_language_index(), 2);
+    let theme = ui.global::<Theme>();
+    assert!(theme.get_rtl());
+    assert!(control("סגירה").absolute_position().x < 380.0);
     click("English");
     assert_eq!(app.get_language_index(), 1);
-    let theme = ui.global::<Theme>();
+    assert!(!theme.get_rtl());
     assert!(control("Close").absolute_position().x > 380.0);
-    theme.set_rtl(true);
-    assert!(control("Close").absolute_position().x < 380.0);
-    click("Language");
-    control("English");
-    assert!(
-        app.get_settings(),
-        "Opening the RTL dropdown closed Settings"
-    );
-    press(Key::Escape.into());
-    assert!(app.get_settings());
-    theme.set_rtl(false);
     click("Dark");
     assert_eq!(app.get_appearance_index(), 2);
     press(Key::Escape.into());
@@ -340,6 +336,33 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
         first.target
     );
     click("Move Second link up");
+
+    click("Launch…");
+    assert_eq!(app.get_page(), Page::Launch);
+    click("Select none");
+    assert_eq!(app.get_launch_count(), 0);
+    press(Key::Escape.into());
+    assert_eq!(app.get_page(), Page::Details);
+    click("Launch…");
+    assert_eq!(app.get_launch_count(), 2);
+    click("Cancel");
+
+    app.set_capture(true);
+    app.set_capture_rows(model(vec![CaptureRow {
+        name: "Captured link".into(),
+        target: "https://capture.example".into(),
+        ..Default::default()
+    }]));
+    click("Add Captured link");
+    click("Back");
+    assert!(app.get_confirm_discard_capture());
+    press(Key::Escape.into());
+    assert!(!app.get_confirm_discard_capture());
+    assert_eq!(app.get_staged_capture().row_count(), 1);
+    click("Back");
+    click("Discard");
+    assert_eq!(app.get_page(), Page::Details);
+    assert_eq!(app.get_staged_capture().row_count(), 0);
 
     crate::apps_page::preload(Vec::new());
     click("Add item");

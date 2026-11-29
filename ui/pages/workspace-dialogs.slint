@@ -201,50 +201,66 @@ export component AddItemMenu inherits Action {
         y: root.height + Theme.space-1;
         close-policy: close-on-click-outside;
         init => { installed-apps.focus(); }
-        Card {
-            pad: 0px;
-            gap: 0px;
-            VerticalLayout {
-                padding: Theme.space-2;
-                spacing: Theme.space-1;
-                installed-apps := Action {
-                    text: @tr("Installed apps");
-                    icon: Icons.apps;
-                    quiet: true;
-                    horizontal-stretch: 1;
-                    clicked => {
-                        menu.close();
-                        App.status = "";
-                        App.open-installed();
+
+        FocusScope {
+            width: parent.width;
+            height: parent.height;
+            key-pressed(event) => {
+                if event.text == Key.Escape {
+                    menu.close();
+                    root.focus();
+                    return accept;
+                }
+                reject
+            }
+
+            Card {
+                width: parent.width;
+                height: parent.height;
+                pad: 0px;
+                gap: 0px;
+                VerticalLayout {
+                    padding: Theme.space-2;
+                    spacing: Theme.space-1;
+                    installed-apps := Action {
+                        text: @tr("Installed apps");
+                        icon: Icons.apps;
+                        quiet: true;
+                        horizontal-stretch: 1;
+                        clicked => {
+                            menu.close();
+                            App.status = "";
+                            App.open-installed();
+                        }
                     }
-                }
-                for kind in [0, 1, 2, 3]: Action {
-                    text: Kinds.label(kind);
-                    icon: Kinds.icon(kind);
-                    quiet: true;
-                    horizontal-stretch: 1;
-                    clicked => { root.add-kind(kind); }
-                }
-                if App.workspace-total > 1: Action {
-                    text: @tr("Copy from workspace");
-                    icon: Icons.copy;
-                    quiet: true;
-                    horizontal-stretch: 1;
-                    clicked => {
-                        menu.close();
-                        App.status = "";
-                        App.filter-picker("");
-                        App.picker = true;
+                    for kind in [0, 1, 2, 3]: Action {
+                        text: Kinds.label(kind);
+                        icon: Kinds.icon(kind);
+                        quiet: true;
+                        horizontal-stretch: 1;
+                        clicked => { root.add-kind(kind); }
                     }
-                }
-                if App.capture-supported: Action {
-                    text: @tr("Add from open items");
-                    icon: Icons.capture;
-                    quiet: true;
-                    horizontal-stretch: 1;
-                    clicked => {
-                        menu.close();
-                        App.open-capture();
+                    if App.workspace-total > 1: Action {
+                        text: @tr("Copy from workspace");
+                        icon: Icons.copy;
+                        quiet: true;
+                        horizontal-stretch: 1;
+                        clicked => {
+                            menu.close();
+                            App.status = "";
+                            App.filter-picker("");
+                            App.picker = true;
+                        }
+                    }
+                    if App.capture-supported: Action {
+                        text: @tr("Add from open items");
+                        icon: Icons.capture;
+                        quiet: true;
+                        horizontal-stretch: 1;
+                        clicked => {
+                            menu.close();
+                            App.open-capture();
+                        }
                     }
                 }
             }

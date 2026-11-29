@@ -130,13 +130,14 @@ export component DetailsPage inherits VerticalLayout {
             clicked => { App.status = ""; App.workspace-settings = true; }
         }
         Action {
-            text: @tr("Launch");
+            text: @tr("Launch…");
             icon: Icons.launch;
             primary: true;
             enabled: !App.busy && App.resources.length > 0;
             clicked => {
                 App.reset-launch-choices();
-                App.launch-resources(-1);
+                App.status = "";
+                App.launch-panel = true;
             }
         }
     }
