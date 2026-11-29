@@ -1703,3 +1703,23 @@ msgstr "עריכת פריט"
 msgctxt "ResourceItem"
 msgid "Actions for {0}"
 msgstr "פעולות עבור {0}"
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Minimize"
+msgstr "מזעור"
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Restore window"
+msgstr "שחזור גודל החלון"
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Maximize"
+msgstr "הגדלה"
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Close"
+msgstr "סגירה"

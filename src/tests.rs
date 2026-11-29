@@ -505,3 +505,60 @@ fn rebrand_imports_workspaces_and_preferences_without_touching_previous_files() 
         previous_preferences
     );
 }
+
+#[cfg(debug_assertions)]
+#[test]
+fn custom_title_bar_controls_the_window() {
+    use i_slint_backend_testing::{AccessibleRole, ElementHandle};
+    use slint::platform::PointerEventButton;
+    use std::cell::Cell;
+
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = MainWindow::new().unwrap();
+    let settings = crate::settings::Settings {
+        language: "en".into(),
+        ..Default::default()
+    };
+    settings_page::apply(&ui, &settings);
+    let closed = Rc::new(Cell::new(false));
+    let close_requested = Rc::clone(&closed);
+    ui.on_close_window(move || close_requested.set(true));
+    ui.set_custom_frame(true);
+    ui.window().set_size(slint::LogicalSize::new(1000.0, 720.0));
+    ui.show().unwrap();
+
+    let control = |label| {
+        ElementHandle::find_by_accessible_label(&ui, label)
+            .find(|element| element.accessible_role() == Some(AccessibleRole::Button))
+            .unwrap_or_else(|| panic!("Missing window control: {label}"))
+    };
+    let click = |label| {
+        let button = control(label);
+        assert!(button.absolute_position().y < 10.0);
+        button.mock_single_click(PointerEventButton::Left);
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(600));
+    };
+    click("Maximize");
+    assert!(ui.window().is_maximized());
+    click("Restore window");
+    assert!(!ui.window().is_maximized());
+    click("Minimize");
+    assert!(ui.window().is_minimized());
+    ui.window().set_minimized(false);
+    click("Close");
+    assert!(closed.get());
+
+    let minimize = control("Minimize").absolute_position();
+    let maximize = control("Maximize").absolute_position();
+    let close = control("Close").absolute_position();
+    assert!(minimize.x > 500.0 && minimize.x < maximize.x && maximize.x < close.x);
+
+    ui.global::<crate::Theme>().set_rtl(true);
+    let minimize = control("Minimize").absolute_position();
+    let maximize = control("Maximize").absolute_position();
+    let close = control("Close").absolute_position();
+    assert!(close.x < maximize.x && maximize.x < minimize.x && minimize.x < 500.0);
+    assert_eq!(close.y, maximize.y);
+    assert_eq!(maximize.y, minimize.y);
+    assert!(close.y < 10.0);
+}

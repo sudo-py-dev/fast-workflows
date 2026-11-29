@@ -88,6 +88,10 @@ fn open_session(path: PathBuf, previous_stores: &[PathBuf]) -> Result<Session> {
 
 fn main() -> Result<()> {
     let ui = MainWindow::new()?;
+    ui.set_custom_frame(!cfg!(target_os = "macos"));
+    ui.on_close_window(|| {
+        let _ = slint::quit_event_loop();
+    });
     match store_paths().and_then(|(path, previous)| open_session(path, &previous)) {
         Ok(session) => {
             // Apply the language before the first refresh so text built in Rust matches.

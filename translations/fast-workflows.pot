@@ -1432,3 +1432,23 @@ msgstr ""
 msgctxt "Rust"
 msgid "Cannot lock workspace store: {0}"
 msgstr ""
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Minimize"
+msgstr ""
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Restore window"
+msgstr ""
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Maximize"
+msgstr ""
+
+#: ui/title-bar.slint
+msgctxt "TitleBar"
+msgid "Close"
+msgstr ""
