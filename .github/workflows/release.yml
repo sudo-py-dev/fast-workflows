@@ -116,7 +116,7 @@ jobs:
           compression-level: 0
 
   publish:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.ref_type == 'tag'
     needs: [version, build]
     runs-on: ubuntu-24.04
     permissions:
@@ -175,4 +175,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.version.outputs.version }}
-        run: gh release create "$RELEASE_TAG" dist/* --verify-tag --title "Fast Workflows $VERSION" --notes-file verification.md --generate-notes
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/*
+            gh release edit "$RELEASE_TAG" --notes-file verification.md
+          else
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "Fast Workflows $VERSION" --notes-file verification.md --generate-notes
+          fi
