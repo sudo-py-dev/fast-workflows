@@ -147,28 +147,10 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     ui.app().on_launch_resources(move |index| {
         let Some(ui) = weak.upgrade() else { return };
         let state = state.borrow();
-        let Some(workspace) = state.selected.map(|index| &state.store.workspaces[index]) else {
+        if state.selected.is_none() {
             return;
-        };
-        let choices = ui.app().get_resources();
-        let requests: Vec<_> = workspace
-            .items
-            .iter()
-            .enumerate()
-            .filter(|(position, _)| match usize::try_from(index) {
-                Ok(explicit) => explicit == *position,
-                Err(_) => choices.row_data(*position).is_some_and(|row| row.checked),
-            })
-            .map(|(_, member)| {
-                let item = state.store.items[&member.item_id].clone();
-                let name = member.name.clone().unwrap_or_else(|| item.name.clone());
-                LaunchRequest {
-                    item,
-                    name,
-                    preference: member.launch.clone(),
-                }
-            })
-            .collect();
+        }
+        let requests = launch_requests(&state, index, &ui.app().get_resources());
         if ui.app().get_busy() {
             return;
         }
@@ -185,28 +167,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             &ui,
             "workspace-open-check",
             move || {
-                let mut findings = Vec::new();
-                let mut candidates = Vec::new();
-                for (index, request) in requests.iter().enumerate() {
-                    match launch::preflight(&request.item, request.preference.as_ref()) {
-                        Ok(_) => candidates.push((
-                            index as i32,
-                            request.item.kind,
-                            request.item.target.clone(),
-                        )),
-                        Err(error) => findings.push((index as i32, true, error.to_string())),
-                    }
-                }
-                if check_open_items {
-                    let kinds: Vec<Kind> = candidates.iter().map(|(_, kind, _)| *kind).collect();
-                    let open = platform::open_now(&kinds);
-                    findings.extend(
-                        observed_resource_indices(&candidates, &open, cfg!(windows))
-                            .into_iter()
-                            .map(|index| (index, false, tr!("Already open"))),
-                    );
-                }
-                findings.sort_by_key(|(index, _, _)| *index);
+                let findings = check_launch_requests(&requests, check_open_items);
                 (requests, findings)
             },
             |ui, (requests, findings)| {
@@ -239,6 +200,64 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             );
         }
     });
+}
+
+fn launch_requests(
+    state: &Session,
+    index: i32,
+    choices: &slint::ModelRc<crate::ResourceRow>,
+) -> Vec<LaunchRequest> {
+    let Some(workspace) = state
+        .selected
+        .and_then(|index| state.store.workspaces.get(index))
+    else {
+        return Vec::new();
+    };
+    workspace
+        .items
+        .iter()
+        .enumerate()
+        .filter(|(position, _)| match usize::try_from(index) {
+            Ok(explicit) => explicit == *position,
+            Err(_) => choices.row_data(*position).is_some_and(|row| row.checked),
+        })
+        .map(|(_, member)| {
+            let item = state.store.items[&member.item_id].clone();
+            let name = member.name.clone().unwrap_or_else(|| item.name.clone());
+            LaunchRequest {
+                item,
+                name,
+                preference: member.launch.clone(),
+            }
+        })
+        .collect()
+}
+
+fn check_launch_requests(
+    requests: &[LaunchRequest],
+    check_open_items: bool,
+) -> Vec<(i32, bool, String)> {
+    let mut findings = Vec::new();
+    let mut candidates = Vec::new();
+    for (index, request) in requests.iter().enumerate() {
+        match launch::preflight(&request.item, request.preference.as_ref()) {
+            Ok(_) => {
+                candidates.push((index as i32, request.item.kind, request.item.target.clone()))
+            }
+            Err(error) => findings.push((index as i32, true, error.to_string())),
+        }
+    }
+    if check_open_items {
+        let kinds: Vec<Kind> = candidates.iter().map(|(_, kind, _)| *kind).collect();
+        let open = platform::open_now(&kinds);
+        findings.extend(
+            observed_resource_indices(&candidates, &open, cfg!(windows))
+                .into_iter()
+                .map(|index| (index, false, tr!("Already open"))),
+        );
+    }
+    findings.sort_by_key(|(index, _, _)| *index);
+    findings
 }
 
 /// Checks or clears every item in the launch list.
@@ -306,11 +325,7 @@ pub(crate) fn observed_resource_indices(
         .collect()
 }
 
-fn start_launch(
-    ui: &MainWindow,
-    requests: Vec<LaunchRequest>,
-    blocked: Vec<LaunchResultRow>,
-) {
+fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>, blocked: Vec<LaunchResultRow>) {
     if requests.is_empty() {
         ui.app().set_busy(false);
         if blocked.is_empty() {

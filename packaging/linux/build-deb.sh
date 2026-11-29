@@ -32,7 +32,7 @@ Priority: optional
 Architecture: $arch
 Maintainer: sudo-py-dev <sudopydev@gmail.com>
 Installed-Size: $size
-Depends: $depends, libxkbcommon0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, xdg-utils
+Depends: $depends, libxkbcommon0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libglib2.0-bin, xdg-utils
 Recommends: xdg-desktop-portal
 Homepage: https://github.com/sudo-py-dev/fast-workflows
 Description: Save and reopen groups of applications, folders, files, and links

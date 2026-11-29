@@ -13,6 +13,8 @@ pub struct Entry {
     pub name: String,
     /// Canonical path of the entry's program.
     pub executable: String,
+    /// The installed entry used to launch with its desktop settings.
+    pub desktop_file: PathBuf,
     /// Set when the program is a launcher script outside `PATH`, such as
     /// `/opt/google/chrome/google-chrome`, whose real binary lives beside it.
     folder: Option<PathBuf>,
@@ -136,7 +138,7 @@ fn desktop_files(dir: &Path, depth: u8, files: &mut Vec<(String, PathBuf)>, pref
         let id = format!("{prefix}{leaf}");
         if path.is_dir() && depth > 0 {
             desktop_files(&path, depth - 1, files, &format!("{id}-"));
-        } else if leaf.ends_with(".desktop") {
+        } else if leaf.ends_with(".desktop") && path.is_file() {
             files.push((id, path));
         }
     }
@@ -156,7 +158,7 @@ pub fn entries() -> Vec<Entry> {
             if ids.insert(id)
                 && let Some(entry) = fs::read_to_string(&file)
                     .ok()
-                    .and_then(|text| parse(&text, &paths))
+                    .and_then(|text| parse(&text, &paths, file))
             {
                 entries.push(entry);
             }
@@ -165,7 +167,7 @@ pub fn entries() -> Vec<Entry> {
     entries
 }
 
-fn parse(text: &str, paths: &[PathBuf]) -> Option<Entry> {
+fn parse(text: &str, paths: &[PathBuf], desktop_file: PathBuf) -> Option<Entry> {
     let mut in_entry = false;
     let (mut kind, mut name, mut exec, mut icon) = (None, None, None, None);
     for line in text.lines().map(str::trim) {
@@ -201,6 +203,7 @@ fn parse(text: &str, paths: &[PathBuf]) -> Option<Entry> {
         name: name?.to_owned(),
         folder: folder.map(Path::to_path_buf),
         executable: canonical.to_str()?.to_owned(),
+        desktop_file,
         icon: icon.filter(|icon| !icon.is_empty()).map(str::to_owned),
     })
 }
@@ -373,11 +376,15 @@ mod tests {
             launcher.display()
         );
         let paths = [PathBuf::from("/usr/bin")];
-        assert!(parse(&hidden, &paths).is_none());
-        let entries: Vec<_> = [editor, web]
-            .iter()
-            .map(|text| parse(text, &paths).unwrap())
-            .collect();
+        assert!(parse(&hidden, &paths, PathBuf::new()).is_none());
+        let editor_file = dir.path().join("editor.desktop");
+        let browser_file = dir.path().join("browser.desktop");
+        let entries = [
+            parse(&editor, &paths, editor_file.clone()).unwrap(),
+            parse(&web, &paths, browser_file.clone()).unwrap(),
+        ];
+        assert_eq!(entries[0].desktop_file, editor_file);
+        assert_eq!(entries[1].desktop_file, browser_file);
         let canonical = |path: &Path| fs::canonicalize(path).unwrap();
         let rows = running(
             &entries,

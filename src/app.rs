@@ -251,6 +251,15 @@ pub(crate) fn optional_description(description: &str) -> Result<Option<String>> 
 }
 
 pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
+    connect_workspace_callbacks(ui, &state);
+    connect_resource_callbacks(ui, &state);
+    capture_flow::connect(ui, state.clone());
+    settings_page::connect(ui, state.clone());
+    apps_page::connect(ui, state.clone());
+    opening::connect(ui, state);
+}
+
+fn connect_workspace_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
     let session = state.clone();
     ui.app().on_select_workspace(move |index| {
@@ -365,7 +374,9 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                     .map(|last| index.min(last)))
             })
     });
+}
 
+fn connect_resource_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
     let session = state.clone();
     ui.app().on_add_resource(move |index, input, target| {
@@ -554,9 +565,4 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 Ok(current)
             });
     });
-
-    capture_flow::connect(ui, state.clone());
-    settings_page::connect(ui, state.clone());
-    apps_page::connect(ui, state.clone());
-    opening::connect(ui, state);
 }

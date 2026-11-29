@@ -9,6 +9,8 @@ use crate::store::Kind;
 mod linux;
 #[cfg(target_os = "linux")]
 use linux as native;
+#[cfg(target_os = "linux")]
+pub(crate) use linux::validate_desktop_entry;
 #[cfg(target_os = "macos")]
 mod macos;
 #[cfg(target_os = "macos")]
