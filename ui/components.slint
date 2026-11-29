@@ -356,7 +356,6 @@ export component ChoiceMenu inherits Rectangle {
     callback selected(int);
 
     property <int> highlighted;
-    property <int> open-tick;
     property <length> options-height: min(4, root.choices.length) * Theme.control + 2 * Theme.space-1;
     height: Theme.control;
     horizontal-stretch: 1;
@@ -392,7 +391,6 @@ export component ChoiceMenu inherits Rectangle {
         accessible-value: self.text;
         clicked => {
             root.highlighted = max(0, root.current-index);
-            root.open-tick += 1;
             menu.show();
         }
     }
@@ -403,12 +401,9 @@ export component ChoiceMenu inherits Rectangle {
         width: root.width;
         height: root.options-height;
         close-policy: close-on-click-outside;
-        property <int> opened: root.open-tick;
-        changed opened => {
-            if root.open-tick > 0 {
-                navigation.focus();
-                options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
-            }
+        init => {
+            navigation.focus();
+            options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
         }
 
         navigation := FocusScope {
@@ -1002,7 +997,7 @@ export component Segmented inherits Rectangle {
                 padding-left: Theme.space-2 + 2px;
                 padding-right: Theme.space-2 + 2px;
                 spacing: 6px;
-                Glyph {
+                if option.icon.width > 0: Glyph {
                     size: 16px;
                     source: option.icon;
                     colorize: selected ? Theme.accent : Theme.muted;
@@ -1334,9 +1329,13 @@ export component ConfirmDialog inherits Rectangle {
     callback alternate();
     background: Theme.dark ? #000000a6 : #0f172a73;
     opacity: 0;
-    init => {
-        self.opacity = 1;
-        cancel.focus();
+    init => { self.opacity = 1; }
+    Timer {
+        interval: 1ms;
+        triggered => {
+            self.stop();
+            cancel.focus();
+        }
     }
     animate opacity {
         duration: Theme.motion-medium;

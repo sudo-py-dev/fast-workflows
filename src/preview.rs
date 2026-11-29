@@ -5,15 +5,15 @@
 //! FAST_WORKFLOWS_PREVIEW_DIR=/tmp/previews FAST_WORKFLOWS_LANG=he cargo test preview -- --ignored
 //! ```
 
-use crate::app::{AppState, Session, connect};
+use crate::app::{AppState, Session, Tone, connect};
 use crate::settings::{Appearance, Settings};
 use crate::store::Kind;
 use crate::store::Repository;
 use crate::{MainWindow, Theme};
 use crate::{icons, platform, settings_page};
 use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
-use slint::platform::{Platform, WindowAdapter};
-use slint::{ComponentHandle, PhysicalSize};
+use slint::platform::{Key, Platform, PointerEventButton, WindowAdapter, WindowEvent};
+use slint::{ComponentHandle, LogicalPosition, PhysicalSize};
 use std::{cell::RefCell, path::Path, rc::Rc};
 
 struct Preview(Rc<MinimalSoftwareWindow>);
@@ -82,20 +82,66 @@ fn preview() {
         icons::fill_now(ui);
         save(ui, window, dir, &format!("{name}{suffix}"))
     };
+    let click = |label| {
+        let control = i_slint_backend_testing::ElementHandle::find_by_accessible_label(&ui, label)
+            .next()
+            .unwrap_or_else(|| panic!("Missing preview control: {label}"));
+        let origin = control.absolute_position();
+        let size = control.size();
+        let position =
+            LogicalPosition::new(origin.x + size.width / 2.0, origin.y + size.height / 2.0);
+        let button = PointerEventButton::Left;
+        for event in [
+            WindowEvent::PointerMoved { position },
+            WindowEvent::PointerPressed { position, button },
+            WindowEvent::PointerReleased { position, button },
+        ] {
+            ui.window().dispatch_event(event);
+        }
+    };
+    let escape = || {
+        for event in [
+            WindowEvent::KeyPressed {
+                text: Key::Escape.into(),
+            },
+            WindowEvent::KeyReleased {
+                text: Key::Escape.into(),
+            },
+        ] {
+            ui.window().dispatch_event(event);
+        }
+    };
     let session = Rc::new(RefCell::new(Session::new(repository, store)));
     session.borrow().refresh(&ui);
     connect(&ui, session);
     let app = ui.app();
     ui.show().unwrap();
     save(&ui, &window, dir, "home-empty");
+    app.set_creating_workspace(true);
+    save(&ui, &window, dir, "new-workspace");
+    app.set_creating_workspace(false);
 
-    // Real applications from this desktop, so the previews show their icons.
-    let programs: Vec<_> = platform::scan(false)
-        .found
-        .into_iter()
-        .filter(|found| found.kind == Kind::Program)
-        .take(3)
-        .collect();
+    let sample_link = || crate::CaptureRow {
+        kind_index: Kind::Link.index(),
+        name: "Reading list".into(),
+        target: "https://reading.example.com".into(),
+        ..Default::default()
+    };
+    app.set_capture(true);
+    app.set_capture_rows(crate::app::model(vec![sample_link()]));
+    app.invoke_stage_capture(0);
+    save(&ui, &window, dir, "capture-first-workspace");
+    app.invoke_discard_capture();
+
+    let programs = ["Text Editor", "PDF Viewer", "File Manager"].map(|name| platform::Found {
+        kind: Kind::Program,
+        name: name.into(),
+        target: store_dir
+            .path()
+            .join(format!("{name}.exe"))
+            .display()
+            .to_string(),
+    });
     let names = if rtl {
         [
             "פוקוס של בוקר",
@@ -124,8 +170,11 @@ fn preview() {
                 program.target.as_str().into()
             ));
         }
-        let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".into());
-        assert!(app.invoke_add_resource(2, "".into(), home.into()));
+        assert!(app.invoke_add_resource(
+            2,
+            "Project files".into(),
+            store_dir.path().display().to_string().into()
+        ));
     }
     for name in if rtl {
         ["מחקר", "חשבונות"]
@@ -141,6 +190,40 @@ fn preview() {
     app.invoke_open_details(1);
     app.invoke_reset_details();
     save(&ui, &window, dir, "details");
+    if cfg!(debug_assertions) {
+        click(if rtl {
+            "הוספת פריט"
+        } else {
+            "Add item"
+        });
+        save(&ui, &window, dir, "add-item-menu");
+        escape();
+    }
+    for (kind, filename) in ["link", "file", "folder", "program"]
+        .into_iter()
+        .enumerate()
+    {
+        app.set_adding_kind(kind as i32);
+        save(&ui, &window, dir, &format!("add-{filename}"));
+        app.set_adding_kind(-1);
+    }
+    app.set_editing_item(0);
+    save(&ui, &window, dir, "edit-item");
+    app.set_editing_item(-1);
+
+    let category = if rtl { "פרויקטים" } else { "Projects" };
+    assert!(app.invoke_manage_category("".into(), category.into(), false));
+    app.set_workspace_settings(true);
+    save(&ui, &window, dir, "workspace-settings");
+    app.set_categories(true);
+    save(&ui, &window, dir, "categories");
+    app.set_categories(false);
+    app.set_workspace_settings(false);
+
+    app.invoke_filter_picker("".into());
+    app.set_picker(true);
+    save(&ui, &window, dir, "copy-from-workspace");
+    app.set_picker(false);
 
     app.set_draft_description("Quarterly review with the design team".into());
     app.invoke_back();
@@ -152,10 +235,10 @@ fn preview() {
     save(&ui, &window, dir, "confirm-delete");
     app.set_confirm_delete(false);
 
-    crate::apps_page::preload(platform::installed());
+    crate::apps_page::preload(programs.to_vec());
     app.invoke_open_installed();
     app.invoke_toggle_installed(1, true);
-    app.invoke_toggle_installed(3, true);
+    app.invoke_toggle_installed(2, true);
     save(&ui, &window, dir, "apps");
     app.set_apps(false);
 
@@ -163,7 +246,31 @@ fn preview() {
     app.set_launch_panel(true);
     save(&ui, &window, dir, "launch");
     app.set_launch_panel(false);
+    app.set_open_programs(crate::app::model(vec![
+        crate::OpenProgramRow {
+            kind_index: Kind::Program.index(),
+            name: "Text Editor".into(),
+            target: programs[0].target.as_str().into(),
+            detail: crate::i18n::translate("Already open").into(),
+            ..Default::default()
+        },
+        crate::OpenProgramRow {
+            kind_index: Kind::Folder.index(),
+            name: "Projects".into(),
+            target: "/workspace/missing-project".into(),
+            detail: crate::i18n::translate("Enter a full filesystem path.").into(),
+            blocked: true,
+            ..Default::default()
+        },
+    ]));
+    app.set_open_program_panel(true);
+    save(&ui, &window, dir, "launch-review");
+    app.set_open_program_panel(false);
 
+    ui.notify(
+        Tone::Error,
+        crate::i18n::tr!("Sent {0} of {1} open requests.", 1, 2),
+    );
     app.set_launch_results(crate::app::model(vec![
         crate::LaunchResultRow {
             ok: true,
@@ -184,6 +291,17 @@ fn preview() {
     app.set_details(false);
 
     app.set_capture(true);
+    app.set_capture_rows(crate::app::model(Vec::new()));
+    app.set_all_tabs_scan_supported(true);
+    ui.notify(
+        Tone::Info,
+        crate::i18n::translate("Looking for open items…"),
+    );
+    app.set_busy(true);
+    save(&ui, &window, dir, "capture-scanning");
+    app.set_busy(false);
+    ui.notify(Tone::Info, "");
+    save(&ui, &window, dir, "capture-empty");
     let mut rows: Vec<crate::CaptureRow> = programs
         .iter()
         .map(|found| crate::CaptureRow {
@@ -203,14 +321,45 @@ fn preview() {
     app.invoke_stage_capture(0);
     app.set_status("".into());
     save(&ui, &window, dir, "capture");
-    app.set_capture(false);
+    if cfg!(debug_assertions) {
+        click(if rtl {
+            "הסביבה לשמירה"
+        } else {
+            "Workspace to save to"
+        });
+        save(&ui, &window, dir, "capture-destination-menu");
+        escape();
+    }
+    app.invoke_back();
+    save(&ui, &window, dir, "capture-discard");
+    app.set_confirm_discard_capture(false);
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "capture-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
+    app.invoke_discard_capture();
 
     app.set_settings(true);
     save(&ui, &window, dir, "settings");
+    app.set_check_open_items(false);
+    save(&ui, &window, dir, "settings-launch-review");
+    app.set_check_open_items(true);
+    settings.appearance = Appearance::Light;
+    settings_page::apply(&ui, &settings);
+    save(&ui, &window, dir, "settings-light");
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "settings-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
+    ui.window().dispatch_event(WindowEvent::PointerScrolled {
+        position: LogicalPosition::new(520.0, 580.0),
+        delta_x: 0.0,
+        delta_y: -500.0,
+    });
+    save(&ui, &window, dir, "settings-about");
     app.set_settings(false);
 
     assert!(!app.invoke_add_resource(0, "".into(), "not a link".into()));
     save(&ui, &window, dir, "home-error");
+    ui.notify(Tone::Info, "");
 
     settings.appearance = Appearance::Dark;
     settings_page::apply(&ui, &settings);

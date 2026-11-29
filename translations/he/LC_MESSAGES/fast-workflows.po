@@ -1613,3 +1613,33 @@ msgstr "הוסף ממה שפתוח"
 msgctxt "Rust"
 msgid "The settings path has no folder."
 msgstr "לא נמצאה תיקייה עבור קובץ ההגדרות."
+
+msgctxt "MainWindow"
+msgid "Discard captured items?"
+msgstr "לבטל את בחירת הפריטים שנאספו?"
+
+msgctxt "MainWindow"
+msgid "Your selected items have not been saved to a workspace."
+msgstr "הפריטים שנבחרו עדיין לא נשמרו בסביבת עבודה."
+
+msgctxt "DetailsPage"
+msgid "Launch…"
+msgstr "פתיחה…"
+
+msgctxt "SettingsPage"
+msgid "Skip what is already open"
+msgstr "דלג על פריטים שכבר פתוחים"
+
+msgctxt "SettingsPage"
+msgid "Leave apps, folders, and links that are already open instead of asking first."
+msgstr "יישומים, תיקיות וקישורים שכבר פתוחים יישארו פתוחים ללא אישור נוסף."
+
+msgctxt "HomePage"
+msgid "{n} saved workspace"
+msgid_plural "{n} saved workspaces"
+msgstr[0] "סביבת עבודה שמורה אחת"
+msgstr[1] "{n} סביבות עבודה שמורות"
+
+msgctxt "WorkspaceTile"
+msgid "No items yet"
+msgstr "אין עדיין פריטים"

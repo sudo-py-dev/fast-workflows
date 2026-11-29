@@ -86,7 +86,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             let mut state = session.borrow_mut();
             let mut skipped = 0;
             let saved = state.change(&ui, &tr!("Captured items saved."), |draft, current| {
-                let workspace = if new_workspace.trim().is_empty() {
+                let workspace = if new_workspace.is_empty() {
                     selected(current)?
                 } else {
                     draft.create_workspace(name(&new_workspace)?)

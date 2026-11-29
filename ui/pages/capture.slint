@@ -119,18 +119,18 @@ component SaveCard inherits Card {
         text: @tr("To save ({0})", App.staged-capture.length);
     }
 
-    Field {
+    if App.workspace-names.length > 0: Field {
         label: App.details ? @tr("Workspace") : @tr("Save to");
         ChoiceMenu {
             choices: App.workspace-names;
             current-index: App.selected;
-            enabled: !App.details && !App.busy && App.workspace-names.length > 0;
+            enabled: !App.details && !App.busy && root.new-name == "";
             field-label: @tr("Workspace to save to");
             selected(index) => { App.select-workspace(index); }
         }
     }
     if !App.details: Field {
-        label: @tr("Or a new workspace");
+        label: App.workspace-names.length == 0 ? @tr("New workspace name") : @tr("Or a new workspace");
         TextField {
             placeholder: @tr("New workspace name");
             enabled: !App.busy;
@@ -153,19 +153,19 @@ component SaveCard inherits Card {
         }
     }
 
+    allow-duplicates := TickBox {
+        visible: App.workspace-names.length > 0 && root.new-name == "";
+        text: @tr("Also add items already in the workspace");
+    }
     Row {
-        spacing: Theme.space-3;
-        allow-duplicates := TickBox {
-            text: @tr("Also add items already in the workspace");
-        }
         Spacer { }
         Action {
             text: @tr("Save {n} item" | "Save {n} items" % App.staged-capture.length);
             icon: Icons.check;
             primary: true;
-            enabled: !App.busy && App.staged-capture.length > 0;
+            enabled: !App.busy && App.staged-capture.length > 0 && (App.selected >= 0 || root.new-name != "");
             clicked => {
-                if App.save-capture(allow-duplicates.checked, App.details ? "" : root.new-name) {
+                if App.save-capture(allow-duplicates.visible && allow-duplicates.checked, App.details ? "" : root.new-name) {
                     App.capture = false;
                 }
             }
