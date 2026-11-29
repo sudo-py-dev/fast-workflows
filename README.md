@@ -8,8 +8,6 @@ Save the apps, files, folders, and websites you use together, then reopen them f
 
 ![Fast Workflows demo showing a workspace launch in one click](docs/media/fast-workflows-launch.gif)
 
-[Download the 20-second demo in 1080p with audio](https://github.com/sudo-py-dev/fast-workflows/releases/download/v0.1.0/fast-workflows-launch.mp4)
-
 ## Download
 
 Downloads for Windows, macOS, and Linux will appear on the [Releases page](https://github.com/sudo-py-dev/fast-workflows/releases) when available.
