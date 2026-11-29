@@ -15,6 +15,7 @@ component Footer inherits Row {
     Action {
         text: @tr("Cancel");
         quiet: true;
+        enabled: !App.busy;
         clicked => { root.cancel(); }
     }
     Action {
@@ -38,6 +39,7 @@ export component LaunchPage inherits VerticalLayout {
         if App.resources.length > 1: Action {
             text: root.all-checked ? @tr("Select none") : @tr("Select all");
             quiet: true;
+            enabled: !App.busy;
             clicked => { App.select-all-resources(!root.all-checked); }
         }
     }
@@ -67,8 +69,14 @@ export component LaunchPage inherits VerticalLayout {
             vertical-stretch: 1;
             for resource[index] in App.resources: ListRow {
                 last: index == App.resources.length - 1;
-                TickBox {
+                interactive: !App.busy;
+                activated => {
+                    selection.focus();
+                    App.toggle-resource(index, !resource.checked);
+                }
+                selection := TickBox {
                     checked: resource.checked;
+                    enabled: !App.busy;
                     label: resource.name;
                     toggled(on) => { App.toggle-resource(index, on); }
                 }
