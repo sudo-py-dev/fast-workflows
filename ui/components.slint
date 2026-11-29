@@ -10,6 +10,8 @@ export global Icons {
     out property <image> arrow-right: @image-url("icons/arrow-right.svg");
     out property <image> arrow-up: @image-url("icons/arrow-up.svg");
     out property <image> arrow-down: @image-url("icons/arrow-down.svg");
+    out property <image> chevron-down: @image-url("icons/chevron-down.svg");
+    out property <image> more: @image-url("icons/more.svg");
     out property <image> plus: @image-url("icons/plus.svg");
     out property <image> close: @image-url("icons/close.svg");
     out property <image> check: @image-url("icons/check.svg");
@@ -133,10 +135,11 @@ export component Action inherits Rectangle {
     in property <bool> quiet;
     in property <bool> enabled: true;
     callback clicked();
-    property <bool> filled: root.primary || root.danger;
+    in property <bool> highlighted;
+    property <bool> filled: root.primary || (root.danger && !root.quiet);
     // A disabled filled button turns neutral, rather than a washed-out color that looks broken.
     property <bool> inactive: root.filled && !root.enabled;
-    property <color> ink: root.inactive ? Theme.muted : root.filled ? #ffffff : Theme.text;
+    property <color> ink: root.inactive ? Theme.muted : root.filled ? #ffffff : root.danger ? Theme.danger : Theme.text;
     height: Theme.control;
     min-width: Theme.control;
     preferred-width: label.preferred-width + 2 * root.inset + root.leading-space + root.trailing-space;
@@ -152,12 +155,14 @@ export component Action inherits Rectangle {
         }
     }
     border-radius: Theme.radius-md;
-    border-width: focus.ring ? 2px : root.filled || root.quiet ? 0px : 1px;
-    border-color: focus.ring ? (root.filled ? #ffffff : Theme.accent) : Theme.line;
+    border-width: (focus.ring || root.highlighted) ? 2px : root.filled || root.quiet ? 0px : 1px;
+    border-color: (focus.ring || root.highlighted) ? (root.filled ? #ffffff : Theme.accent) : Theme.line;
     background: root.inactive ? Theme.subtle
-        : root.danger ? (touch.pressed ? Theme.danger-fill.darker(0.2) : touch.has-hover ? Theme.danger-fill.darker(0.1) : Theme.danger-fill)
+        : root.danger && root.filled ? (touch.pressed ? Theme.danger-fill.darker(0.2) : touch.has-hover ? Theme.danger-fill.darker(0.1) : Theme.danger-fill)
         : root.primary ? (touch.pressed ? Theme.primary-pressed : touch.has-hover ? Theme.primary-hover : Theme.primary)
-        : touch.pressed ? Theme.line : touch.has-hover ? Theme.subtle : root.quiet ? transparent : Theme.surface;
+        : root.danger && (touch.pressed || touch.has-hover) ? Theme.danger-tint
+        : touch.pressed ? Theme.line : touch.has-hover ? Theme.subtle
+        : root.highlighted ? Theme.selected : root.quiet ? transparent : Theme.surface;
     opacity: root.enabled || root.inactive ? 1 : 0.45;
     animate background { duration: Theme.motion-fast; }
 
@@ -178,7 +183,7 @@ export component Action inherits Rectangle {
         size: 16px;
         source: root.icon;
         colorize: root.full-color-icon ? transparent
-            : root.inactive ? Theme.muted : root.filled ? #ffffff : Theme.accent;
+            : root.inactive ? Theme.muted : root.filled ? #ffffff : root.danger ? Theme.danger : Theme.accent;
     }
 
     label := Text {
@@ -334,13 +339,15 @@ export component ListCard inherits Rectangle {
 export component ChoiceMenu inherits Rectangle {
     in property <[string]> choices;
     in property <[image]> choice-icons;
+    property <image> empty-icon;
     in property <int> current-index: -1;
     in property <string> field-label;
     in property <bool> enabled: true;
     callback selected(int);
 
     property <int> highlighted;
-    property <length> options-height: min(4, root.choices.length) * Theme.control + 2 * Theme.space-1;
+    property <int> max-visible-options: 4;
+    property <length> options-height: min(root.max-visible-options, root.choices.length) * Theme.control + 2 * Theme.space-1;
     height: Theme.control;
     horizontal-stretch: 1;
     vertical-stretch: 0;
@@ -369,7 +376,7 @@ export component ChoiceMenu inherits Rectangle {
         text: root.current-index >= 0 && root.current-index < root.choices.length ? root.choices[root.current-index] : "";
         icon: root.icon-at(root.current-index);
         full-color-icon: true;
-        trailing-icon: Icons.arrow-down;
+        trailing-icon: Icons.chevron-down;
         enabled: root.enabled && root.choices.length > 0;
         accessible-label: root.field-label;
         accessible-value: self.text;
@@ -410,6 +417,11 @@ export component ChoiceMenu inherits Rectangle {
                     options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
                     return accept;
                 }
+                if event.text == Key.Home || event.text == Key.End {
+                    root.highlighted = event.text == Key.Home ? 0 : root.choices.length - 1;
+                    options.ensure-row-visible(root.highlighted, ScrollBehavior.smooth);
+                    return accept;
+                }
                 if event.text == Key.Return || event.text == Key.Space {
                     root.choose(root.highlighted);
                     return accept;
@@ -424,12 +436,14 @@ export component ChoiceMenu inherits Rectangle {
                 gap: 0px;
                 options := ListView {
                     for choice[index] in root.choices: Action {
-                        width: parent.width;
+                        // The Fluent scrollbar overlays the right edge of the viewport.
+                        width: options.visible-width - (root.choices.length > root.max-visible-options ? Theme.space-3 : 0px);
                         horizontal-stretch: 1;
                         text: choice;
                         icon: root.icon-at(index);
                         full-color-icon: true;
-                        primary: index == root.highlighted;
+                        trailing-icon: index == root.current-index ? Icons.check : root.empty-icon;
+                        highlighted: index == root.highlighted && navigation.has-focus;
                         quiet: true;
                         accessible-checkable: true;
                         accessible-checked: index == root.current-index;
@@ -811,13 +825,22 @@ export component ItemText inherits VerticalLayout {
 export component ListRow inherits Rectangle {
     in property <bool> last;
     in property <bool> dimmed;
+    in property <bool> interactive;
+    callback activated();
     opacity: root.dimmed ? 0.6 : 1;
     border-radius: Theme.radius-md;
     background: hover.has-hover ? Theme.hover : transparent;
     animate background { duration: Theme.motion-fast; }
 
-    // Sits behind the row's controls and only tracks the pointer.
-    hover := TouchArea { }
+    // Sits behind the row controls so they keep their own click targets.
+    hover := TouchArea {
+        mouse-cursor: root.interactive ? pointer : default;
+        clicked => {
+            if root.interactive {
+                root.activated();
+            }
+        }
+    }
 
     Row {
         padding-top: Theme.space-2 + 2px;
@@ -1232,6 +1255,7 @@ export component TickBox inherits Row {
     in property <string> label: root.text;
     in property <bool> enabled: true;
     callback toggled(bool);
+    forward-focus: focus;
     spacing: Theme.space-2;
     horizontal-stretch: 0;
 

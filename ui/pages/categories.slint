@@ -37,7 +37,7 @@ component CategoryItem inherits DialogListRow {
 
     if !root.renaming && !root.deleting: Action {
         text: root.current ? @tr("Selected") : @tr("Choose");
-        primary: root.current;
+        quiet: root.current;
         clicked => { root.choose(); }
     }
     if !root.renaming && !root.deleting: IconAction {
@@ -129,7 +129,7 @@ export component CategoriesDialog inherits WorkspaceDialog {
             }
             Action {
                 text: App.draft-category == "" ? @tr("Selected") : @tr("Choose");
-                primary: App.draft-category == "";
+                quiet: App.draft-category == "";
                 clicked => {
                     App.draft-category = "";
                     App.categories = false;

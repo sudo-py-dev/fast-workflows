@@ -1688,3 +1688,18 @@ msgstr "בחרו בהוספת פריט כדי לשמור יישום, תיקיי�
 msgctxt "WorkspaceTile"
 msgid "Details"
 msgstr "פרטים"
+
+#: ui/pages/details.slint
+msgctxt "ResourceItem"
+msgid "Open"
+msgstr "פתיחה"
+
+#: ui/pages/details.slint
+msgctxt "ResourceItem"
+msgid "Edit item"
+msgstr "עריכת פריט"
+
+#: ui/pages/details.slint
+msgctxt "ResourceItem"
+msgid "Actions for {0}"
+msgstr "פעולות עבור {0}"

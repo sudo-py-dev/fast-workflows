@@ -479,6 +479,31 @@ msgctxt "ResourceItem"
 msgid "Save"
 msgstr ""
 
+#: ui/pages/details.slint:35
+msgctxt "ResourceItem"
+msgid "Open"
+msgstr ""
+
+#: ui/pages/details.slint:44
+msgctxt "ResourceItem"
+msgid "Actions for {0}"
+msgstr ""
+
+#: ui/pages/details.slint:59
+msgctxt "ResourceItem"
+msgid "Edit item"
+msgstr ""
+
+#: ui/pages/details.slint:61
+msgctxt "ResourceItem"
+msgid "Move up"
+msgstr ""
+
+#: ui/pages/details.slint:62
+msgctxt "ResourceItem"
+msgid "Move down"
+msgstr ""
+
 #: ui/pages/details.slint:125
 msgctxt "DetailsPage"
 msgid "{n} item"

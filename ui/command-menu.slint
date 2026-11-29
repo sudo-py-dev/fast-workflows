@@ -1,0 +1,104 @@
+import { Action, Card } from "components.slint";
+import { Theme } from "theme.slint";
+
+export struct Command {
+    text: string,
+    label: string,
+    icon: image,
+    disabled: bool,
+}
+
+export component CommandMenu inherits PopupWindow {
+    in property <[Command]> commands;
+    in property <[Command]> secondary;
+    callback selected(int);
+    callback restore-focus();
+
+    property <int> highlighted;
+    property <int> count: root.commands.length + root.secondary.length;
+    property <bool> grouped: root.commands.length > 0 && root.secondary.length > 0;
+    width: 248px;
+    height: 2 * Theme.space-2 + root.count * Theme.control
+        + (root.grouped ? 2 * Theme.space-1 + 1px : 0px);
+    close-policy: close-on-click-outside;
+
+    function dismiss() {
+        root.close();
+        root.restore-focus();
+    }
+
+    pure function command-at(index: int) -> Command {
+        return index < root.commands.length ? root.commands[index] : root.secondary[index - root.commands.length];
+    }
+
+    function choose(index: int) {
+        if !root.command-at(index).disabled {
+            root.dismiss();
+            root.selected(index);
+        }
+    }
+
+    Timer {
+        interval: 1ms;
+        triggered => {
+            self.stop();
+            root.highlighted = 0;
+            navigation.focus();
+        }
+    }
+
+    navigation := FocusScope {
+        width: parent.width;
+        height: parent.height;
+
+        key-pressed(event) => {
+            if event.text == Key.Escape {
+                root.dismiss();
+                return accept;
+            }
+            if event.text == Key.UpArrow || event.text == Key.DownArrow
+                || event.text == Key.Backtab || event.text == Key.Tab {
+                let forward = event.text == Key.DownArrow || event.text == Key.Tab;
+                root.highlighted = mod(root.highlighted + (forward ? 1 : -1) + root.count, root.count);
+                return accept;
+            }
+            if event.text == Key.Home || event.text == Key.End {
+                root.highlighted = event.text == Key.Home ? 0 : root.count - 1;
+                return accept;
+            }
+            if event.text == Key.Return || event.text == Key.Space {
+                root.choose(root.highlighted);
+                return accept;
+            }
+            reject
+        }
+
+        Card {
+            width: parent.width;
+            height: parent.height;
+            pad: Theme.space-2;
+            gap: 0px;
+
+            for index in root.count: VerticalLayout {
+                property <Command> command: root.command-at(index);
+                if root.grouped && index == root.commands.length: VerticalLayout {
+                    padding: Theme.space-1;
+                    Rectangle {
+                        height: 1px;
+                        background: Theme.line;
+                    }
+                }
+                Action {
+                    text: parent.command.text;
+                    icon: parent.command.icon;
+                    accessible-label: parent.command.label != "" ? parent.command.label : parent.command.text;
+                    enabled: !parent.command.disabled;
+                    horizontal-stretch: 1;
+                    quiet: true;
+                    highlighted: index == root.highlighted && navigation.has-focus;
+                    clicked => { root.choose(index); }
+                }
+            }
+        }
+    }
+}

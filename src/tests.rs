@@ -343,19 +343,44 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     assert_eq!(app.get_adding_kind(), -1);
     assert!(app.invoke_add_resource(0, "Second link".into(), "https://example.org".into()));
     let first = app.get_resources().row_data(0).unwrap();
-    click("Move Second link up");
+    click("Actions for Second link");
+    assert_eq!(
+        control("Actions for Second link").accessible_expanded(),
+        Some(true)
+    );
+    press(Key::DownArrow.into());
+    press(Key::Return.into());
     assert_eq!(app.get_resources().row_data(0).unwrap().name, "Second link");
+    click("Actions for Second link");
     click("Move Second link down");
     assert_eq!(
         app.get_resources().row_data(0).unwrap().target,
         first.target
     );
+    click("Actions for Second link");
     click("Move Second link up");
+    click("Actions for Second link");
+    click("Edit Second link");
+    control("Item name");
+    click("Cancel");
 
     click("Launch…");
     assert_eq!(app.get_page(), Page::Launch);
     click("Select none");
     assert_eq!(app.get_launch_count(), 0);
+    let checkbox = control("Second link");
+    let mut position = checkbox.absolute_position();
+    position.x += 120.0;
+    position.y += checkbox.size().height / 2.0;
+    ui.window().dispatch_event(WindowEvent::PointerPressed {
+        position,
+        button: PointerEventButton::Left,
+    });
+    ui.window().dispatch_event(WindowEvent::PointerReleased {
+        position,
+        button: PointerEventButton::Left,
+    });
+    assert_eq!(app.get_launch_count(), 1);
     press(Key::Escape.into());
     assert_eq!(app.get_page(), Page::Details);
     click("Launch…");

@@ -198,6 +198,13 @@ fn preview() {
         });
         save(&ui, &window, dir, "add-item-menu");
         escape();
+        click(if rtl {
+            "פעולות עבור figma.example.com"
+        } else {
+            "Actions for figma.example.com"
+        });
+        save(&ui, &window, dir, "item-actions-menu");
+        escape();
     }
     for (kind, filename) in ["link", "file", "folder", "program"]
         .into_iter()
