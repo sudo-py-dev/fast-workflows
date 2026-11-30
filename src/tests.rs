@@ -408,12 +408,17 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
     assert!(app.get_workspace_settings());
+    // Set the draft directly: the dialog's open-focus timer would steal the
+    // field's focus mid-typing in the mock-time test backend. UI typing is
+    // covered by the new-workspace and search steps above.
+    app.set_draft_description("Notes".into());
     click("Save");
     assert!(!app.get_workspace_settings());
 
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let workspace = &saved.workspaces[0];
+    assert_eq!(workspace.description.as_deref(), Some("Notes"));
     assert_eq!(
         saved.items[&workspace.items[0].item_id].target,
         "https://example.org"
