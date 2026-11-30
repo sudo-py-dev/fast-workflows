@@ -26,18 +26,19 @@ fn with_picker<T>(edit: impl FnOnce(&mut Picker) -> T) -> T {
     PICKER.with(|picker| edit(&mut picker.borrow_mut()))
 }
 
+/// The apps that match the current search.
+fn matching(picker: &Picker) -> impl Iterator<Item = &Found> {
+    let query = picker.query.trim().to_lowercase();
+    picker.apps.iter().flatten().filter(move |app| {
+        query.is_empty()
+            || app.name.to_lowercase().contains(&query)
+            || app.target.to_lowercase().contains(&query)
+    })
+}
+
 /// Shows the apps that match the search, keeping each app's checked state.
 fn show(ui: &MainWindow, picker: &Picker) {
-    let query = picker.query.trim().to_lowercase();
-    let rows = picker
-        .apps
-        .iter()
-        .flatten()
-        .filter(|app| {
-            query.is_empty()
-                || app.name.to_lowercase().contains(&query)
-                || app.target.to_lowercase().contains(&query)
-        })
+    let rows = matching(picker)
         .map(|app| AppRow {
             kind_index: Kind::Program.index(),
             icon: Image::default(),
@@ -56,6 +57,38 @@ fn show(ui: &MainWindow, picker: &Picker) {
 #[cfg(test)]
 pub(crate) fn preload(apps: Vec<Found>) {
     with_picker(|picker| picker.apps = Some(apps));
+}
+
+/// Adds the chosen apps to the current workspace, skipping ones already there.
+fn add_chosen(ui: &MainWindow, state: &Rc<RefCell<Session>>, chosen: Vec<Found>) -> bool {
+    let mut added = 0;
+    let saved = state.borrow_mut().change(ui, "", |draft, current| {
+        let workspace = selected(current)?;
+        for app in &chosen {
+            // Apps already in the workspace are skipped rather than added twice.
+            let present = draft.workspaces[workspace].items.iter().any(|member| {
+                let item = &draft.items[&member.item_id];
+                item.kind == Kind::Program && item.target == app.target
+            });
+            if !present {
+                draft.add_item(workspace, Kind::Program, &app.name, &app.target);
+                added += 1;
+            }
+        }
+        Ok(current)
+    });
+    if saved {
+        with_picker(|picker| picker.checked.clear());
+        if added == 0 {
+            ui.notify(Tone::Info, tr!("These apps are already in the workspace."));
+        } else {
+            ui.notify(
+                Tone::Success,
+                trn!("Added {n} app.", "Added {n} apps.", added),
+            );
+        }
+    }
+    saved
 }
 
 pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
@@ -124,6 +157,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     });
 
     let weak = ui.as_weak();
+    let add_state = state.clone();
     ui.app().on_add_installed(move || {
         let Some(ui) = weak.upgrade() else {
             return false;
@@ -137,34 +171,17 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 .cloned()
                 .collect()
         });
-        let mut added = 0;
-        let saved = state.borrow_mut().change(&ui, "", |draft, current| {
-            let workspace = selected(current)?;
-            for app in &chosen {
-                // Apps already in the workspace are skipped rather than added twice.
-                let present = draft.workspaces[workspace].items.iter().any(|member| {
-                    let item = &draft.items[&member.item_id];
-                    item.kind == Kind::Program && item.target == app.target
-                });
-                if !present {
-                    draft.add_item(workspace, Kind::Program, &app.name, &app.target);
-                    added += 1;
-                }
-            }
-            Ok(current)
-        });
-        if saved {
-            with_picker(|picker| picker.checked.clear());
-            if added == 0 {
-                ui.notify(Tone::Info, tr!("These apps are already in the workspace."));
-            } else {
-                ui.notify(
-                    Tone::Success,
-                    trn!("Added {n} app.", "Added {n} apps.", added),
-                );
-            }
-        }
-        saved
+        add_chosen(&ui, &add_state, chosen)
+    });
+
+    // Capture selection: add every app the search shows, without checking them first.
+    let weak = ui.as_weak();
+    ui.app().on_add_all_installed(move || {
+        let Some(ui) = weak.upgrade() else {
+            return false;
+        };
+        let chosen: Vec<Found> = with_picker(|picker| matching(picker).cloned().collect());
+        add_chosen(&ui, &state, chosen)
     });
 }
 
@@ -221,6 +238,50 @@ mod tests {
         app.invoke_toggle_installed(0, true);
         assert!(app.invoke_add_installed());
         assert_eq!(app.get_resources().row_count(), 2);
+        assert_eq!(app.get_status(), "These apps are already in the workspace.");
+    }
+
+    #[test]
+    fn capture_selection_adds_every_listed_app() {
+        i_slint_backend_testing::init_no_event_loop();
+        let directory = tempfile::tempdir().unwrap();
+        let (repository, store) =
+            Repository::open(directory.path().join("store.json"), None).unwrap();
+        let ui = MainWindow::new().unwrap();
+        connect(&ui, Rc::new(RefCell::new(Session::new(repository, store))));
+        let app = ui.app();
+        assert!(app.invoke_create_workspace("Work".into()));
+
+        let found = |name: &str, target: &str| Found {
+            kind: Kind::Program,
+            name: name.into(),
+            target: target.into(),
+        };
+        with_picker(|picker| {
+            picker.apps = Some(vec![
+                found("Editor", "/opt/editor/editor"),
+                found("Browser", "/opt/browser/browser"),
+                found("Terminal", "/opt/terminal/terminal"),
+            ]);
+        });
+        app.invoke_open_installed();
+
+        // A search narrows what the button adds.
+        app.invoke_filter_installed("edit".into());
+        assert!(app.invoke_add_all_installed());
+        assert_eq!(app.get_resources().row_count(), 1);
+        assert_eq!(app.get_status(), "Added 1 app.");
+
+        // With no search it adds the rest, skipping what is already there.
+        app.invoke_open_installed();
+        assert!(app.invoke_add_all_installed());
+        assert_eq!(app.get_resources().row_count(), 3);
+        assert_eq!(app.get_status(), "Added 2 apps.");
+
+        // Nothing new is left to add.
+        app.invoke_open_installed();
+        assert!(app.invoke_add_all_installed());
+        assert_eq!(app.get_resources().row_count(), 3);
         assert_eq!(app.get_status(), "These apps are already in the workspace.");
     }
 }

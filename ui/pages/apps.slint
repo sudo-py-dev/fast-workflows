@@ -18,6 +18,12 @@ export component InstalledAppsDialog inherits WorkspaceDialog {
         }
     }
 
+    function add-all() {
+        if App.add-all-installed() {
+            App.apps = false;
+        }
+    }
+
     search := SearchField {
         horizontal-stretch: 0;
         text <=> App.installed-query;
@@ -70,6 +76,12 @@ export component InstalledAppsDialog inherits WorkspaceDialog {
             text: @tr("Cancel");
             quiet: true;
             clicked => { App.apps = false; }
+        }
+        Action {
+            text: @tr("Capture selection");
+            icon: Icons.capture;
+            enabled: App.installed-rows.length > 0 && !App.busy;
+            clicked => { root.add-all(); }
         }
         Action {
             text: @tr("Add {n} app" | "Add {n} apps" % App.installed-count);

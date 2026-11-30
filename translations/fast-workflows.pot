@@ -159,6 +159,11 @@ msgctxt "InstalledAppsDialog"
 msgid "Cancel"
 msgstr ""
 
+#: ui/pages/apps.slint:81
+msgctxt "InstalledAppsDialog"
+msgid "Capture selection"
+msgstr ""
+
 #: ui/pages/apps.slint:75
 msgctxt "InstalledAppsDialog"
 msgid "Add {n} app"

@@ -1262,6 +1262,11 @@ msgctxt "InstalledAppsDialog"
 msgid "Cancel"
 msgstr "ביטול"
 
+#: ui/pages/apps.slint:81
+msgctxt "InstalledAppsDialog"
+msgid "Capture selection"
+msgstr "הוספת כל היישומים"
+
 #: ui/pages/apps.slint:76
 msgctxt "InstalledAppsDialog"
 msgid "Add {n} app"
