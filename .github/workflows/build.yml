@@ -1,0 +1,52 @@
+name: Desktop checks
+
+# Pull requests are checked once via `pull_request`; `push` covers main only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
+        with:
+          workspaces: |
+            .
+            tools/i18n
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        timeout-minutes: 5
+        run: |
+          if pkg-config --exists fontconfig; then
+            echo "fontconfig headers already installed"
+          else
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libfontconfig-dev
+          fi
+      - run: cargo fmt --all -- --check
+        if: runner.os == 'Linux'
+      - run: cargo test --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
