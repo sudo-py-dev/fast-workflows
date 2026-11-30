@@ -2,7 +2,7 @@ use crate::i18n::tr;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 use std::error::Error;
-use std::fs::{self, File};
+use std::fs::{self, File, TryLockError};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
@@ -263,8 +263,13 @@ impl Repository {
             .create(true)
             .truncate(false)
             .open(path.with_extension("json.lock"))?;
-        lock.try_lock()
-            .map_err(|error| tr!("Cannot lock workspace store: {0}", error))?;
+        match lock.try_lock() {
+            Ok(()) => {}
+            Err(TryLockError::WouldBlock) => return Err(TryLockError::WouldBlock.into()),
+            Err(TryLockError::Error(error)) => {
+                return Err(tr!("Cannot lock workspace store: {0}", error).into());
+            }
+        }
         let repository = Self { path, _lock: lock };
         let store = match fs::read(&repository.path) {
             Ok(bytes) => Store::decode(&bytes)?,
@@ -315,7 +320,13 @@ mod tests {
         assert_eq!(member.description.as_deref(), Some("Shared"));
         assert!(member.id.is_some());
         assert_eq!(store.workspaces[0].color.as_deref(), Some("#012345"));
-        assert!(Repository::open(preview.clone(), None).is_err());
+        assert!(matches!(
+            Repository::open(preview.clone(), None)
+                .err()
+                .and_then(|error| error.downcast::<TryLockError>().ok())
+                .as_deref(),
+            Some(TryLockError::WouldBlock)
+        ));
         drop(repository);
         let (_, reopened) = Repository::open(preview, None).unwrap();
         assert_eq!(reopened.workspaces[0].items[0].id, member.id);

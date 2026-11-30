@@ -1568,3 +1568,15 @@ msgstr "הגדלה"
 msgctxt "TitleBar"
 msgid "Close"
 msgstr "סגירה"
+
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows is already open."
+msgstr "Fast Workflows כבר פתוח."
+
+msgctxt "AlreadyOpenDialog"
+msgid "Close"
+msgstr "סגירה"

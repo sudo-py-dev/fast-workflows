@@ -18,6 +18,7 @@ use crate::i18n::tr;
 use app::{Session, connect};
 use settings::Settings;
 use slint::ComponentHandle;
+use std::fs::TryLockError;
 use std::{cell::RefCell, path::PathBuf, rc::Rc};
 use store::{Repository, Result};
 
@@ -87,12 +88,30 @@ fn open_session(path: PathBuf, previous_stores: &[PathBuf]) -> Result<Session> {
 }
 
 fn main() -> Result<()> {
+    let session = store_paths().and_then(|(path, previous)| open_session(path, &previous));
+    if matches!(
+        session
+            .as_ref()
+            .err()
+            .and_then(|error| error.downcast_ref::<TryLockError>()),
+        Some(TryLockError::WouldBlock)
+    ) {
+        let dialog = AlreadyOpenDialog::new()?;
+        let language = i18n::select(&i18n::requested_language(""));
+        let _ = slint::select_bundled_translation(language.unwrap_or(""));
+        dialog.on_dismiss(|| {
+            let _ = slint::quit_event_loop();
+        });
+        dialog.run()?;
+        return Ok(());
+    }
+
     let ui = MainWindow::new()?;
     ui.set_custom_frame(!cfg!(target_os = "macos"));
     ui.on_close_window(|| {
         let _ = slint::quit_event_loop();
     });
-    match store_paths().and_then(|(path, previous)| open_session(path, &previous)) {
+    match session {
         Ok(session) => {
             // Apply the language before the first refresh so text built in Rust matches.
             settings_page::apply(&ui, &session.settings);

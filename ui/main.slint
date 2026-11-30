@@ -2,7 +2,7 @@ import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.s
 import { Theme } from "theme.slint";
 import { TitleBar } from "title-bar.slint";
 import { App, AboutLink, Page } from "state.slint";
-import { ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint";
+import { Action, ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
 import { DetailsPage, WorkspaceSettingsDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
@@ -165,5 +165,32 @@ export component MainWindow inherits Window {
     if !root.workspace-dialog-open: TooltipLayer {
         width: parent.width;
         height: parent.height;
+    }
+}
+
+export component AlreadyOpenDialog inherits Window {
+    title: @tr("Fast Workflows");
+    icon: Icons.brand;
+    background: Theme.bg;
+    default-font-size: Theme.font-body;
+    forward-focus: close-button;
+    callback dismiss();
+
+    VerticalLayout {
+        padding: Theme.space-5;
+        spacing: Theme.space-4;
+        Text {
+            text: @tr("Fast Workflows is already open.");
+            color: Theme.text;
+            horizontal-alignment: center;
+        }
+        HorizontalLayout {
+            alignment: center;
+            close-button := Action {
+                text: @tr("Close");
+                primary: true;
+                clicked => { root.dismiss(); }
+            }
+        }
     }
 }
