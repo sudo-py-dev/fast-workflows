@@ -1,5 +1,5 @@
-//! macOS: running application bundles, Finder windows and browser tabs through Apple
-//! events, icons from NSWorkspace, and the native open panel.
+//! macOS: running application bundles, Finder windows, NSWorkspace icons,
+//! and the native open panel.
 
 use super::{Found, OpenNow, Scan};
 use crate::i18n::tr;
@@ -9,16 +9,7 @@ use objc2_app_kit::{NSApplicationActivationPolicy, NSRunningApplication, NSWorks
 use std::collections::HashSet;
 use std::process::Command;
 
-/// Browsers whose tabs can be read through Apple events, by bundle identifier.
-const BROWSERS: &[&str] = &[
-    "com.apple.Safari",
-    "com.google.Chrome",
-    "com.brave.Browser",
-    "com.microsoft.edgemac",
-    "com.vivaldi.Vivaldi",
-];
-
-pub fn scan(_all_tabs: bool) -> Scan {
+pub fn scan() -> Scan {
     let mut scan = Scan::default();
     scan.found
         .extend(programs().into_iter().map(|(name, target)| Found {
@@ -33,17 +24,6 @@ pub fn scan(_all_tabs: bool) -> Scan {
             target,
         })),
         Err(error) => scan.notes.push(tr!("Finder folders: {0}", error)),
-    }
-    match browser_tabs() {
-        Ok(links) => scan.found.extend(links.into_iter().filter_map(|target| {
-            let host = url::Url::parse(&target).ok()?.host_str()?.to_owned();
-            Some(Found {
-                kind: Kind::Link,
-                name: host,
-                target,
-            })
-        })),
-        Err(error) => scan.notes.push(tr!("Browser tabs: {0}", error)),
     }
     scan
 }
@@ -61,7 +41,7 @@ pub fn open_now(kinds: &[Kind]) -> OpenNow {
             Vec::new()
         },
         links: if kinds.contains(&Kind::Link) {
-            browser_tabs().unwrap_or_default()
+            super::browser::open_links()
         } else {
             Vec::new()
         },
@@ -159,7 +139,7 @@ fn leaf(path: &str) -> String {
         .to_owned()
 }
 
-fn running_bundles() -> HashSet<String> {
+pub(super) fn running_bundles() -> HashSet<String> {
     objc2::rc::autoreleasepool(|_| {
         let applications = NSWorkspace::sharedWorkspace().runningApplications();
         (0..applications.count())
@@ -175,7 +155,7 @@ fn running_bundles() -> HashSet<String> {
 /// Runs an AppleScript and returns its non-empty output lines.
 ///
 /// The first run asks the user to allow Fast Workflows to control Finder or the browser.
-fn osascript(lines: &[String]) -> Result<Vec<String>> {
+pub(super) fn osascript(lines: &[String]) -> Result<Vec<String>> {
     let mut command = Command::new("/usr/bin/osascript");
     for line in lines {
         command.arg("-e").arg(line);
@@ -216,37 +196,6 @@ fn finder_folders() -> Result<Vec<String>> {
         }
     }
     Ok(folders)
-}
-
-/// URLs of every tab in running browsers. Browsers that are not running are skipped, so
-/// the scan never launches one.
-fn browser_tabs() -> Result<Vec<String>> {
-    let running = running_bundles();
-    let mut script = vec!["set out to \"\"".to_owned()];
-    for id in BROWSERS.iter().filter(|id| running.contains(**id)) {
-        script.push(format!("tell application id \"{id}\""));
-        script.extend(
-            [
-                "repeat with w in windows",
-                "repeat with t in tabs of w",
-                "try",
-                "set out to out & (URL of t) & linefeed",
-                "end try",
-                "end repeat",
-                "end repeat",
-                "end tell",
-            ]
-            .map(str::to_owned),
-        );
-    }
-    if script.len() == 1 {
-        return Ok(Vec::new());
-    }
-    script.push("return out".to_owned());
-    Ok(osascript(&script)?
-        .into_iter()
-        .filter(|url| crate::launch::validate_target(Kind::Link, url).is_ok())
-        .collect())
 }
 
 fn programs() -> Vec<(String, String)> {

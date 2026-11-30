@@ -1,8 +1,7 @@
 //! Linux: visible X11 windows, running applications on Wayland, desktop-entry icons, and
-//! Firefox tabs, and the XDG desktop portal file picker.
+//! the XDG desktop portal file picker.
 
 mod apps;
-mod firefox;
 
 use super::{Found, OpenNow, Scan};
 use crate::app::{AppState, Tone};
@@ -13,8 +12,8 @@ use std::collections::HashSet;
 use std::path::Path;
 use std::sync::OnceLock;
 
-pub fn scan(_all_tabs: bool) -> Scan {
-    let mut scan = match programs() {
+pub fn scan() -> Scan {
+    match programs() {
         Ok(rows) => Scan {
             found: rows
                 .into_iter()
@@ -30,13 +29,7 @@ pub fn scan(_all_tabs: bool) -> Scan {
             found: Vec::new(),
             notes: vec![tr!("Applications: {0}", error)],
         },
-    };
-    let (tabs, failed) = firefox::capture();
-    scan.found.extend(tabs);
-    if failed {
-        scan.notes.push(tr!("Could not read Firefox’s saved tabs."));
     }
-    scan
 }
 
 pub fn open_now(kinds: &[Kind]) -> OpenNow {

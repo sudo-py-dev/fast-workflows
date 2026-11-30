@@ -5,6 +5,8 @@
 use crate::icons::Source;
 use crate::store::Kind;
 
+mod browser;
+
 #[cfg(target_os = "linux")]
 mod linux;
 #[cfg(target_os = "linux")]
@@ -45,7 +47,8 @@ pub struct OpenNow {
 
 /// Lists open applications, folders, and sites. Runs on a worker thread.
 pub fn scan(all_tabs: bool) -> Scan {
-    let mut scan = native::scan(all_tabs);
+    let mut scan = native::scan();
+    browser::capture(&mut scan, all_tabs);
     let mut seen = std::collections::HashSet::new();
     scan.found
         .retain(|found| seen.insert((found.kind, found.target.clone())));

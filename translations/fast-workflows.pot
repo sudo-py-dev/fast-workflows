@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-30 19:41+0000\n"
+"POT-Creation-Date: 2026-11-30 20:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1011,7 +1011,7 @@ msgctxt "Rust"
 msgid "Applications: {0}"
 msgstr ""
 
-#: src/platform/macos.rs
+#: src/platform/browser.rs
 msgctxt "Rust"
 msgid "Browser tabs: {0}"
 msgstr ""
@@ -1078,7 +1078,7 @@ msgctxt "Rust"
 msgid "Could not open the selected items."
 msgstr ""
 
-#: src/platform/linux/mod.rs
+#: src/platform/browser.rs
 msgctxt "Rust"
 msgid "Could not read Firefox’s saved tabs."
 msgstr ""
@@ -1283,7 +1283,7 @@ msgctxt "Rust"
 msgid "Settings saved."
 msgstr ""
 
-#: src/platform/windows/mod.rs
+#: src/platform/browser.rs
 msgctxt "Rust"
 msgid "Some browser tabs could not be read consistently."
 msgstr ""

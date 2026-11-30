@@ -1,10 +1,8 @@
-//! Windows: visible top-level windows, Explorer folders, Chromium address bars through UI
-//! Automation, shell icons, and the common item dialog.
+//! Windows: visible top-level windows, Explorer folders, shell icons, and the common item dialog.
 
-mod browser;
 mod file_picker;
 mod icons;
-mod programs;
+pub(super) mod programs;
 
 use super::{Found, OpenNow, Scan};
 use crate::app::{AppState, Tone};
@@ -14,7 +12,7 @@ use crate::store::Kind;
 pub use icons::icon;
 pub use programs::installed;
 
-pub fn scan(all_tabs: bool) -> Scan {
+pub fn scan() -> Scan {
     let mut scan = Scan::default();
     match programs::visible_programs() {
         Ok(rows) => scan.found.extend(found(Kind::Program, rows)),
@@ -23,16 +21,6 @@ pub fn scan(all_tabs: bool) -> Scan {
     match programs::explorer_folders() {
         Ok(rows) => scan.found.extend(found(Kind::Folder, rows)),
         Err(error) => scan.notes.push(tr!("Explorer folders: {0}", error)),
-    }
-    match browser::scan(all_tabs, true) {
-        Ok(tabs) => {
-            scan.found.extend(found(Kind::Link, tabs.links));
-            if tabs.incomplete {
-                scan.notes
-                    .push(tr!("Some browser tabs could not be read consistently."));
-            }
-        }
-        Err(error) => scan.notes.push(tr!("Browser tabs: {0}", error)),
     }
     scan
 }
@@ -56,10 +44,7 @@ pub fn open_now(kinds: &[Kind]) -> OpenNow {
             Vec::new()
         },
         links: if kinds.contains(&Kind::Link) {
-            // Only the active tab of each window, so the check never switches tabs.
-            browser::scan(false, false)
-                .map(|tabs| targets(tabs.links))
-                .unwrap_or_default()
+            super::browser::open_links()
         } else {
             Vec::new()
         },
