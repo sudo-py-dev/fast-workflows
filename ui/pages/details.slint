@@ -76,6 +76,13 @@ component ResourceItem inherits VerticalLayout {
                 }
             }
         }
+        IconAction {
+            icon: Icons.trash;
+            label: @tr("Remove {0} from workspace", root.data.name);
+            danger: true;
+            enabled: !App.busy && App.editing-item < 0;
+            clicked => { App.remove-resource(root.index); }
+        }
     }
 
     if root.editing: Inset {
