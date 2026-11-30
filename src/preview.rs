@@ -276,12 +276,14 @@ fn preview() {
     app.set_launch_results(crate::app::model(vec![
         crate::LaunchResultRow {
             ok: true,
+            member_index: 0,
             name: "figma.example.com".into(),
             target: "https://figma.example.com/file/42".into(),
             message: crate::i18n::translate("Open request sent").into(),
         },
         crate::LaunchResultRow {
             ok: false,
+            member_index: 1,
             name: "Projects".into(),
             target: "/home/user/Projects".into(),
             message: crate::i18n::translate("Enter a full filesystem path.").into(),

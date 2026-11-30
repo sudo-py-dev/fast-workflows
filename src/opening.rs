@@ -74,6 +74,9 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             if row.blocked {
                 blocked.push(LaunchResultRow {
                     ok: false,
+                    member_index: requests
+                        .get(index)
+                        .map_or(-1, |request| request.member_index),
                     name: row.name,
                     target: row.target,
                     message: row.detail,
@@ -92,8 +95,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 ui.notify(Tone::Info, tr!("These items are already open."));
                 return;
             }
-            ui.app().set_launch_results(model(blocked));
-            ui.notify(Tone::Error, tr!("Could not open the selected items."));
+            show_blocked(&ui, blocked);
             return;
         }
         start_launch(&ui, launchable, blocked);
@@ -221,10 +223,11 @@ fn launch_requests(
             Ok(explicit) => explicit == *position,
             Err(_) => choices.row_data(*position).is_some_and(|row| row.checked),
         })
-        .map(|(_, member)| {
+        .map(|(position, member)| {
             let item = state.store.items[&member.item_id].clone();
             let name = member.name.clone().unwrap_or_else(|| item.name.clone());
             LaunchRequest {
+                member_index: position as i32,
                 item,
                 name,
                 preference: member.launch.clone(),
@@ -287,6 +290,7 @@ pub(crate) fn count_checked(ui: &MainWindow) {
 
 #[derive(Clone)]
 struct LaunchRequest {
+    member_index: i32,
     item: Item,
     name: String,
     preference: Option<Launch>,
@@ -325,14 +329,19 @@ pub(crate) fn observed_resource_indices(
         .collect()
 }
 
+fn show_blocked(ui: &MainWindow, blocked: Vec<LaunchResultRow>) {
+    ui.notify(Tone::Error, tr!("Could not open the selected items."));
+    ui.app().set_launch_results(model(blocked));
+    ui.app().set_showing_results(true);
+}
+
 fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>, blocked: Vec<LaunchResultRow>) {
     if requests.is_empty() {
         ui.app().set_busy(false);
         if blocked.is_empty() {
             ui.notify(Tone::Info, tr!("No open requests were sent."));
         } else {
-            ui.app().set_launch_results(model(blocked));
-            ui.notify(Tone::Error, tr!("Could not open the selected items."));
+            show_blocked(ui, blocked);
         }
         return;
     }
@@ -348,6 +357,7 @@ fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>, blocked: Vec<Laun
                     let result = launch::launch(&request.item, request.preference.as_ref());
                     LaunchResultRow {
                         ok: result.is_ok(),
+                        member_index: request.member_index,
                         message: match result {
                             Ok(()) => tr!("Open request sent"),
                             Err(error) => error.to_string(),
@@ -377,6 +387,7 @@ fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>, blocked: Vec<Laun
                 ui.app().set_status_tone(Tone::Error as i32);
             }
             ui.app().set_launch_results(model(results));
+            ui.app().set_showing_results(sent == 0);
         },
     );
     if let Err(error) = started {

@@ -2,12 +2,29 @@ import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { WorkspaceCard } from "../types.slint";
-import { Action, Caption, EmptyState, IconAction, Icons, PageHeader, Row, SearchField, Spacer } from "../components.slint";
+import { Action, Caption, EmptyState, IconAction, Icons, PageHeader, Row, SearchField, Spacer, Tooltip } from "../components.slint";
 
 // One workspace in the grid. The card opens its details; Launch opens every item now.
 component WorkspaceTile inherits Rectangle {
     in property <WorkspaceCard> data;
     property <bool> hovered: touch.has-hover && !App.busy;
+    property <bool> show-name: root.hovered || details-button.keyboard-focus;
+    changed show-name => {
+        if !root.show-name && Tooltip.text == root.data.name {
+            Tooltip.text = "";
+        }
+    }
+    Timer {
+        interval: 450ms;
+        running: root.show-name && Tooltip.text != root.data.name;
+        triggered => {
+            Tooltip.x = root.absolute-position.x;
+            Tooltip.y = root.absolute-position.y;
+            Tooltip.anchor-width = root.width;
+            Tooltip.anchor-height = root.height;
+            Tooltip.text = root.data.name;
+        }
+    }
     clip: true;
     background: root.hovered ? Theme.hover : Theme.surface;
     border-color: root.hovered ? Theme.accent.with-alpha(0.45) : Theme.line;
@@ -54,10 +71,14 @@ component WorkspaceTile inherits Rectangle {
                     font-size: Theme.font-title;
                     font-weight: 650;
                     horizontal-alignment: Theme.start;
-                    overflow: elide;
+                    wrap: word-wrap;
+                    max-lines: 2;
+                    overflow: clip;
+                    height: 2 * (Theme.font-title + 4px);
                 }
-                if root.data.description != "": Caption {
+                Caption {
                     text: root.data.description;
+                    height: Theme.font-caption + 4px;
                 }
             }
         }
@@ -76,7 +97,7 @@ component WorkspaceTile inherits Rectangle {
 
         Row {
             spacing: Theme.space-2;
-            Action {
+            details-button := Action {
                 text: @tr("Details");
                 accessible-label: @tr("Details for {0}", root.data.name);
                 quiet: true;
@@ -99,7 +120,7 @@ component WorkspaceTile inherits Rectangle {
 // placed by position, so the grid never depends on text that wraps.
 component WorkspaceGrid inherits ScrollView {
     property <length> gap: Theme.space-3;
-    property <length> card-height: 156px;
+    property <length> card-height: 172px;
     property <int> columns: max(1, floor((self.visible-width + root.gap) / (288px + root.gap)));
     property <length> card-width: (self.visible-width - (root.columns - 1) * root.gap) / root.columns;
     property <int> rows: ceil(App.workspaces.length / root.columns);

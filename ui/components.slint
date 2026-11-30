@@ -136,6 +136,7 @@ export component Action inherits Rectangle {
     in property <bool> enabled: true;
     callback clicked();
     in property <bool> highlighted;
+    out property <bool> keyboard-focus: focus.ring;
     property <bool> filled: root.primary || (root.danger && !root.quiet);
     // A disabled filled button turns neutral, rather than a washed-out color that looks broken.
     property <bool> inactive: root.filled && !root.enabled;
@@ -1053,6 +1054,27 @@ component StatusIcon inherits Rectangle {
     }
 }
 
+component LaunchResultIcon inherits Glyph {
+    in property <bool> ok;
+    source: root.ok ? Icons.check : Icons.warning;
+    colorize: root.ok ? Theme.success : Theme.danger;
+}
+
+component LaunchResultEdit inherits Action {
+    in property <string> name;
+    in property <int> member-index;
+    text: @tr("Edit");
+    accessible-label: @tr("Edit {0}", root.name);
+    quiet: true;
+    clicked => {
+        if !App.details {
+            App.reset-details();
+            App.details = true;
+        }
+        App.editing-item = root.member-index;
+    }
+}
+
 // Status, progress, and the latest launch results at the bottom of the window. Success
 // messages close themselves after a few seconds; errors stay until dismissed.
 export component StatusBar inherits Rectangle {
@@ -1152,16 +1174,38 @@ export component StatusBar inherits Rectangle {
         if App.showing-results && App.launch-results.length > 0: ListView {
             min-height: 64px;
             max-height: 180px;
-            for result[index] in App.launch-results: ListRow {
-                last: index == App.launch-results.length - 1;
-                Glyph {
-                    source: result.ok ? Icons.check : Icons.warning;
-                    colorize: result.ok ? Theme.success : Theme.danger;
-                }
-                ItemText {
+            for result in App.launch-results: HorizontalLayout {
+                padding: Theme.space-2;
+                spacing: Theme.space-3;
+                if Theme.rtl && !result.ok && result.member-index >= 0: LaunchResultEdit {
                     name: result.name;
-                    target: result.target;
-                    note: result.message;
+                    member-index: result.member-index;
+                }
+                if !Theme.rtl: VerticalLayout {
+                    alignment: center;
+                    LaunchResultIcon { ok: result.ok; }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    alignment: center;
+                    ItemText {
+                        name: result.name;
+                        target: result.target;
+                    }
+                    Caption {
+                        text: result.message;
+                        wrap: word-wrap;
+                        accessible-role: text;
+                    }
+                }
+                if Theme.rtl: VerticalLayout {
+                    alignment: center;
+                    LaunchResultIcon { ok: result.ok; }
+                }
+                if !Theme.rtl && !result.ok && result.member-index >= 0: LaunchResultEdit {
+                    name: result.name;
+                    member-index: result.member-index;
                 }
             }
         }
@@ -1173,8 +1217,8 @@ export component TooltipLayer inherits Rectangle {
     if Tooltip.text != "": Rectangle {
         property <length> gap: 6px;
         property <bool> above: Tooltip.y + Tooltip.anchor-height + self.height + self.gap > root.height;
-        width: label.preferred-width + 2 * Theme.space-2 + 4px;
-        height: 26px;
+        width: min(root.width - 2 * Theme.space-1, measure.preferred-width + 2 * Theme.space-2 + 4px);
+        height: tooltip-content.preferred-height;
         x: max(Theme.space-1, min(root.width - self.width - Theme.space-1, Tooltip.x + (Tooltip.anchor-width - self.width) / 2));
         y: self.above ? Tooltip.y - self.height - self.gap : Tooltip.y + Tooltip.anchor-height + self.gap;
         border-radius: Theme.radius-sm;
@@ -1184,13 +1228,22 @@ export component TooltipLayer inherits Rectangle {
             self.opacity = 1;
         }
         animate opacity { duration: Theme.motion-fast; }
-        label := Text {
+        measure := Text {
+            visible: false;
             text: Tooltip.text;
-            color: Theme.dark ? #111827 : #ffffff;
             font-size: Theme.font-caption;
             font-weight: 500;
-            vertical-alignment: center;
-            horizontal-alignment: center;
+        }
+        tooltip-content := VerticalLayout {
+            padding: 6px;
+            Text {
+                text: Tooltip.text;
+                color: Theme.dark ? #111827 : #ffffff;
+                font-size: Theme.font-caption;
+                font-weight: 500;
+                horizontal-alignment: center;
+                wrap: char-wrap;
+            }
         }
     }
 }

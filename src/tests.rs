@@ -6,6 +6,59 @@ use crate::store::Kind;
 use slint::Model;
 
 #[test]
+fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
+    use i_slint_backend_testing::ElementHandle;
+    use std::time::Duration;
+
+    i_slint_backend_testing::init_integration_test_with_system_time();
+    let directory = tempfile::tempdir().unwrap();
+    let (repository, store) = Repository::open(directory.path().join("store.json"), None).unwrap();
+    let ui = MainWindow::new().unwrap();
+    let state = Rc::new(RefCell::new(Session::new(repository, store)));
+    state.borrow().refresh(&ui);
+    connect(&ui, state);
+    ui.show().unwrap();
+
+    let app = ui.app();
+    assert!(app.invoke_create_workspace("Workspace".into()));
+    assert!(app.invoke_add_resource(0, "Other item".into(), "https://example.com".into()));
+    let missing = directory.path().join("missing.txt");
+    assert!(app.invoke_add_resource(1, "Missing file".into(), missing.to_str().unwrap().into()));
+    app.invoke_launch_resources(1);
+
+    let completion = slint::Timer::default();
+    let weak = ui.as_weak();
+    completion.start(
+        slint::TimerMode::Repeated,
+        Duration::from_millis(5),
+        move || {
+            if let Some(ui) = weak.upgrade()
+                && !ui.app().get_busy()
+            {
+                slint::quit_event_loop().unwrap();
+            }
+        },
+    );
+    slint::Timer::single_shot(Duration::from_secs(5), || slint::quit_event_loop().unwrap());
+    slint::run_event_loop().unwrap();
+    drop(completion);
+
+    assert!(!app.get_busy());
+    assert!(app.get_showing_results());
+    assert_eq!(app.get_launch_results().row_count(), 1);
+    let result = app.get_launch_results().row_data(0).unwrap();
+    assert_eq!(result.name, "Missing file");
+    assert!(!result.message.is_empty());
+    assert_eq!(result.member_index, 1);
+    ElementHandle::find_by_accessible_label(&ui, "Edit Missing file")
+        .next()
+        .unwrap()
+        .invoke_accessible_default_action();
+    assert_eq!(app.get_page(), Page::Details);
+    assert_eq!(app.get_editing_item(), 1);
+}
+
+#[test]
 fn confirms_already_open_resources_by_kind_and_full_path() {
     let candidates = vec![
         (0, Kind::Program, "C:/Tools/a.exe".into()),
@@ -52,9 +105,13 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
     app.invoke_stage_capture(0);
     app.invoke_stage_capture(0);
     assert_eq!(app.get_staged_capture().row_count(), 1);
+    assert_eq!(app.get_capture_new_count(), 1);
+    assert!(app.get_capture_rows().row_data(0).unwrap().staged);
     assert_eq!(app.get_resources().row_count(), 0);
     app.invoke_unstage_capture(0);
     assert_eq!(app.get_staged_capture().row_count(), 0);
+    assert_eq!(app.get_capture_new_count(), 0);
+    assert!(!app.get_capture_rows().row_data(0).unwrap().staged);
     app.invoke_stage_capture(0);
     assert!(!app.invoke_save_capture(false, "  ".into()));
     assert_eq!(app.get_staged_capture().row_count(), 1);
@@ -66,6 +123,13 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
         "Capture notes"
     );
     app.invoke_stage_capture(0);
+    assert!(app.get_staged_capture().row_data(0).unwrap().duplicate);
+    assert_eq!(app.get_capture_new_count(), 0);
+    app.invoke_select_workspace(0);
+    assert!(!app.get_staged_capture().row_data(0).unwrap().duplicate);
+    assert_eq!(app.get_capture_new_count(), 1);
+    app.invoke_select_workspace(1);
+    assert_eq!(app.get_capture_new_count(), 0);
     assert!(!app.invoke_save_capture(false, "".into()));
     assert!(app.invoke_save_capture(true, "".into()));
     assert_eq!(app.get_resources().row_count(), 2);
@@ -385,6 +449,14 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
         ..Default::default()
     }]));
     click("Add Captured link");
+    assert!(
+        ElementHandle::find_by_accessible_label(&ui, "Captured link added")
+            .any(|element| element.accessible_role() == Some(AccessibleRole::Text))
+    );
+    assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
+    click("Remove Captured link");
+    control("Add Captured link");
+    click("Add Captured link");
     click("Back");
     assert!(app.get_confirm_discard_capture());
     press(Key::Escape.into());
@@ -442,6 +514,33 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     press(Key::Tab.into());
     press(Key::Return.into());
     assert_eq!(app.get_page(), Page::Details);
+
+    app.set_details(false);
+    app.set_capture(true);
+    app.set_capture_rows(model(vec![CaptureRow {
+        name: "Fresh link".into(),
+        target: "https://fresh.example".into(),
+        ..Default::default()
+    }]));
+    click("Add Fresh link");
+    click("Destination type");
+    click("New workspace");
+    assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
+    click("New workspace name");
+    type_text("  ");
+    assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
+    type_text("From Capture");
+    assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
+    click("Destination type");
+    click("Existing workspace");
+    control("Workspace to save to");
+    click("Destination type");
+    click("New workspace");
+    assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
+    click("Save 1 item");
+    assert_eq!(app.get_page(), Page::Home);
+    assert_eq!(app.get_workspace_name(), "From Capture");
+    app.invoke_open_details(0);
 
     // A failed write keeps the workspace and leaves its confirmation open.
     std::fs::remove_file(&path).unwrap();

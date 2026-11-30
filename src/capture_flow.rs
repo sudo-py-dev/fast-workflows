@@ -2,14 +2,60 @@ use crate::app::{
     AppState, Session, Tone, background, model, name, optional_description, selected,
 };
 use crate::i18n::{tr, trn};
-use crate::store::Kind;
+use crate::store::{Kind, Store, Workspace};
 use crate::{CaptureRow, MainWindow, launch};
 use crate::{icons, platform};
 use slint::{ComponentHandle, Image, Model, ModelRc};
 use std::{cell::RefCell, rc::Rc};
 
+fn same_target(a: &CaptureRow, b: &CaptureRow) -> bool {
+    a.kind_index == b.kind_index && a.target == b.target
+}
+
+fn refresh_found(ui: &MainWindow) {
+    let app = ui.app();
+    let staged = app.get_staged_capture();
+    let found = app.get_capture_rows();
+    for index in 0..found.row_count() {
+        let Some(mut row) = found.row_data(index) else {
+            continue;
+        };
+        let added = staged.iter().any(|item| same_target(&row, &item));
+        if row.staged != added {
+            row.staged = added;
+            found.set_row_data(index, row);
+        }
+    }
+}
+
+fn is_duplicate(store: &Store, workspace: &Workspace, row: &CaptureRow) -> bool {
+    workspace.items.iter().any(|member| {
+        let item = &store.items[&member.item_id];
+        item.kind.index() == row.kind_index && item.target == row.target.as_str()
+    })
+}
+
+pub(crate) fn refresh_duplicates(ui: &MainWindow, workspace: Option<&Workspace>, store: &Store) {
+    let app = ui.app();
+    let staged = app.get_staged_capture();
+    let mut new_count = 0;
+    for index in 0..staged.row_count() {
+        let Some(mut row) = staged.row_data(index) else {
+            continue;
+        };
+        let duplicate = workspace.is_some_and(|workspace| is_duplicate(store, workspace, &row));
+        new_count += i32::from(!duplicate);
+        if row.duplicate != duplicate {
+            row.duplicate = duplicate;
+            staged.set_row_data(index, row);
+        }
+    }
+    app.set_capture_new_count(new_count);
+}
+
 pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
+    let session = state.clone();
     ui.app().on_stage_capture(move |index| {
         let Some(ui) = weak.upgrade() else { return };
         let Ok(index) = usize::try_from(index) else {
@@ -19,19 +65,23 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             return;
         };
         let staged = ui.app().get_staged_capture();
-        if staged
-            .iter()
-            .any(|row| row.kind_index == item.kind_index && row.target == item.target)
-        {
-            ui.notify(Tone::Info, tr!("This item is already staged."));
+        if staged.iter().any(|row| same_target(&row, &item)) {
             return;
         }
         ui.app()
             .set_staged_capture(model(staged.iter().chain(std::iter::once(item)).collect()));
+        let state = session.borrow();
+        refresh_duplicates(
+            &ui,
+            state.selected.map(|index| &state.store.workspaces[index]),
+            &state.store,
+        );
+        refresh_found(&ui);
         ui.notify(Tone::Info, "");
     });
 
     let weak = ui.as_weak();
+    let session = state.clone();
     ui.app().on_unstage_capture(move |index| {
         let Some(ui) = weak.upgrade() else { return };
         ui.app().set_staged_capture(model(
@@ -44,6 +94,13 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 })
                 .collect(),
         ));
+        let state = session.borrow();
+        refresh_duplicates(
+            &ui,
+            state.selected.map(|index| &state.store.workspaces[index]),
+            &state.store,
+        );
+        refresh_found(&ui);
     });
 
     let weak = ui.as_weak();
@@ -76,6 +133,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
         });
 
     let weak = ui.as_weak();
+    ui.app().on_valid_capture_name(|input| name(&input).is_ok());
     let session = state.clone();
     ui.app()
         .on_save_capture(move |allow_duplicates, new_workspace| {
@@ -95,11 +153,8 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                 for row in staged.iter() {
                     let kind = Kind::from_index(row.kind_index)
                         .ok_or_else(|| tr!("Unknown captured item type."))?;
-                    let duplicate = draft.workspaces[workspace].items.iter().any(|member| {
-                        let item = &draft.items[&member.item_id];
-                        item.kind == kind && item.target == row.target.as_str()
-                    });
-                    if duplicate && !allow_duplicates {
+                    if !allow_duplicates && is_duplicate(draft, &draft.workspaces[workspace], &row)
+                    {
                         skipped += 1;
                         continue;
                     }
@@ -119,6 +174,8 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             });
             if saved {
                 ui.app().set_staged_capture(ModelRc::default());
+                ui.app().set_capture_new_count(0);
+                refresh_found(&ui);
                 if skipped > 0 {
                     ui.notify(
                         Tone::Success,
@@ -163,9 +220,11 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                             target: found.target.into(),
                             description: "".into(),
                             icon: Image::default(),
+                            ..Default::default()
                         })
                         .collect(),
                 ));
+                refresh_found(&ui);
                 if scan.notes.is_empty() {
                     ui.notify(Tone::Info, "");
                 } else {
