@@ -1,5 +1,5 @@
 use crate::i18n::tr;
-use serde::{Deserialize, Serialize, de::IgnoredAny};
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 use std::error::Error;
 use std::fs::{self, File};
@@ -68,7 +68,7 @@ pub struct Member {
 }
 
 #[derive(Clone, Default, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct Workspace {
     pub id: String,
     pub name: String,
@@ -77,25 +77,18 @@ pub struct Workspace {
     pub last_opened_at: Option<String>,
     pub color: Option<String>,
     pub image_path: Option<String>,
-    // Accept retired fields from older stores without retaining their values.
-    #[serde(rename = "category", default, skip_serializing)]
-    _legacy_category: IgnoredAny,
-    #[serde(rename = "effectiveCategory", default, skip_serializing)]
-    _legacy_effective_category: IgnoredAny,
     #[serde(default)]
     pub items: Vec<Member>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(rename_all = "camelCase")]
 pub struct Store {
     schema_version: u32,
     #[serde(default, deserialize_with = "unique_items")]
     pub items: BTreeMap<String, Item>,
     #[serde(default)]
     pub workspaces: Vec<Workspace>,
-    #[serde(rename = "customCategories", default, skip_serializing)]
-    _legacy_custom_categories: IgnoredAny,
 }
 
 fn unique_items<'de, D: serde::Deserializer<'de>>(
@@ -132,7 +125,6 @@ impl Default for Store {
             schema_version: 4,
             items: BTreeMap::new(),
             workspaces: Vec::new(),
-            _legacy_custom_categories: IgnoredAny,
         }
     }
 }
@@ -316,7 +308,7 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let original = directory.path().join("legacy.json");
         let preview = directory.path().join("preview/store.json");
-        let bytes = br##"{"schemaVersion":2,"customCategories":["General"],"items":{"a":{"id":"a","type":"link","name":"Site","target":"https://example.com","description":"Shared"}},"workspaces":[{"id":"w","name":"Work","color":"#012345","effectiveCategory":"General","items":[{"itemId":"a"}]}]}"##;
+        let bytes = br##"{"schemaVersion":2,"items":{"a":{"id":"a","type":"link","name":"Site","target":"https://example.com","description":"Shared"}},"workspaces":[{"id":"w","name":"Work","color":"#012345","items":[{"itemId":"a"}]}]}"##;
         fs::write(&original, bytes).unwrap();
         let (repository, store) = Repository::open(preview.clone(), Some(&original)).unwrap();
         let member = &store.workspaces[0].items[0];
@@ -331,18 +323,18 @@ mod tests {
     }
 
     #[test]
-    fn loads_existing_workspaces_with_retired_categories() {
+    fn ignores_unknown_store_and_workspace_fields() {
         let directory = tempfile::tempdir().unwrap();
         let path = directory.path().join("store.json");
         let bytes = br#"{
             "schemaVersion": 4,
-            "customCategories": ["Project"],
+            "extraStoreData": {"values": [1, 2]},
             "items": {
                 "a": {"id": "a", "type": "link", "name": "Site", "target": "https://example.com"}
             },
             "workspaces": [{
-                "id": "w", "name": "Work", "category": "Project",
-                "effectiveCategory": "Project", "items": [{"itemId": "a", "id": "m"}]
+                "id": "w", "name": "Work", "extraWorkspaceData": ["value"],
+                "items": [{"itemId": "a", "id": "m"}]
             }]
         }"#;
         fs::write(&path, bytes).unwrap();
@@ -355,10 +347,9 @@ mod tests {
 
         repository.save(&store).unwrap();
         let saved: serde_json::Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
-        assert!(saved.get("customCategories").is_none());
+        assert!(saved.get("extraStoreData").is_none());
         let workspace = &saved["workspaces"][0];
-        assert!(workspace.get("category").is_none());
-        assert!(workspace.get("effectiveCategory").is_none());
+        assert!(workspace.get("extraWorkspaceData").is_none());
 
         drop(repository);
         let (_, reopened) = Repository::open(path, None).unwrap();
