@@ -15,7 +15,7 @@ Downloads for Windows, macOS, and Linux will appear on the [Releases page](https
 ## Create your first workspace
 
 1. Choose **New workspace** and give it a name, such as *Morning routine*.
-2. Open **Add item** to pick installed apps or add a link, file, or folder. Use the up and down arrows beside an item to change its order.
+2. Open **Add item** to pick installed apps or add a link, file, or folder. To reorder an item, open its **…** menu and choose **Move up** or **Move down**.
 3. Choose **Launch** from the workspace list to open everything. To pick individual items, open the workspace and choose **Launch…**.
 
 Already have everything open? Choose **Capture** to pick from items the app can find. On Linux, Capture finds apps. On Windows and macOS, it can also find folders and browser tabs.

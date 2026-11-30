@@ -95,7 +95,10 @@ impl Session {
         let query = self.query.trim().to_lowercase();
         let matches = |workspace: &Workspace| {
             query.is_empty()
-                || [Some(workspace.name.as_str()), workspace.description.as_deref()]
+                || [
+                    Some(workspace.name.as_str()),
+                    workspace.description.as_deref(),
+                ]
                 .into_iter()
                 .flatten()
                 .any(|text| text.to_lowercase().contains(&query))
@@ -282,21 +285,20 @@ fn connect_workspace_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
 
     let weak = ui.as_weak();
     let session = state.clone();
-    ui.app()
-        .on_save_details(move |input, description| {
-            let Some(ui) = weak.upgrade() else {
-                return false;
-            };
-            session
-                .borrow_mut()
-                .change(&ui, &tr!("Workspace details saved."), |draft, current| {
-                    let index = selected(current)?;
-                    let workspace = &mut draft.workspaces[index];
-                    workspace.name = name(&input)?;
-                    workspace.description = optional_description(&description)?;
-                    Ok(current)
-                })
-        });
+    ui.app().on_save_details(move |input, description| {
+        let Some(ui) = weak.upgrade() else {
+            return false;
+        };
+        session
+            .borrow_mut()
+            .change(&ui, &tr!("Workspace details saved."), |draft, current| {
+                let index = selected(current)?;
+                let workspace = &mut draft.workspaces[index];
+                workspace.name = name(&input)?;
+                workspace.description = optional_description(&description)?;
+                Ok(current)
+            })
+    });
 
     let weak = ui.as_weak();
     let session = state.clone();
