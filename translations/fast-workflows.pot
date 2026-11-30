@@ -1342,3 +1342,18 @@ msgstr ""
 msgctxt "TitleBar"
 msgid "Close"
 msgstr ""
+
+#: ui/main.slint:172
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows"
+msgstr ""
+
+#: ui/main.slint:183
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows is already open."
+msgstr ""
+
+#: ui/main.slint:190
+msgctxt "AlreadyOpenDialog"
+msgid "Close"
+msgstr ""
