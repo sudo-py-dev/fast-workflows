@@ -114,6 +114,7 @@ export global App {
     callback filter-installed(string);
     callback toggle-installed(int, bool);
     callback add-installed() -> bool;
+    callback add-all-installed() -> bool;
 
     public function reset-details() {
         draft-name = workspace-name;
