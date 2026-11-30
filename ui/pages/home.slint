@@ -4,33 +4,19 @@ import { App } from "../state.slint";
 import { WorkspaceCard } from "../types.slint";
 import { Action, Caption, EmptyState, IconAction, Icons, PageHeader, Row, SearchField, Spacer, Tooltip } from "../components.slint";
 
-// One workspace in the grid. The card opens its details; Launch opens every item now.
+// One workspace card. The whole card opens its details; Launch opens every item now.
 component WorkspaceTile inherits Rectangle {
     in property <WorkspaceCard> data;
     property <bool> hovered: touch.has-hover && !App.busy;
-    property <bool> show-name: root.hovered || details-button.keyboard-focus;
-    changed show-name => {
-        if !root.show-name && Tooltip.text == root.data.name {
-            Tooltip.text = "";
-        }
-    }
-    Timer {
-        interval: 450ms;
-        running: root.show-name && Tooltip.text != root.data.name;
-        triggered => {
-            Tooltip.x = root.absolute-position.x;
-            Tooltip.y = root.absolute-position.y;
-            Tooltip.anchor-width = root.width;
-            Tooltip.anchor-height = root.height;
-            Tooltip.text = root.data.name;
-        }
-    }
     clip: true;
     background: root.hovered ? Theme.hover : Theme.surface;
     border-color: root.hovered ? Theme.accent.with-alpha(0.45) : Theme.line;
     border-width: 1px;
     border-radius: Theme.radius-lg;
     animate background, border-color { duration: Theme.motion-fast; }
+    accessible-role: button;
+    accessible-label: root.data.name;
+    accessible-action-default => { App.open-details(root.data.index); }
 
     touch := TouchArea {
         mouse-cursor: App.busy ? default : pointer;
@@ -43,19 +29,19 @@ component WorkspaceTile inherits Rectangle {
 
     VerticalLayout {
         padding: Theme.space-4;
-        spacing: Theme.space-2;
+        spacing: Theme.space-3;
 
         Row {
             spacing: Theme.space-3;
             Rectangle {
-                width: 44px;
-                height: 44px;
+                width: 40px;
+                height: 40px;
                 border-radius: Theme.radius-md;
                 background: Theme.tint;
                 Text {
                     text: root.data.monogram;
                     color: Theme.accent;
-                    font-size: 17px;
+                    font-size: 16px;
                     font-weight: 700;
                     accessible-role: none;
                 }
@@ -71,40 +57,15 @@ component WorkspaceTile inherits Rectangle {
                     font-size: Theme.font-title;
                     font-weight: 650;
                     horizontal-alignment: Theme.start;
-                    wrap: word-wrap;
-                    max-lines: 2;
-                    overflow: clip;
-                    height: 2 * (Theme.font-title + 4px);
+                    overflow: elide;
                 }
                 Caption {
-                    text: root.data.description;
+                    text: root.data.item-count == 0
+                        ? @tr("No items yet")
+                        : @tr("{n} item" | "{n} items" % root.data.item-count) + "  ·  " + root.data.last-opened;
                     height: Theme.font-caption + 4px;
                 }
             }
-        }
-
-        Caption {
-            text: root.data.item-count == 0
-                ? @tr("No items yet")
-                : @tr("{n} item" | "{n} items" % root.data.item-count) + "  ·  " + root.data.last-opened;
-            height: Theme.font-body + Theme.space-1;
-        }
-
-        Rectangle {
-            height: 1px;
-            background: Theme.line;
-        }
-
-        Row {
-            spacing: Theme.space-2;
-            details-button := Action {
-                text: @tr("Details");
-                accessible-label: @tr("Details for {0}", root.data.name);
-                quiet: true;
-                enabled: !App.busy;
-                clicked => { App.open-details(root.data.index); }
-            }
-            Spacer { }
             if root.data.item-count > 0: Action {
                 text: @tr("Launch");
                 accessible-label: @tr("Launch {0}", root.data.name);
@@ -113,15 +74,27 @@ component WorkspaceTile inherits Rectangle {
                 clicked => { App.open-launch(root.data.index); }
             }
         }
+
+        Text {
+            text: root.data.description;
+            color: Theme.secondary;
+            font-size: Theme.font-body;
+            horizontal-alignment: Theme.start;
+            vertical-alignment: top;
+            wrap: word-wrap;
+            max-lines: 2;
+            overflow: elide;
+            vertical-stretch: 1;
+        }
     }
 }
 
-// Workspaces in a responsive grid: as many columns of at least 288px as fit. Cards are
+// Workspaces in a responsive grid: as many columns of at least 320px as fit. Cards are
 // placed by position, so the grid never depends on text that wraps.
 component WorkspaceGrid inherits ScrollView {
     property <length> gap: Theme.space-3;
-    property <length> card-height: 172px;
-    property <int> columns: max(1, floor((self.visible-width + root.gap) / (288px + root.gap)));
+    property <length> card-height: 124px;
+    property <int> columns: max(1, floor((self.visible-width + root.gap) / (320px + root.gap)));
     property <length> card-width: (self.visible-width - (root.columns - 1) * root.gap) / root.columns;
     property <int> rows: ceil(App.workspaces.length / root.columns);
     content-width: self.visible-width;
@@ -138,7 +111,7 @@ component WorkspaceGrid inherits ScrollView {
 }
 
 export component HomePage inherits VerticalLayout {
-    spacing: Theme.space-4;
+    spacing: Theme.space-5;
 
     PageHeader {
         can-go-back: false;
@@ -146,6 +119,14 @@ export component HomePage inherits VerticalLayout {
         subtitle: App.workspace-total == 0
             ? ""
             : @tr("{n} saved workspace" | "{n} saved workspaces" % App.workspace-total);
+        if App.workspace-total > 0: SearchField {
+            horizontal-stretch: 0;
+            preferred-width: 260px;
+            max-width: 260px;
+            text <=> App.workspace-query;
+            placeholder: @tr("Search workspaces");
+            edited(text) => { App.filter-workspaces(text); }
+        }
         if App.capture-supported && App.workspace-total > 0: Action {
             text: @tr("Capture");
             icon: Icons.capture;
@@ -196,17 +177,6 @@ export component HomePage inherits VerticalLayout {
 
     if App.workspace-total > 0: VerticalLayout {
         vertical-stretch: 1;
-        spacing: Theme.space-4;
-
-        Row {
-            search := SearchField {
-                max-width: 384px;
-                text <=> App.workspace-query;
-                placeholder: @tr("Search workspaces");
-                edited(text) => { App.filter-workspaces(text); }
-            }
-            Spacer { }
-        }
 
         if App.workspaces.length == 0: EmptyState {
             vertical-stretch: 1;
@@ -216,7 +186,7 @@ export component HomePage inherits VerticalLayout {
             Action {
                 text: @tr("Clear search");
                 icon: Icons.close;
-                clicked => { search.clear(); }
+                clicked => { App.workspace-query = ""; App.filter-workspaces(""); }
             }
         }
 
