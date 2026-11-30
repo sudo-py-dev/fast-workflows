@@ -22,7 +22,7 @@ Already have everything open? Choose **Capture** to pick from items the app can 
 
 ## Settings
 
-Use **Workspace settings** to rename a workspace or put it in a category. Open **Settings** from the workspace list to switch between English and Hebrew, change the appearance, or find your workspace data folder. Existing workspaces and preferences are imported when you upgrade.
+Use **Workspace settings** to rename a workspace or update its description. Open **Settings** from the workspace list to switch between English and Hebrew, change the appearance, or find your workspace data folder. Existing workspaces and preferences are imported when you upgrade.
 
 ## Help
 

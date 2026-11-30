@@ -6,7 +6,6 @@ import { ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint"
 import { HomePage } from "pages/home.slint";
 import { DetailsPage, WorkspaceSettingsDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
-import { CategoriesDialog } from "pages/categories.slint";
 import { CopyItemsDialog } from "pages/picker.slint";
 import { LaunchPage, ReviewPage } from "pages/launch.slint";
 import { SettingsPage } from "pages/settings.slint";
@@ -66,7 +65,7 @@ export component MainWindow inherits Window {
     }
 
     property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0
-        || App.settings || App.apps || App.picker || App.workspace-settings || App.categories || App.confirm-delete || App.confirm-discard-capture;
+        || App.settings || App.apps || App.picker || App.workspace-settings || App.confirm-delete || App.confirm-discard-capture;
     changed workspace-dialog-open => {
         if root.workspace-dialog-open {
             workspace-dialog.show();
@@ -107,12 +106,7 @@ export component MainWindow inherits Window {
             height: parent.height;
         }
 
-        if App.workspace-settings && !App.categories && !App.confirm-delete: WorkspaceSettingsDialog {
-            width: parent.width;
-            height: parent.height;
-        }
-
-        if App.categories: CategoriesDialog {
+        if App.workspace-settings && !App.confirm-delete: WorkspaceSettingsDialog {
             width: parent.width;
             height: parent.height;
         }
@@ -159,7 +153,7 @@ export component MainWindow inherits Window {
         cancelled => { App.confirm-discard = false; }
         alternate => { App.discard-details(); }
         confirmed => {
-            if App.save-details(App.draft-name, App.draft-description, App.draft-category) {
+            if App.save-details(App.draft-name, App.draft-description) {
                 App.discard-details();
             } else {
                 App.confirm-discard = false;

@@ -87,19 +87,6 @@ impl Session {
                 .unwrap_or("")
                 .into(),
         );
-        app.set_category(
-            workspace
-                .and_then(|workspace| workspace.category.as_deref())
-                .unwrap_or("")
-                .into(),
-        );
-        app.set_custom_categories(model(
-            self.store
-                .custom_categories
-                .iter()
-                .map(|name| name.as_str().into())
-                .collect(),
-        ));
         icons::fill(ui);
     }
 
@@ -108,11 +95,7 @@ impl Session {
         let query = self.query.trim().to_lowercase();
         let matches = |workspace: &Workspace| {
             query.is_empty()
-                || [
-                    Some(workspace.name.as_str()),
-                    workspace.category.as_deref(),
-                    workspace.description.as_deref(),
-                ]
+                || [Some(workspace.name.as_str()), workspace.description.as_deref()]
                 .into_iter()
                 .flatten()
                 .any(|text| text.to_lowercase().contains(&query))
@@ -136,12 +119,6 @@ impl Session {
                         .map(|char| char.to_uppercase().collect::<String>())
                         .unwrap_or_default()
                         .into(),
-                    category: workspace
-                        .category
-                        .clone()
-                        .unwrap_or_else(|| tr!("General"))
-                        .into(),
-                    custom_category: workspace.category.is_some(),
                     last_opened: crate::i18n::last_opened(workspace.last_opened_at.as_deref())
                         .into(),
                 })
@@ -306,7 +283,7 @@ fn connect_workspace_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
     let session = state.clone();
     ui.app()
-        .on_save_details(move |input, description, category| {
+        .on_save_details(move |input, description| {
             let Some(ui) = weak.upgrade() else {
                 return false;
             };
@@ -314,46 +291,12 @@ fn connect_workspace_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
                 .borrow_mut()
                 .change(&ui, &tr!("Workspace details saved."), |draft, current| {
                     let index = selected(current)?;
-                    let existing = draft.workspaces[index].category.as_deref();
-                    let category =
-                        (!category.is_empty() && category != "כללי").then_some(category.as_str());
-                    if category != existing
-                        && category.is_some_and(|category| {
-                            !draft
-                                .custom_categories
-                                .iter()
-                                .any(|known| known == category)
-                        })
-                    {
-                        return Err(tr!("Choose a category from the managed list.").into());
-                    }
                     let workspace = &mut draft.workspaces[index];
                     workspace.name = name(&input)?;
                     workspace.description = optional_description(&description)?;
-                    workspace.category = category.map(str::to_owned);
                     Ok(current)
                 })
         });
-
-    let weak = ui.as_weak();
-    let session = state.clone();
-    ui.app().on_manage_category(move |old, new, delete| {
-        let Some(ui) = weak.upgrade() else {
-            return false;
-        };
-        let saved =
-            session
-                .borrow_mut()
-                .change(&ui, &tr!("Categories saved."), |draft, current| {
-                    draft.change_category(&old, (!delete).then_some(new.as_str()))?;
-                    Ok(current)
-                });
-        if saved && !old.is_empty() && ui.app().get_draft_category() == old {
-            ui.app()
-                .set_draft_category(if delete { "".into() } else { new });
-        }
-        saved
-    });
 
     let weak = ui.as_weak();
     let session = state.clone();
