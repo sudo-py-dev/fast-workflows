@@ -218,13 +218,8 @@ fn preview() {
     save(&ui, &window, dir, "edit-item");
     app.set_editing_item(-1);
 
-    let category = if rtl { "פרויקטים" } else { "Projects" };
-    assert!(app.invoke_manage_category("".into(), category.into(), false));
     app.set_workspace_settings(true);
     save(&ui, &window, dir, "workspace-settings");
-    app.set_categories(true);
-    save(&ui, &window, dir, "categories");
-    app.set_categories(false);
     app.set_workspace_settings(false);
 
     app.invoke_filter_picker("".into());

@@ -319,86 +319,6 @@ msgid ""
 "Scanning all tabs briefly switches between the tabs in each browser window."
 msgstr ""
 
-#: ui/pages/categories.slint:24
-msgctxt "CategoryItem"
-msgid "Its workspaces will move to General."
-msgstr ""
-
-#: ui/pages/categories.slint:29
-msgctxt "CategoryItem"
-msgid "New name for {0}"
-msgstr ""
-
-#: ui/pages/categories.slint:39
-msgctxt "CategoryItem"
-msgid "Selected"
-msgstr ""
-
-#: ui/pages/categories.slint:39
-msgctxt "CategoryItem"
-msgid "Choose"
-msgstr ""
-
-#: ui/pages/categories.slint:45
-msgctxt "CategoryItem"
-msgid "Rename {0}"
-msgstr ""
-
-#: ui/pages/categories.slint:54
-msgctxt "CategoryItem"
-msgid "Delete {0}"
-msgstr ""
-
-#: ui/pages/categories.slint:60
-msgctxt "CategoryItem"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/categories.slint:68
-msgctxt "CategoryItem"
-msgid "Save name"
-msgstr ""
-
-#: ui/pages/categories.slint:78
-msgctxt "CategoryItem"
-msgid "Delete category"
-msgstr ""
-
-#: ui/pages/categories.slint:87
-msgctxt "CategoriesDialog"
-msgid "Categories"
-msgstr ""
-
-#: ui/pages/categories.slint:101 ui/pages/categories.slint:102
-msgctxt "CategoriesDialog"
-msgid "New category name"
-msgstr ""
-
-#: ui/pages/categories.slint:107
-msgctxt "CategoriesDialog"
-msgid "Add"
-msgstr ""
-
-#: ui/pages/categories.slint:126
-msgctxt "CategoriesDialog"
-msgid "General"
-msgstr ""
-
-#: ui/pages/categories.slint:127
-msgctxt "CategoriesDialog"
-msgid "Default category"
-msgstr ""
-
-#: ui/pages/categories.slint:131
-msgctxt "CategoriesDialog"
-msgid "Selected"
-msgstr ""
-
-#: ui/pages/categories.slint:131
-msgctxt "CategoriesDialog"
-msgid "Choose"
-msgstr ""
-
 #: ui/pages/details.slint:30
 msgctxt "ResourceItem"
 msgid "Move {0} up"
@@ -549,11 +469,6 @@ msgstr ""
 #: ui/pages/details.slint:195
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace name"
-msgstr ""
-
-#: ui/pages/details.slint:199
-msgctxt "WorkspaceSettingsDialog"
-msgid "Category"
 msgstr ""
 
 #: ui/pages/details.slint:202
@@ -1016,16 +931,6 @@ msgstr ""
 
 #: src/app.rs
 msgctxt "Rust"
-msgid "Choose a category from the managed list."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Categories saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
 msgid "Workspace deleted."
 msgstr ""
 
@@ -1406,21 +1311,6 @@ msgstr ""
 #: src/store.rs
 msgctxt "Rust"
 msgid "Duplicate workspace item ID"
-msgstr ""
-
-#: src/store.rs
-msgctxt "Rust"
-msgid "Choose a custom category."
-msgstr ""
-
-#: src/store.rs
-msgctxt "Rust"
-msgid "Enter a category name of up to 100 characters without control characters."
-msgstr ""
-
-#: src/store.rs
-msgctxt "Rust"
-msgid "This category already exists."
 msgstr ""
 
 #: src/store.rs

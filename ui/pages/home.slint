@@ -2,7 +2,7 @@ import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { WorkspaceCard } from "../types.slint";
-import { Action, Caption, Chip, EmptyState, IconAction, Icons, PageHeader, Row, SearchField, Spacer } from "../components.slint";
+import { Action, Caption, EmptyState, IconAction, Icons, PageHeader, Row, SearchField, Spacer } from "../components.slint";
 
 // One workspace in the grid. The card opens its details; Launch opens every item now.
 component WorkspaceTile inherits Rectangle {
@@ -59,12 +59,6 @@ component WorkspaceTile inherits Rectangle {
                 if root.data.description != "": Caption {
                     text: root.data.description;
                 }
-            }
-            if root.data.custom-category: Chip {
-                min-width: 0px;
-                max-width: 112px;
-                text: root.data.category;
-                icon: Icons.tag;
             }
         }
 

@@ -208,13 +208,13 @@ export component DetailsPage inherits VerticalLayout {
 
 export component WorkspaceSettingsDialog inherits WorkspaceDialog {
     title: @tr("Workspace settings");
-    panel-height: 352px;
+    panel-height: 284px;
     dismissed => { App.close-workspace-settings(); }
 
     focus-content => { workspace-name.focus(); }
 
     function save() {
-        if App.save-details(App.draft-name, App.draft-description, App.draft-category) {
+        if App.save-details(App.draft-name, App.draft-description) {
             App.reset-details();
             App.workspace-settings = false;
         }
@@ -229,17 +229,6 @@ export component WorkspaceSettingsDialog inherits WorkspaceDialog {
                 workspace-name := TextField {
                     text <=> App.draft-name;
                     label: @tr("Workspace name");
-                }
-            }
-            Field {
-                label: @tr("Category");
-                Action {
-                    horizontal-stretch: 1;
-                    text: App.draft-category == "" ? @tr("General") : App.draft-category;
-                    icon: Icons.tag;
-                    trailing-icon: Theme.rtl ? Icons.arrow-left : Icons.arrow-right;
-                    enabled: !App.busy;
-                    clicked => { App.status = ""; App.categories = true; }
                 }
             }
             Field {
