@@ -125,6 +125,7 @@ export component HomePage inherits VerticalLayout {
             max-width: 260px;
             text <=> App.workspace-query;
             placeholder: @tr("Search workspaces");
+            focus-request <=> App.workspace-search-focus;
             edited(text) => { App.filter-workspaces(text); }
         }
         if App.capture-supported && App.workspace-total > 0: Action {
@@ -186,7 +187,7 @@ export component HomePage inherits VerticalLayout {
             Action {
                 text: @tr("Clear search");
                 icon: Icons.close;
-                clicked => { App.workspace-query = ""; App.filter-workspaces(""); }
+                clicked => { App.workspace-query = ""; App.filter-workspaces(""); App.workspace-search-focus = true; }
             }
         }
 
