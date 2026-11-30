@@ -73,7 +73,10 @@ pub struct Workspace {
     pub id: String,
     pub name: String,
     pub description: Option<String>,
-    pub category: Option<String>,
+    // Categories were removed. Keep accepting the old field so existing
+    // stores still load; it is never written back.
+    #[serde(rename = "category", default, skip_serializing)]
+    pub _category: Option<String>,
     pub created_at: Option<String>,
     pub last_opened_at: Option<String>,
     pub color: Option<String>,
@@ -92,8 +95,9 @@ pub struct Store {
     pub items: BTreeMap<String, Item>,
     #[serde(default)]
     pub workspaces: Vec<Workspace>,
-    #[serde(default)]
-    pub custom_categories: Vec<String>,
+    // Same compatibility shim for the old store-level category list.
+    #[serde(rename = "customCategories", default, skip_serializing)]
+    _custom_categories: Vec<String>,
 }
 
 fn unique_items<'de, D: serde::Deserializer<'de>>(
@@ -130,7 +134,7 @@ impl Default for Store {
             schema_version: 4,
             items: BTreeMap::new(),
             workspaces: Vec::new(),
-            custom_categories: Vec::new(),
+            _custom_categories: Vec::new(),
         }
     }
 }
@@ -235,57 +239,6 @@ impl Store {
             name: Some(name.to_owned()),
             description: None,
         })
-    }
-
-    pub fn change_category(&mut self, old: &str, new: Option<&str>) -> Result<()> {
-        let index = if old.is_empty() {
-            None
-        } else {
-            Some(
-                self.custom_categories
-                    .iter()
-                    .position(|category| category == old)
-                    .ok_or_else(|| tr!("Choose a custom category."))?,
-            )
-        };
-        if let Some(new) = new {
-            if new.trim().is_empty()
-                || new.encode_utf16().count() > 100
-                || new.chars().any(char::is_control)
-            {
-                return Err(tr!(
-                    "Enter a category name of up to 100 characters without control characters."
-                )
-                .into());
-            }
-            if new == "כללי"
-                || self
-                    .custom_categories
-                    .iter()
-                    .enumerate()
-                    .any(|(position, category)| {
-                        Some(position) != index && category.to_lowercase() == new.to_lowercase()
-                    })
-            {
-                return Err(tr!("This category already exists.").into());
-            }
-            if let Some(index) = index {
-                self.custom_categories[index] = new.to_owned();
-            } else {
-                self.custom_categories.push(new.to_owned());
-            }
-        } else {
-            self.custom_categories
-                .remove(index.ok_or_else(|| tr!("Choose a custom category."))?);
-        }
-        if index.is_some() {
-            for workspace in &mut self.workspaces {
-                if workspace.category.as_deref() == Some(old) {
-                    workspace.category = new.map(str::to_owned);
-                }
-            }
-        }
-        Ok(())
     }
 
     pub fn remove_unused_items(&mut self) {
