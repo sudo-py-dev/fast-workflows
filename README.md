@@ -2,30 +2,84 @@
 
 # Fast Workflows
 
-Save the apps, files, folders, and websites you use together, then reopen them from one workspace.
+Save the apps, files, folders, and websites you use together, then reopen them from one desktop workspace. Keep a workspace for a client project, a morning routine, or a recurring meeting so everything is ready the next time you need it.
 
-## See it in action
+[Download Fast Workflows](https://github.com/sudo-py-dev/fast-workflows/releases/latest)
 
-![Fast Workflows demo showing a workspace launch in one click](docs/media/fast-workflows-launch.gif)
+![Fast Workflows demo showing several saved items opening from one workspace](docs/media/fast-workflows-launch.gif)
 
-## Download
+## Install
 
-Downloads for Windows, macOS, and Linux will appear on the [Releases page](https://github.com/sudo-py-dev/fast-workflows/releases) when available.
+Pick the installer for your system from the [Releases page](https://github.com/sudo-py-dev/fast-workflows/releases).
 
-## Create your first workspace
+| Platform | Installer | How to install |
+| --- | --- | --- |
+| Windows x64 | `-windows-x64-setup.exe` | Run the setup program. |
+| macOS, Apple silicon and Intel | `-macos-universal.dmg` | Open the disk image and drag **Fast Workflows** into **Applications**. |
+| Debian and Ubuntu, amd64 | `_amd64.deb` | Open the package with your software installer or run `sudo apt install ./<package-name>.deb`, replacing the placeholder with the downloaded filename. |
 
-1. Choose **New workspace** and give it a name, such as *Morning routine*.
-2. Open **Add item** to pick installed apps or add a link, file, or folder. To reorder an item, open its **…** menu and choose **Move up** or **Move down**.
-3. Choose **Launch** from the workspace list to open everything. To pick individual items, open the workspace and choose **Launch…**.
+Each installer has a matching `.minisig` file. To verify a download, keep both files together and follow the Minisign instructions in the release notes. Releases also include a `SHA256SUMS` file. The [release public key](packaging/release-key.pub) is included in this repository.
 
-Already have everything open? Choose **Capture** to pick from items the app can find. On Linux, Capture finds apps. On Windows and macOS, it can also find folders and browser tabs.
+## Create and launch a workspace
 
-## Settings
+The workflows below describe the current source. Some controls may appear in a later installer.
 
-Use **Workspace settings** to rename a workspace or update its description. Open **Settings** from the workspace list to switch between English and Hebrew, change the appearance, or find your workspace data folder. Existing workspaces and preferences are imported when you upgrade.
+1. Choose **New workspace** and name it, for example *Client review*.
+2. Open **Add item** to add an installed app, a website link, a file, or a folder. Use **Copy from other workspaces** to reuse items you’ve saved before.
+3. Choose **Launch** on the workspace card to open all its items. To open a subset, open **Details**, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
 
-## Help
+In **Details**, use an item’s **…** menu to edit its name, description, or supported **Open with** preference, or to move it up or down. The trash button removes the saved entry from the workspace. Use **Workspace settings** to rename the workspace or add a description you can search for from Home.
 
-[Report a problem](https://github.com/sudo-py-dev/fast-workflows/issues/new) and include your operating system and what you were trying to do.
+**Skip what is already open** is on by default. Fast Workflows skips apps, folders, and links it can detect as already open. When every selected item is unavailable, the launch results expand automatically and show each reason with an **Edit** action.
+
+## Capture what’s open
+
+Use **Capture** on Home when you’ve already opened the items you want to save.
+
+1. Click the plus beside a found item to stage it. You can edit its name and description before saving.
+2. Choose an **Existing workspace** or enter a name for a **New workspace**.
+3. Review the Save count. Items already in the destination are marked and skipped by default. Enable **Also add items already in the workspace** to include them.
+
+| Platform | What Capture can find |
+| --- | --- |
+| Windows | Running apps, File Explorer folders, and the active tab in supported browser windows. **Scan all browser tabs** temporarily switches tabs to read their addresses. |
+| macOS | Running apps, Finder folders, and tabs in supported browsers. macOS may ask for Automation permission to read Finder windows and browser tabs. |
+| Linux | Running desktop apps. Add folders and links through **Add item**. |
+
+The installed-apps picker has its own **Capture selection** button. It adds every app shown by the current search, skipping apps already in the workspace. To choose individual apps, check their rows and use **Add**.
+
+## Settings and local data
+
+Open **Settings** on Home to choose English or Hebrew, switch between system, light, and dark appearance, or change how already-open items are handled.
+
+Workspace entries are stored locally in `store.json`, with preferences in `settings.json` beside it. Find both through **Settings → Workspace data folder → Open folder**. To make a backup, close Fast Workflows and copy both files. Fast Workflows looks for workspace data and preferences from earlier StartApp installations when its own files are missing.
+
+| Platform | Default data folder |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\fast-workflows` |
+| macOS | `~/Library/Application Support/Fast Workflows` |
+| Linux | `~/.local/share/fast-workflows`, or `$XDG_DATA_HOME/fast-workflows` when set to an absolute path |
+
+## Build from source
+
+Fast Workflows uses Rust 1.95 or newer and Slint. On Debian or Ubuntu, install the native build dependencies first.
+
+```sh
+sudo apt install build-essential pkg-config libfontconfig1-dev
+```
+
+Clone the repository, then build or test from its root.
+
+```sh
+git clone https://github.com/sudo-py-dev/fast-workflows.git
+cd fast-workflows
+cargo run --locked
+cargo test --locked
+cargo build --locked --release
+```
+
+## Support and license
+
+[Report a problem](https://github.com/sudo-py-dev/fast-workflows/issues/new) with your operating system, app version, steps to reproduce, and any error message shown.
 
 Fast Workflows is open source under the [MIT license](LICENSE).
