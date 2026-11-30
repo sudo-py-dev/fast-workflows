@@ -17,7 +17,7 @@
 
 </div>
 
-![Fast Workflows demo showing several saved items opening from one workspace](docs/media/fast-workflows-launch.gif)
+![Fast Workflows demo showing how to select two items from a workspace, launch them, and review the results](docs/media/fast-workflows-launch.gif)
 
 ## Install
 
