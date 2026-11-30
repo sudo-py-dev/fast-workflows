@@ -81,6 +81,7 @@ impl Session {
         );
         app.set_launch_count(resources.len() as i32);
         app.set_resources(model(resources));
+        capture_flow::refresh_duplicates(ui, workspace, &self.store);
         app.set_workspace_name(
             workspace
                 .map(|workspace| workspace.name.as_str())

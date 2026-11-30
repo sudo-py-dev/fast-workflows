@@ -89,6 +89,8 @@ export global App {
     callback stage-capture(int);
     callback unstage-capture(int);
     callback edit-staged-capture(int, string, string) -> bool;
+    in-out property <int> capture-new-count;
+    pure callback valid-capture-name(string) -> bool;
     callback save-capture(bool, string) -> bool;
     callback copy-resource(int, int, bool) -> bool;
     callback edit-resource(int, string, string, string) -> bool;
@@ -146,6 +148,8 @@ export global App {
     public function discard-capture() {
         confirm-discard-capture = false;
         staged-capture = [];
+        capture-rows = [];
+        capture-new-count = 0;
         capture = false;
         status = "";
     }

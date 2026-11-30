@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-29 05:05+0000\n"
+"POT-Creation-Date: 2026-11-30 19:26+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,57 +12,67 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/components.slint:52
+#: ui/components.slint:54
 msgctxt "Kinds"
 msgid "Link"
 msgstr ""
 
-#: ui/components.slint:54
+#: ui/components.slint:56
 msgctxt "Kinds"
 msgid "File"
 msgstr ""
 
-#: ui/components.slint:56
+#: ui/components.slint:58
 msgctxt "Kinds"
 msgid "Folder"
 msgstr ""
 
-#: ui/components.slint:58
+#: ui/components.slint:60
 msgctxt "Kinds"
 msgid "Program"
 msgstr ""
 
-#: ui/components.slint:605
+#: ui/components.slint:604
 msgctxt "SearchField"
 msgid "Clear search"
 msgstr ""
 
-#: ui/components.slint:716
+#: ui/components.slint:715
 msgctxt "PageHeader"
 msgid "Back"
 msgstr ""
 
-#: ui/components.slint:1093 ui/components.slint:1135
+#: ui/components.slint:1066
+msgctxt "LaunchResultEdit"
+msgid "Edit"
+msgstr ""
+
+#: ui/components.slint:1067
+msgctxt "LaunchResultEdit"
+msgid "Edit {0}"
+msgstr ""
+
+#: ui/components.slint:1126 ui/components.slint:1168
 msgctxt "StatusBar"
 msgid "Dismiss"
 msgstr ""
 
-#: ui/components.slint:1101 ui/components.slint:1127
+#: ui/components.slint:1134 ui/components.slint:1160
 msgctxt "StatusBar"
 msgid "Hide details"
 msgstr ""
 
-#: ui/components.slint:1101 ui/components.slint:1127
+#: ui/components.slint:1134 ui/components.slint:1160
 msgctxt "StatusBar"
 msgid "Details"
 msgstr ""
 
-#: ui/components.slint:1111
+#: ui/components.slint:1144
 msgctxt "StatusBar"
 msgid "Working…"
 msgstr ""
 
-#: ui/components.slint:1329
+#: ui/components.slint:1394
 msgctxt "ConfirmDialog"
 msgid "Cancel"
 msgstr ""
@@ -72,54 +82,69 @@ msgctxt "MainWindow"
 msgid "Fast Workflows"
 msgstr ""
 
-#: ui/main.slint:123
+#: ui/main.slint:117
 msgctxt "MainWindow"
 msgid "Discard captured items?"
 msgstr ""
 
-#: ui/main.slint:124
+#: ui/main.slint:118
 msgctxt "MainWindow"
 msgid "Your selected items have not been saved to a workspace."
 msgstr ""
 
-#: ui/main.slint:125 ui/main.slint:157
+#: ui/main.slint:119 ui/main.slint:151
 msgctxt "MainWindow"
 msgid "Discard"
 msgstr ""
 
-#: ui/main.slint:134
+#: ui/main.slint:128
 msgctxt "MainWindow"
 msgid "Delete workspace?"
 msgstr ""
 
-#: ui/main.slint:135
+#: ui/main.slint:129
 msgctxt "MainWindow"
 msgid "“{0}” and its item list will be deleted. This cannot be undone."
 msgstr ""
 
-#: ui/main.slint:136
+#: ui/main.slint:130
 msgctxt "MainWindow"
 msgid "Delete"
 msgstr ""
 
-#: ui/main.slint:154
+#: ui/main.slint:148
 msgctxt "MainWindow"
 msgid "Save your changes?"
 msgstr ""
 
-#: ui/main.slint:155
+#: ui/main.slint:149
 msgctxt "MainWindow"
 msgid "Your changes to “{0}” have not been saved."
 msgstr ""
 
-#: ui/main.slint:156
+#: ui/main.slint:150
 msgctxt "MainWindow"
 msgid "Keep editing"
 msgstr ""
 
-#: ui/main.slint:158
+#: ui/main.slint:152
 msgctxt "MainWindow"
 msgid "Save"
+msgstr ""
+
+#: ui/main.slint:175
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows"
+msgstr ""
+
+#: ui/main.slint:186
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows is already open."
+msgstr ""
+
+#: ui/main.slint:193
+msgctxt "AlreadyOpenDialog"
+msgid "Close"
 msgstr ""
 
 #: ui/pages/apps.slint:11
@@ -166,438 +191,473 @@ msgid_plural "Add {n} apps"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/capture.slint:26
+#: ui/pages/capture.slint:30
+msgctxt "StagedItem"
+msgid "Already saved · Skipped"
+msgstr ""
+
+#: ui/pages/capture.slint:30
+msgctxt "StagedItem"
+msgid "Already saved"
+msgstr ""
+
+#: ui/pages/capture.slint:36
 msgctxt "StagedItem"
 msgid "Close editor"
 msgstr ""
 
-#: ui/pages/capture.slint:26
+#: ui/pages/capture.slint:36
 msgctxt "StagedItem"
 msgid "Edit {0}"
 msgstr ""
 
-#: ui/pages/capture.slint:32
+#: ui/pages/capture.slint:42
 msgctxt "StagedItem"
 msgid "Remove {0}"
 msgstr ""
 
-#: ui/pages/capture.slint:41
+#: ui/pages/capture.slint:51
 msgctxt "StagedItem"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/capture.slint:44
+#: ui/pages/capture.slint:54
 msgctxt "StagedItem"
 msgid "Item name"
 msgstr ""
 
-#: ui/pages/capture.slint:48
+#: ui/pages/capture.slint:58
 msgctxt "StagedItem"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/capture.slint:51
+#: ui/pages/capture.slint:61
 msgctxt "StagedItem"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/capture.slint:52
+#: ui/pages/capture.slint:62
 msgctxt "StagedItem"
 msgid "Item description"
 msgstr ""
 
-#: ui/pages/capture.slint:58
+#: ui/pages/capture.slint:68
 msgctxt "StagedItem"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/capture.slint:63
+#: ui/pages/capture.slint:73
 msgctxt "StagedItem"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/capture.slint:80
+#: ui/pages/capture.slint:91
 msgctxt "FoundCard"
 msgid "Found"
 msgstr ""
 
-#: ui/pages/capture.slint:80
+#: ui/pages/capture.slint:91
 msgctxt "FoundCard"
 msgid "Found ({0})"
 msgstr ""
 
-#: ui/pages/capture.slint:85
+#: ui/pages/capture.slint:96
 msgctxt "FoundCard"
 msgid "Looking for open items…"
 msgstr ""
 
-#: ui/pages/capture.slint:90
+#: ui/pages/capture.slint:101
 msgctxt "FoundCard"
 msgid "Nothing open was found"
 msgstr ""
 
-#: ui/pages/capture.slint:91
+#: ui/pages/capture.slint:102
 msgctxt "FoundCard"
 msgid "Open the apps and folders you want, then scan again."
 msgstr ""
 
-#: ui/pages/capture.slint:107
+#: ui/pages/capture.slint:117
+msgctxt "FoundCard"
+msgid "Added"
+msgstr ""
+
+#: ui/pages/capture.slint:120
+msgctxt "FoundCard"
+msgid "{0} added"
+msgstr ""
+
+#: ui/pages/capture.slint:124
 msgctxt "FoundCard"
 msgid "Add {0}"
 msgstr ""
 
-#: ui/pages/capture.slint:119
+#: ui/pages/capture.slint:142
 msgctxt "SaveCard"
 msgid "To save ({0})"
 msgstr ""
 
-#: ui/pages/capture.slint:123
-msgctxt "SaveCard"
-msgid "Workspace"
-msgstr ""
-
-#: ui/pages/capture.slint:123
+#: ui/pages/capture.slint:146
 msgctxt "SaveCard"
 msgid "Save to"
 msgstr ""
 
-#: ui/pages/capture.slint:128
+#: ui/pages/capture.slint:148
+msgctxt "SaveCard"
+msgid "Existing workspace"
+msgstr ""
+
+#: ui/pages/capture.slint:148
+msgctxt "SaveCard"
+msgid "New workspace"
+msgstr ""
+
+#: ui/pages/capture.slint:151
+msgctxt "SaveCard"
+msgid "Destination type"
+msgstr ""
+
+#: ui/pages/capture.slint:156
+msgctxt "SaveCard"
+msgid "Workspace"
+msgstr ""
+
+#: ui/pages/capture.slint:161
 msgctxt "SaveCard"
 msgid "Workspace to save to"
 msgstr ""
 
-#: ui/pages/capture.slint:133 ui/pages/capture.slint:135
+#: ui/pages/capture.slint:166 ui/pages/capture.slint:169
 msgctxt "SaveCard"
 msgid "New workspace name"
 msgstr ""
 
-#: ui/pages/capture.slint:133
+#: ui/pages/capture.slint:173
 msgctxt "SaveCard"
-msgid "Or a new workspace"
+msgid "Enter a workspace name to save."
 msgstr ""
 
-#: ui/pages/capture.slint:144
+#: ui/pages/capture.slint:182
 msgctxt "SaveCard"
 msgid "Nothing selected"
 msgstr ""
 
-#: ui/pages/capture.slint:145
+#: ui/pages/capture.slint:183
 msgctxt "SaveCard"
 msgid "Add found items to save them to the workspace."
 msgstr ""
 
-#: ui/pages/capture.slint:158
+#: ui/pages/capture.slint:199
 msgctxt "SaveCard"
 msgid "Also add items already in the workspace"
 msgstr ""
 
-#: ui/pages/capture.slint:163
+#: ui/pages/capture.slint:202
+msgctxt "SaveCard"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr ""
+
+#: ui/pages/capture.slint:209
 msgctxt "SaveCard"
 msgid "Save {n} item"
 msgid_plural "Save {n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/capture.slint:180
+#: ui/pages/capture.slint:226
 msgctxt "CapturePage"
 msgid "Capture open items"
 msgstr ""
 
-#: ui/pages/capture.slint:183
+#: ui/pages/capture.slint:229
 msgctxt "CapturePage"
 msgid "Scan again"
 msgstr ""
 
-#: ui/pages/capture.slint:188
+#: ui/pages/capture.slint:234
 msgctxt "CapturePage"
 msgid "Scan all browser tabs"
 msgstr ""
 
-#: ui/pages/capture.slint:196
+#: ui/pages/capture.slint:242
 msgctxt "CapturePage"
 msgid ""
 "Scanning all tabs briefly switches between the tabs in each browser window."
 msgstr ""
 
-#: ui/pages/details.slint:30
-msgctxt "ResourceItem"
-msgid "Move {0} up"
-msgstr ""
-
-#: ui/pages/details.slint:36
-msgctxt "ResourceItem"
-msgid "Move {0} down"
-msgstr ""
-
-#: ui/pages/details.slint:42
-msgctxt "ResourceItem"
-msgid "Open {0}"
-msgstr ""
-
-#: ui/pages/details.slint:48
-msgctxt "ResourceItem"
-msgid "Close editor"
-msgstr ""
-
-#: ui/pages/details.slint:48
-msgctxt "ResourceItem"
-msgid "Edit {0}"
-msgstr ""
-
-#: ui/pages/details.slint:62
-msgctxt "ResourceItem"
-msgid "Name"
-msgstr ""
-
-#: ui/pages/details.slint:65
-msgctxt "ResourceItem"
-msgid "Item name"
-msgstr ""
-
-#: ui/pages/details.slint:70
-msgctxt "ResourceItem"
-msgid "Description"
-msgstr ""
-
-#: ui/pages/details.slint:73
-msgctxt "ResourceItem"
-msgid "Optional"
-msgstr ""
-
-#: ui/pages/details.slint:74
-msgctxt "ResourceItem"
-msgid "Item description"
-msgstr ""
-
-#: ui/pages/details.slint:79
-msgctxt "ResourceItem"
-msgid "Open with"
-msgstr ""
-
-#: ui/pages/details.slint:83
-msgctxt "ResourceItem"
-msgid "Default program"
-msgstr ""
-
-#: ui/pages/details.slint:84
-msgctxt "ResourceItem"
-msgid "Browser or program to open this item with"
-msgstr ""
-
-#: ui/pages/details.slint:92
-msgctxt "ResourceItem"
-msgid "Remove from workspace"
-msgstr ""
-
-#: ui/pages/details.slint:102
-msgctxt "ResourceItem"
-msgid "Cancel"
-msgstr ""
-
-#: ui/pages/details.slint:107
-msgctxt "ResourceItem"
-msgid "Save"
-msgstr ""
-
-#: ui/pages/details.slint:35
+#: ui/pages/details.slint:40
 msgctxt "ResourceItem"
 msgid "Open"
 msgstr ""
 
-#: ui/pages/details.slint:44
+#: ui/pages/details.slint:41
+msgctxt "ResourceItem"
+msgid "Open {0}"
+msgstr ""
+
+#: ui/pages/details.slint:49
+msgctxt "ResourceItem"
+msgid "Close editor"
+msgstr ""
+
+#: ui/pages/details.slint:49
 msgctxt "ResourceItem"
 msgid "Actions for {0}"
 msgstr ""
 
-#: ui/pages/details.slint:59
+#: ui/pages/details.slint:64
 msgctxt "ResourceItem"
 msgid "Edit item"
 msgstr ""
 
-#: ui/pages/details.slint:61
+#: ui/pages/details.slint:64
+msgctxt "ResourceItem"
+msgid "Edit {0}"
+msgstr ""
+
+#: ui/pages/details.slint:66
 msgctxt "ResourceItem"
 msgid "Move up"
 msgstr ""
 
-#: ui/pages/details.slint:62
+#: ui/pages/details.slint:66
+msgctxt "ResourceItem"
+msgid "Move {0} up"
+msgstr ""
+
+#: ui/pages/details.slint:67
 msgctxt "ResourceItem"
 msgid "Move down"
 msgstr ""
 
+#: ui/pages/details.slint:67
+msgctxt "ResourceItem"
+msgid "Move {0} down"
+msgstr ""
+
+#: ui/pages/details.slint:95
+msgctxt "ResourceItem"
+msgid "Name"
+msgstr ""
+
+#: ui/pages/details.slint:98
+msgctxt "ResourceItem"
+msgid "Item name"
+msgstr ""
+
+#: ui/pages/details.slint:103
+msgctxt "ResourceItem"
+msgid "Description"
+msgstr ""
+
+#: ui/pages/details.slint:106
+msgctxt "ResourceItem"
+msgid "Optional"
+msgstr ""
+
+#: ui/pages/details.slint:107
+msgctxt "ResourceItem"
+msgid "Item description"
+msgstr ""
+
+#: ui/pages/details.slint:112
+msgctxt "ResourceItem"
+msgid "Open with"
+msgstr ""
+
+#: ui/pages/details.slint:116
+msgctxt "ResourceItem"
+msgid "Default program"
+msgstr ""
+
+#: ui/pages/details.slint:117
+msgctxt "ResourceItem"
+msgid "Browser or program to open this item with"
+msgstr ""
+
 #: ui/pages/details.slint:125
+msgctxt "ResourceItem"
+msgid "Remove from workspace"
+msgstr ""
+
+#: ui/pages/details.slint:136
+msgctxt "ResourceItem"
+msgid "Cancel"
+msgstr ""
+
+#: ui/pages/details.slint:141
+msgctxt "ResourceItem"
+msgid "Save"
+msgstr ""
+
+#: ui/pages/details.slint:159
 msgctxt "DetailsPage"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/details.slint:127
+#: ui/pages/details.slint:161
 msgctxt "DetailsPage"
 msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:133
+#: ui/pages/details.slint:167
 msgctxt "DetailsPage"
 msgid "Launch…"
 msgstr ""
 
-#: ui/pages/details.slint:150
+#: ui/pages/details.slint:190
 msgctxt "DetailsPage"
 msgid "Items"
 msgstr ""
 
-#: ui/pages/details.slint:158
+#: ui/pages/details.slint:198
 msgctxt "DetailsPage"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/details.slint:165
+#: ui/pages/details.slint:199
 msgctxt "DetailsPage"
 msgid "Use Add item to save an app, folder, file, or link."
 msgstr ""
 
-#: ui/pages/details.slint:174
+#: ui/pages/details.slint:233
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:192
+#: ui/pages/details.slint:251
 msgctxt "WorkspaceSettingsDialog"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:195
+#: ui/pages/details.slint:254
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace name"
 msgstr ""
 
-#: ui/pages/details.slint:202
-msgctxt "WorkspaceSettingsDialog"
-msgid "General"
-msgstr ""
-
-#: ui/pages/details.slint:209
+#: ui/pages/details.slint:258
 msgctxt "WorkspaceSettingsDialog"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:212
+#: ui/pages/details.slint:261
 msgctxt "WorkspaceSettingsDialog"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/details.slint:213
+#: ui/pages/details.slint:262
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace description"
 msgstr ""
 
-#: ui/pages/details.slint:220
+#: ui/pages/details.slint:269
 msgctxt "WorkspaceSettingsDialog"
 msgid "Delete workspace"
 msgstr ""
 
-#: ui/pages/details.slint:231
+#: ui/pages/details.slint:281
 msgctxt "WorkspaceSettingsDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/details.slint:236
+#: ui/pages/details.slint:286
 msgctxt "WorkspaceSettingsDialog"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/home.slint:61
+#: ui/pages/home.slint:88
 msgctxt "WorkspaceTile"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/home.slint:62
+#: ui/pages/home.slint:89
 msgctxt "WorkspaceTile"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/home.slint:83
-msgctxt "WorkspaceTile"
-msgid "Launch"
-msgstr ""
-
-#: ui/pages/home.slint:86
+#: ui/pages/home.slint:101
 msgctxt "WorkspaceTile"
 msgid "Details"
 msgstr ""
 
-#: ui/pages/home.slint:87
+#: ui/pages/home.slint:102
 msgctxt "WorkspaceTile"
 msgid "Details for {0}"
 msgstr ""
 
-#: ui/pages/home.slint:95
+#: ui/pages/home.slint:109
+msgctxt "WorkspaceTile"
+msgid "Launch"
+msgstr ""
+
+#: ui/pages/home.slint:110
 msgctxt "WorkspaceTile"
 msgid "Launch {0}"
 msgstr ""
 
-#: ui/pages/home.slint:119
+#: ui/pages/home.slint:145
 msgctxt "HomePage"
 msgid "Workspaces"
 msgstr ""
 
-#: ui/pages/home.slint:121
-msgctxt "HomePage"
-msgid "Save apps, folders, files, and links to reopen them together."
-msgstr ""
-
-#: ui/pages/home.slint:122
+#: ui/pages/home.slint:148
 msgctxt "HomePage"
 msgid "{n} saved workspace"
 msgid_plural "{n} saved workspaces"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/home.slint:124
+#: ui/pages/home.slint:150
 msgctxt "HomePage"
 msgid "Capture"
 msgstr ""
 
-#: ui/pages/home.slint:130 ui/pages/home.slint:160
+#: ui/pages/home.slint:156 ui/pages/home.slint:180
 msgctxt "HomePage"
 msgid "New workspace"
 msgstr ""
 
-#: ui/pages/home.slint:141
+#: ui/pages/home.slint:167
 msgctxt "HomePage"
 msgid "Settings"
 msgstr ""
 
-#: ui/pages/home.slint:149
+#: ui/pages/home.slint:177
 msgctxt "HomePage"
-msgid "Search workspaces"
+msgid "Create your first workspace"
 msgstr ""
 
-#: ui/pages/home.slint:170
+#: ui/pages/home.slint:178
+msgctxt "HomePage"
+msgid "Save apps, folders, files, and links to reopen them together."
+msgstr ""
+
+#: ui/pages/home.slint:190
 msgctxt "HomePage"
 msgid "Capture what is open"
 msgstr ""
 
-#: ui/pages/home.slint:180
+#: ui/pages/home.slint:205
+msgctxt "HomePage"
+msgid "Search workspaces"
+msgstr ""
+
+#: ui/pages/home.slint:214
 msgctxt "HomePage"
 msgid "No workspaces match"
 msgstr ""
 
-#: ui/pages/home.slint:181
+#: ui/pages/home.slint:215
 msgctxt "HomePage"
 msgid "Try a shorter or different search."
 msgstr ""
 
-#: ui/pages/home.slint:183
+#: ui/pages/home.slint:217
 msgctxt "HomePage"
 msgid "Clear search"
-msgstr ""
-
-#: ui/pages/home.slint:162
-msgctxt "HomePage"
-msgid "Create your first workspace"
 msgstr ""
 
 #: ui/pages/launch.slint:16
@@ -605,60 +665,60 @@ msgctxt "Footer"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/launch.slint:36
+#: ui/pages/launch.slint:37
 msgctxt "LaunchPage"
 msgid "{0} of {1} selected"
 msgstr ""
 
-#: ui/pages/launch.slint:39
+#: ui/pages/launch.slint:40
 msgctxt "LaunchPage"
 msgid "Select none"
 msgstr ""
 
-#: ui/pages/launch.slint:39
+#: ui/pages/launch.slint:40
 msgctxt "LaunchPage"
 msgid "Select all"
 msgstr ""
 
-#: ui/pages/launch.slint:50
+#: ui/pages/launch.slint:52
 msgctxt "LaunchPage"
 msgid "This workspace has no items yet"
 msgstr ""
 
-#: ui/pages/launch.slint:52
+#: ui/pages/launch.slint:54
 msgctxt "LaunchPage"
 msgid "Add items"
 msgstr ""
 
-#: ui/pages/launch.slint:88
+#: ui/pages/launch.slint:96
 msgctxt "LaunchPage"
 msgid "Launch {n} item"
 msgid_plural "Launch {n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/launch.slint:100
+#: ui/pages/launch.slint:108
 msgctxt "ReviewPage"
 msgid "Review before opening"
 msgstr ""
 
-#: ui/pages/launch.slint:101
+#: ui/pages/launch.slint:109
 msgctxt "ReviewPage"
 msgid ""
 "Unavailable items are skipped. Select any open items you want to open again."
 msgstr ""
 
-#: ui/pages/launch.slint:115
+#: ui/pages/launch.slint:123
 msgctxt "ReviewPage"
 msgid "Open {0} again"
 msgstr ""
 
-#: ui/pages/launch.slint:129
+#: ui/pages/launch.slint:137
 msgctxt "ReviewPage"
 msgid "Unavailable: {0}"
 msgstr ""
 
-#: ui/pages/launch.slint:138
+#: ui/pages/launch.slint:146
 msgctxt "ReviewPage"
 msgid "Continue opening"
 msgstr ""
@@ -809,194 +869,114 @@ msgctxt "SettingsPage"
 msgid "License"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:67
+#: ui/pages/workspace-dialogs.slint:68
 msgctxt "WorkspaceDialog"
 msgid "Close"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:86
+#: ui/pages/workspace-dialogs.slint:101
 msgctxt "NewWorkspaceDialog"
 msgid "New workspace"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:101
+#: ui/pages/workspace-dialogs.slint:116
 msgctxt "NewWorkspaceDialog"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:103
+#: ui/pages/workspace-dialogs.slint:118
 msgctxt "NewWorkspaceDialog"
 msgid "Workspace name"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:104
+#: ui/pages/workspace-dialogs.slint:119
 msgctxt "NewWorkspaceDialog"
 msgid "New workspace name"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:112
+#: ui/pages/workspace-dialogs.slint:127
 msgctxt "NewWorkspaceDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:117
+#: ui/pages/workspace-dialogs.slint:132
 msgctxt "NewWorkspaceDialog"
 msgid "Create"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:127
+#: ui/pages/workspace-dialogs.slint:142
 msgctxt "AddResourceDialog"
 msgid "Address"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:127
+#: ui/pages/workspace-dialogs.slint:142
 msgctxt "AddResourceDialog"
 msgid "Full path"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:128
+#: ui/pages/workspace-dialogs.slint:143
 msgctxt "AddResourceDialog"
 msgid "Add {0}"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:151
+#: ui/pages/workspace-dialogs.slint:166
 msgctxt "AddResourceDialog"
 msgid "Browse"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:159 ui/pages/workspace-dialogs.slint:161
+#: ui/pages/workspace-dialogs.slint:174 ui/pages/workspace-dialogs.slint:176
 msgctxt "AddResourceDialog"
 msgid "Name (optional)"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:169
+#: ui/pages/workspace-dialogs.slint:184
 msgctxt "AddResourceDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:175
+#: ui/pages/workspace-dialogs.slint:190
 msgctxt "AddResourceDialog"
 msgid "Add"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:184
+#: ui/pages/workspace-dialogs.slint:199
 msgctxt "AddItemMenu"
 msgid "Add item"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:226
-msgctxt "AddItemMenu"
-msgid "Installed apps"
-msgstr ""
-
-#: ui/pages/workspace-dialogs.slint:244
+#: ui/pages/workspace-dialogs.slint:207
 msgctxt "AddItemMenu"
 msgid "Copy from workspace"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:256
+#: ui/pages/workspace-dialogs.slint:208
 msgctxt "AddItemMenu"
 msgid "Add from open items"
 msgstr ""
 
-#: src/app.rs
-msgctxt "Rust"
-msgid "General"
+#: ui/pages/workspace-dialogs.slint:214
+msgctxt "AddItemMenu"
+msgid "Installed apps"
 msgstr ""
 
-#: src/app.rs
-msgctxt "Rust"
-msgid "Select a workspace first."
+#: ui/title-bar.slint:28
+msgctxt "TitleBar"
+msgid "Minimize"
 msgstr ""
 
-#: src/app.rs
-msgctxt "Rust"
-msgid "Enter a name without control characters."
+#: ui/title-bar.slint:33
+msgctxt "TitleBar"
+msgid "Restore window"
 msgstr ""
 
-#: src/app.rs
-msgctxt "Rust"
-msgid "Enter a description of up to 500 characters."
+#: ui/title-bar.slint:33
+msgctxt "TitleBar"
+msgid "Maximize"
 msgstr ""
 
-#: src/app.rs
-msgctxt "Rust"
-msgid "Workspace saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Workspace details saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Workspace deleted."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Resource saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Select a resource type."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Item copied."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Choose an item from another workspace."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "The source item no longer exists."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "This item is already in the workspace."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Item saved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Item no longer exists."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Programs cannot use an alternate handler."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Item moved."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Item position is no longer available."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Resource removed."
-msgstr ""
-
-#: src/app.rs
-msgctxt "Rust"
-msgid "Resource no longer exists."
+#: ui/title-bar.slint:39
+msgctxt "TitleBar"
+msgid "Close"
 msgstr ""
 
 #: src/apps_page.rs
@@ -1006,26 +986,29 @@ msgid_plural "Added {n} apps."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/apps_page.rs
+#: src/opening.rs
 msgctxt "Rust"
-msgid "Could not list installed apps: {0}"
+msgid "Already open"
 msgstr ""
 
-#: src/apps_page.rs
+#: src/launch.rs
 msgctxt "Rust"
-msgid "These apps are already in the workspace."
+msgid "Alternate data streams are unavailable."
 msgstr ""
 
-#: src/capture_flow.rs
+#: src/platform/linux/mod.rs
 msgctxt "Rust"
-msgid "Captured items saved. Skipped {n} duplicate."
-msgid_plural "Captured items saved. Skipped {n} duplicates."
-msgstr[0] ""
-msgstr[1] ""
+msgid "Applications: {0}"
+msgstr ""
 
-#: src/capture_flow.rs
+#: src/platform/macos.rs
 msgctxt "Rust"
-msgid "This item is already staged."
+msgid "Browser tabs: {0}"
+msgstr ""
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Cannot lock workspace store: {0}"
 msgstr ""
 
 #: src/capture_flow.rs
@@ -1035,22 +1018,39 @@ msgstr ""
 
 #: src/capture_flow.rs
 msgctxt "Rust"
-msgid "Unknown captured item type."
+msgid "Captured items saved. Skipped {n} duplicate."
+msgid_plural "Captured items saved. Skipped {n} duplicates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Checking selected items…"
 msgstr ""
 
-#: src/capture_flow.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "No new items to save. Choose more items or allow duplicates."
+msgid "Choose an item from another workspace."
 msgstr ""
 
-#: src/capture_flow.rs
+#: src/opening.rs
 msgctxt "Rust"
-msgid "Looking for open items…"
+msgid "Could not check selected items: {0}"
 msgstr ""
 
-#: src/capture_flow.rs
+#: src/apps_page.rs
 msgctxt "Rust"
-msgid "Could not start capture: {0}"
+msgid "Could not list installed apps: {0}"
+msgstr ""
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Could not load workspaces: {0}"
+msgstr ""
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the data folder: {0}"
 msgstr ""
 
 #: src/capture_flow.rs
@@ -1058,9 +1058,144 @@ msgctxt "Rust"
 msgid "Could not open the file picker: {0}"
 msgstr ""
 
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the page: {0}"
+msgstr ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not open the selected items."
+msgstr ""
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not save settings: {0}"
+msgstr ""
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Could not start capture: {0}"
+msgstr ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not start opening resources: {0}"
+msgstr ""
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "Could not start the file picker: {0}"
+msgstr ""
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Duplicate workspace item ID"
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a description of up to 500 characters."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link with an unambiguous host."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full filesystem path."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a name without control characters."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a target without surrounding whitespace or control characters."
+msgstr ""
+
+#: src/platform/windows/mod.rs
+msgctxt "Rust"
+msgid "Explorer folders: {0}"
+msgstr ""
+
+#: src/platform/macos.rs
+msgctxt "Rust"
+msgid "Finder folders: {0}"
+msgstr ""
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid catalog item"
+msgstr ""
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid or duplicate workspace"
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item copied."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item moved."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item no longer exists."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item position is no longer available."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item saved."
+msgstr ""
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Local app data is unavailable."
+msgstr ""
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Looking for open items…"
+msgstr ""
+
 #: src/i18n.rs
 msgctxt "Rust"
 msgid "Never opened"
+msgstr ""
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "No open requests were sent."
+msgstr ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Open request sent"
 msgstr ""
 
 #: src/i18n.rs
@@ -1078,29 +1213,24 @@ msgctxt "Rust"
 msgid "Opened {0}"
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Enter a target without surrounding whitespace or control characters."
+msgid "Programs cannot use an alternate handler."
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Enter a full HTTP or HTTPS link."
+msgid "Resource no longer exists."
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Enter a full HTTP or HTTPS link with an unambiguous host."
+msgid "Resource removed."
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Enter a full filesystem path."
-msgstr ""
-
-#: src/launch.rs
-msgctxt "Rust"
-msgid "Alternate data streams are unavailable."
+msgid "Resource saved."
 msgstr ""
 
 #: src/launch.rs
@@ -1108,64 +1238,14 @@ msgctxt "Rust"
 msgid "Select a Windows .exe program."
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "This target can run code through its default handler."
+msgid "Select a resource type."
 msgstr ""
 
-#: src/launch.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "The path crosses a filesystem link or reparse point."
-msgstr ""
-
-#: src/launch.rs
-msgctxt "Rust"
-msgid "The saved target is a different resource type."
-msgstr ""
-
-#: src/launch.rs
-msgctxt "Rust"
-msgid "The saved launch preference does not match this resource."
-msgstr ""
-
-#: src/launch.rs
-msgctxt "Rust"
-msgid "The saved handler is an interpreter."
-msgstr ""
-
-#: src/main.rs
-msgctxt "Rust"
-msgid "Windows local app data is unavailable."
-msgstr ""
-
-#: src/main.rs
-msgctxt "Rust"
-msgid "The macOS home directory is unavailable."
-msgstr ""
-
-#: src/main.rs
-msgctxt "Rust"
-msgid "Local app data is unavailable."
-msgstr ""
-
-#: src/main.rs
-msgctxt "Rust"
-msgid "Could not load workspaces: {0}"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "{0} Could not save the launch time: {1}"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "These items are already open."
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "Could not open the selected items."
+msgid "Select a workspace first."
 msgstr ""
 
 #: src/opening.rs
@@ -1175,32 +1255,7 @@ msgstr ""
 
 #: src/opening.rs
 msgctxt "Rust"
-msgid "Checking selected items…"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "Already open"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "Could not check selected items: {0}"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "No open requests were sent."
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
 msgid "Sending open requests…"
-msgstr ""
-
-#: src/opening.rs
-msgctxt "Rust"
-msgid "Open request sent"
 msgstr ""
 
 #: src/opening.rs
@@ -1208,49 +1263,9 @@ msgctxt "Rust"
 msgid "Sent {0} of {1} open requests."
 msgstr ""
 
-#: src/opening.rs
+#: src/settings_page.rs
 msgctxt "Rust"
-msgid "Could not start opening resources: {0}"
-msgstr ""
-
-#: src/platform/linux/mod.rs
-msgctxt "Rust"
-msgid "Applications: {0}"
-msgstr ""
-
-#: src/platform/linux/mod.rs
-msgctxt "Rust"
-msgid "The selected path is not valid Unicode."
-msgstr ""
-
-#: src/platform/linux/mod.rs
-msgctxt "Rust"
-msgid "Could not start the file picker: {0}"
-msgstr ""
-
-#: src/platform/linux/mod.rs
-msgctxt "Rust"
-msgid "The X11 window manager does not expose its application list."
-msgstr ""
-
-#: src/platform/linux/mod.rs
-msgctxt "Rust"
-msgid "The X11 application list is unavailable."
-msgstr ""
-
-#: src/platform/macos.rs
-msgctxt "Rust"
-msgid "Finder folders: {0}"
-msgstr ""
-
-#: src/platform/macos.rs
-msgctxt "Rust"
-msgid "Browser tabs: {0}"
-msgstr ""
-
-#: src/platform/windows/mod.rs
-msgctxt "Rust"
-msgid "Explorer folders: {0}"
+msgid "Settings saved."
 msgstr ""
 
 #: src/platform/windows/mod.rs
@@ -1258,9 +1273,9 @@ msgctxt "Rust"
 msgid "Some browser tabs could not be read consistently."
 msgstr ""
 
-#: src/settings.rs
+#: src/store.rs
 msgctxt "Rust"
-msgid "The settings path has no folder."
+msgid "Store path has no parent"
 msgstr ""
 
 #: src/settings_page.rs
@@ -1268,24 +1283,79 @@ msgctxt "Rust"
 msgid "System default"
 msgstr ""
 
-#: src/settings_page.rs
+#: src/platform/linux/mod.rs
 msgctxt "Rust"
-msgid "Could not save settings: {0}"
+msgid "The X11 application list is unavailable."
 msgstr ""
 
-#: src/settings_page.rs
+#: src/platform/linux/mod.rs
 msgctxt "Rust"
-msgid "Settings saved."
+msgid "The X11 window manager does not expose its application list."
 msgstr ""
 
-#: src/settings_page.rs
+#: src/main.rs
 msgctxt "Rust"
-msgid "Could not open the page: {0}"
+msgid "The macOS home directory is unavailable."
 msgstr ""
 
-#: src/settings_page.rs
+#: src/launch.rs
 msgctxt "Rust"
-msgid "Could not open the data folder: {0}"
+msgid "The path crosses a filesystem link or reparse point."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved handler is an interpreter."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved launch preference does not match this resource."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved target is a different resource type."
+msgstr ""
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The selected path is not valid Unicode."
+msgstr ""
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The settings path has no folder."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "The source item no longer exists."
+msgstr ""
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "These apps are already in the workspace."
+msgstr ""
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "These items are already open."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "This item is already in the workspace."
+msgstr ""
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "This target can run code through its default handler."
+msgstr ""
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Unknown captured item type."
 msgstr ""
 
 #: src/store.rs
@@ -1293,14 +1363,19 @@ msgctxt "Rust"
 msgid "Unsupported store schema {0}"
 msgstr ""
 
-#: src/store.rs
+#: src/main.rs
 msgctxt "Rust"
-msgid "Invalid catalog item"
+msgid "Windows local app data is unavailable."
 msgstr ""
 
-#: src/store.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Invalid or duplicate workspace"
+msgid "Workspace deleted."
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace details saved."
 msgstr ""
 
 #: src/store.rs
@@ -1308,52 +1383,12 @@ msgctxt "Rust"
 msgid "Workspace references a missing item"
 msgstr ""
 
-#: src/store.rs
+#: src/app.rs
 msgctxt "Rust"
-msgid "Duplicate workspace item ID"
+msgid "Workspace saved."
 msgstr ""
 
-#: src/store.rs
+#: src/opening.rs
 msgctxt "Rust"
-msgid "Store path has no parent"
-msgstr ""
-
-#: src/store.rs
-msgctxt "Rust"
-msgid "Cannot lock workspace store: {0}"
-msgstr ""
-
-#: ui/title-bar.slint
-msgctxt "TitleBar"
-msgid "Minimize"
-msgstr ""
-
-#: ui/title-bar.slint
-msgctxt "TitleBar"
-msgid "Restore window"
-msgstr ""
-
-#: ui/title-bar.slint
-msgctxt "TitleBar"
-msgid "Maximize"
-msgstr ""
-
-#: ui/title-bar.slint
-msgctxt "TitleBar"
-msgid "Close"
-msgstr ""
-
-#: ui/main.slint:172
-msgctxt "AlreadyOpenDialog"
-msgid "Fast Workflows"
-msgstr ""
-
-#: ui/main.slint:183
-msgctxt "AlreadyOpenDialog"
-msgid "Fast Workflows is already open."
-msgstr ""
-
-#: ui/main.slint:190
-msgctxt "AlreadyOpenDialog"
-msgid "Close"
+msgid "{0} Could not save the launch time: {1}"
 msgstr ""

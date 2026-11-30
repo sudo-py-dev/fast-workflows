@@ -13,6 +13,11 @@ component ResourceItem inherits VerticalLayout {
     in property <bool> editing;
     callback toggle-editor();
     property <string> handler-text: root.data.handler;
+    changed editing => {
+        if root.editing {
+            root.handler-text = root.data.handler;
+        }
+    }
     padding-bottom: root.editing ? Theme.space-2 : 0;
 
     function close-editor() {
@@ -64,7 +69,6 @@ component ResourceItem inherits VerticalLayout {
                 restore-focus => { item-actions.focus(); }
                 selected(index) => {
                     if index == 0 {
-                        root.handler-text = root.data.handler;
                         root.toggle-editor();
                     } else {
                         App.move-resource(root.index, root.index + (index == 1 ? -1 : 1));
@@ -79,6 +83,7 @@ component ResourceItem inherits VerticalLayout {
             interval: 1ms;
             triggered => {
                 self.stop();
+                item-name.ensure-visible(ScrollBehavior.instant);
                 item-name.focus();
             }
         }
@@ -193,14 +198,32 @@ export component DetailsPage inherits VerticalLayout {
             title: @tr("No items yet");
             body: @tr("Use Add item to save an app, folder, file, or link.");
         }
-        if App.resources.length > 0: ListView {
+        if App.resources.length > 0: resources-panel := Rectangle {
             vertical-stretch: 1;
-            for resource[index] in App.resources: ResourceItem {
-                data: resource;
-                index: index;
-                editing: index == App.editing-item;
-                toggle-editor => { App.editing-item = self.editing ? -1 : index; }
-                last: index == App.resources.length - 1;
+            property <int> edit-index: App.editing-item;
+            changed edit-index => {
+                if resources-panel.edit-index >= 0 {
+                    reveal-editor.restart();
+                }
+            }
+            reveal-editor := Timer {
+                interval: 1ms;
+                running: resources-panel.edit-index >= 0;
+                triggered => {
+                    self.stop();
+                    if resources-panel.edit-index >= 0 {
+                        resource-list.ensure-row-visible(resources-panel.edit-index, ScrollBehavior.instant);
+                    }
+                }
+            }
+            resource-list := ListView {
+                for resource[index] in App.resources: ResourceItem {
+                    data: resource;
+                    index: index;
+                    editing: index == App.editing-item;
+                    toggle-editor => { App.editing-item = self.editing ? -1 : index; }
+                    last: index == App.resources.length - 1;
+                }
             }
         }
     }

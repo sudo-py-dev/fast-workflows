@@ -1580,3 +1580,47 @@ msgstr "Fast Workflows כבר פתוח."
 msgctxt "AlreadyOpenDialog"
 msgid "Close"
 msgstr "סגירה"
+
+msgctxt "LaunchResultEdit"
+msgid "Edit"
+msgstr "עריכה"
+
+msgctxt "LaunchResultEdit"
+msgid "Edit {0}"
+msgstr "עריכת {0}"
+
+msgctxt "StagedItem"
+msgid "Already saved · Skipped"
+msgstr "כבר נשמר · ידולג"
+
+msgctxt "StagedItem"
+msgid "Already saved"
+msgstr "כבר נשמר"
+
+msgctxt "FoundCard"
+msgid "Added"
+msgstr "נוסף"
+
+msgctxt "FoundCard"
+msgid "{0} added"
+msgstr "הפריט {0} נוסף"
+
+msgctxt "SaveCard"
+msgid "Existing workspace"
+msgstr "סביבה קיימת"
+
+msgctxt "SaveCard"
+msgid "New workspace"
+msgstr "סביבה חדשה"
+
+msgctxt "SaveCard"
+msgid "Destination type"
+msgstr "סוג יעד השמירה"
+
+msgctxt "SaveCard"
+msgid "Enter a workspace name to save."
+msgstr "יש להזין שם לסביבה כדי לשמור."
+
+msgctxt "SaveCard"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr "אין פריטים חדשים לשמירה. אפשר לבחור עוד פריטים או לאפשר כפילויות."

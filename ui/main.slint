@@ -2,7 +2,7 @@ import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.s
 import { Theme } from "theme.slint";
 import { TitleBar } from "title-bar.slint";
 import { App, AboutLink, Page } from "state.slint";
-import { Action, ConfirmDialog, Icons, StatusBar, TooltipLayer } from "components.slint";
+import { Action, ConfirmDialog, Icons, StatusBar, Tooltip, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
 import { DetailsPage, WorkspaceSettingsDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
@@ -160,6 +160,9 @@ export component MainWindow inherits Window {
             }
         }
     }
+
+    changed active-page => { Tooltip.text = ""; }
+    property <Page> active-page: App.page;
 
     // Above every page, so tooltips are never clipped by lists or cards.
     if !root.workspace-dialog-open: TooltipLayer {

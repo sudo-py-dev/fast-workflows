@@ -23,6 +23,7 @@ export struct AppRow {
 }
 
 export struct LaunchResultRow {
+    member-index: int,
     ok: bool,
     name: string,
     target: string,
@@ -41,6 +42,8 @@ export struct OpenProgramRow {
 }
 
 export struct CaptureRow {
+    staged: bool,
+    duplicate: bool,
     description: string,
     kind-index: int,
     icon: image,
