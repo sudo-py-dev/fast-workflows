@@ -1,10 +1,21 @@
-<img src="ui/assets/fast-workflows.svg" width="96" alt="Fast Workflows app icon">
+<div align="center">
+  <img src="ui/assets/fast-workflows.svg" width="96" alt="Fast Workflows app icon">
+  <h1>Fast Workflows</h1>
+  <p><strong>Open everything for a task with one click.</strong></p>
+  <p>Save the apps, files, folders, and websites you use together, then reopen them from one desktop workspace.<br>Free, open source, for Windows, macOS and Linux, in English and Hebrew.</p>
 
-# Fast Workflows
+[**Download**](#install) · [Create a workspace](#create-and-launch-a-workspace) · [Capture what's open](#capture-whats-open) · [Build from source](#build-from-source)
 
-Save the apps, files, folders, and websites you use together, then reopen them from one desktop workspace. Keep a workspace for a client project, a morning routine, or a recurring meeting so everything is ready the next time you need it.
+[![Latest release](https://img.shields.io/github/v/release/sudo-py-dev/fast-workflows?color=3584e4)](https://github.com/sudo-py-dev/fast-workflows/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/sudo-py-dev/fast-workflows/total?color=26a269)](https://github.com/sudo-py-dev/fast-workflows/releases)
+[![Desktop checks](https://github.com/sudo-py-dev/fast-workflows/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sudo-py-dev/fast-workflows/actions/workflows/build.yml)
+[![CodeQL](https://github.com/sudo-py-dev/fast-workflows/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/sudo-py-dev/fast-workflows/actions/workflows/codeql.yml)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-5e5c64)](#install)
+[![License: MIT](https://img.shields.io/badge/license-MIT-9141ac)](LICENSE)
 
 [Download Fast Workflows](https://github.com/sudo-py-dev/fast-workflows/releases/latest)
+
+</div>
 
 ![Fast Workflows demo showing several saved items opening from one workspace](docs/media/fast-workflows-launch.gif)
 
@@ -79,6 +90,10 @@ cargo run --locked
 cargo test --locked
 cargo build --locked --release
 ```
+
+## Development and security
+
+Every pull request and push to `main` runs the [Desktop checks](.github/workflows/build.yml) on Windows, macOS and Linux (formatting, tests and Clippy) and the [translation coverage check](.github/workflows/localization.yml). [CodeQL](.github/workflows/codeql.yml) scans the Rust code and the workflows weekly and on every pull request, and [Dependabot](.github/dependabot.yml) proposes weekly updates for Cargo dependencies and GitHub Actions.
 
 ## Support and license
 
