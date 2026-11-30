@@ -15,11 +15,9 @@ export global App {
     in-out property <[PickerRow]> picker-rows;
     in-out property <[CaptureRow]> capture-rows;
     in-out property <[CaptureRow]> staged-capture;
-    in-out property <[string]> custom-categories;
     in-out property <[OpenProgramRow]> open-programs;
     in-out property <[LaunchResultRow]> launch-results;
     in-out property <string> workspace-name;
-    in-out property <string> category;
     in-out property <string> description;
     in-out property <string> status;
     // 0 information, 1 success (dismissed after a few seconds), 2 error.
@@ -38,7 +36,6 @@ export global App {
 
     // Navigation. Rust opens the launch and review panels and the delete confirmation.
     in-out property <bool> details;
-    in-out property <bool> categories;
     in-out property <bool> creating-workspace;
     in-out property <bool> workspace-settings;
     in-out property <int> adding-kind: -1;
@@ -74,19 +71,16 @@ export global App {
 
     // Drafts that survive switching between sub-pages.
     in-out property <string> draft-name;
-    in-out property <string> draft-category;
     in-out property <string> draft-description;
     in-out property <string> draft-target;
     out property <bool> details-dirty: draft-name != workspace-name
-        || draft-description != description
-        || draft-category != category;
+        || draft-description != description;
     // Set when Back would discard unsaved workspace details.
     in-out property <bool> confirm-discard;
 
     callback select-workspace(int);
     callback create-workspace(string) -> bool;
-    callback save-details(string, string, string) -> bool;
-    callback manage-category(string, string, bool) -> bool;
+    callback save-details(string, string) -> bool;
     callback delete-workspace() -> bool;
     callback add-resource(int, string, string) -> bool;
     callback remove-resource(int);
@@ -121,7 +115,6 @@ export global App {
 
     public function reset-details() {
         draft-name = workspace-name;
-        draft-category = category;
         draft-description = description;
     }
 
@@ -171,8 +164,6 @@ export global App {
             } else {
                 discard-capture();
             }
-        } else if categories {
-            categories = false;
         } else if picker {
             picker = false;
         } else if apps {

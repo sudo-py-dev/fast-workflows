@@ -100,19 +100,10 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
         app.get_resources().row_data(1).unwrap().description,
         "Local notes"
     );
-    assert!(app.invoke_manage_category("".into(), "Work".into(), false));
-    assert!(!app.invoke_manage_category("".into(), "work".into(), false));
-    assert!(app.invoke_save_details("Renamed".into(), "Notes".into(), "Work".into()));
-    assert!(app.invoke_manage_category("Work".into(), "Projects".into(), false));
-    assert_eq!(app.get_category(), "Projects");
-    assert!(app.invoke_manage_category("Projects".into(), "".into(), true));
-    assert_eq!(app.get_category(), "");
-    assert!(app.invoke_manage_category("".into(), "Work".into(), false));
-    assert!(app.invoke_save_details("Renamed".into(), "Notes".into(), "Work".into()));
+    assert!(app.invoke_save_details("Renamed".into(), "Notes".into()));
     app.invoke_launch_finished("Sent 1 open request.".into(), "2026-11-28T15:00:00Z".into());
     let card = app.get_workspaces().row_data(0).unwrap();
     assert_eq!(card.name, "Renamed");
-    assert_eq!(card.category, "Work");
     assert!(
         card.last_opened.starts_with("Opened "),
         "{}",
@@ -417,21 +408,12 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
     assert!(app.get_workspace_settings());
-    click("General");
-    assert!(app.get_categories());
-    type_text("Projects");
-    press(Key::Return.into());
-    assert_eq!(app.get_custom_categories().row_data(0).unwrap(), "Projects");
-    click("Choose");
-    assert!(!app.get_categories());
     click("Save");
-    assert_eq!(app.get_category(), "Projects");
     assert!(!app.get_workspace_settings());
 
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let workspace = &saved.workspaces[0];
-    assert_eq!(workspace.category.as_deref(), Some("Projects"));
     assert_eq!(
         saved.items[&workspace.items[0].item_id].target,
         "https://example.org"
