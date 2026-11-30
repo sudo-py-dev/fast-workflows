@@ -42,9 +42,11 @@ Use **Capture** on Home when you’ve already opened the items you want to save.
 
 | Platform | What Capture can find |
 | --- | --- |
-| Windows | Running apps, File Explorer folders, and the active tab in supported browser windows. **Scan all browser tabs** temporarily switches tabs to read their addresses. |
-| macOS | Running apps, Finder folders, and tabs in supported browsers. macOS may ask for Automation permission to read Finder windows and browser tabs. |
-| Linux | Running desktop apps and Firefox tabs from active profiles with a saved session snapshot. Recently opened or changed tabs can take a moment to appear. |
+| Windows | Running apps, File Explorer folders, and the active tab in supported Chromium browser windows. **Scan all browser tabs** also reads background tabs and may briefly switch tabs. |
+| macOS | Running apps, Finder folders, and tabs in Safari and supported Chromium browsers. macOS may ask for Automation permission to read Finder windows and browser tabs. |
+| Linux | Running desktop apps and tabs from saved Firefox and Chromium sessions in running browsers. |
+
+Chromium capture supports Chrome, Chromium, Edge, Brave, and Vivaldi. Fast Workflows can read unencrypted Chromium session snapshots, so newly opened or changed tabs can take a moment to appear. Windows and macOS can also read tabs through their native integrations.
 
 The installed-apps picker has its own **Capture selection** button. It adds every app shown by the current search, skipping apps already in the workspace. To choose individual apps, check their rows and use **Add**.
 

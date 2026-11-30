@@ -1,23 +1,15 @@
-//! Firefox periodically writes open windows and tabs to a recovery snapshot.
+//! Firefox recovery snapshots from registered profiles.
 
-use super::Found;
-use crate::launch::validate_target;
-use crate::store::Kind;
+use super::{Found, MAX_SNAPSHOT_BYTES, link, linux_config, read_snapshot_bytes};
 use rustix::process::{Flock, FlockOffsetType, FlockType, fcntl_getlk};
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::fs::{self, File};
-use std::io::{self, Read};
+use std::io;
 use std::path::{Path, PathBuf};
 
-const MAX_SNAPSHOT_BYTES: usize = 64 * 1024 * 1024;
-
 pub(super) fn capture() -> (Vec<Found>, bool) {
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    let config = std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .filter(|path| path.is_absolute())
-        .or_else(|| home.as_ref().map(|home| home.join(".config")));
+    let (home, config) = linux_config();
     let mut roots = Vec::new();
     if let Some(config) = config {
         roots.push(config.join("mozilla/firefox"));
@@ -132,19 +124,13 @@ struct Entry {
 }
 
 fn read_snapshot(path: &Path) -> io::Result<Vec<Found>> {
-    let mut snapshot = Vec::new();
-    File::open(path)?
-        .take((MAX_SNAPSHOT_BYTES + 1) as u64)
-        .read_to_end(&mut snapshot)?;
+    let snapshot = read_snapshot_bytes(path)?;
     let invalid = || {
         io::Error::new(
             io::ErrorKind::InvalidData,
             "Invalid Firefox session snapshot",
         )
     };
-    if snapshot.len() > MAX_SNAPSHOT_BYTES {
-        return Err(invalid());
-    }
     let bytes = snapshot.strip_prefix(b"mozLz40\0").ok_or_else(invalid)?;
     let size = bytes.first_chunk::<4>().ok_or_else(invalid)?;
     let size = u32::from_le_bytes(*size) as usize;
@@ -169,21 +155,7 @@ fn read_snapshot(path: &Path) -> io::Result<Vec<Found>> {
                 return None;
             }
             let entry = tab.entries.swap_remove(index);
-            validate_target(Kind::Link, &entry.url).ok()?;
-            let name = entry
-                .title
-                .and_then(|title| crate::app::name(&title).ok())
-                .or_else(|| {
-                    url::Url::parse(&entry.url)
-                        .ok()?
-                        .host_str()
-                        .map(str::to_owned)
-                })?;
-            Some(Found {
-                kind: Kind::Link,
-                name,
-                target: entry.url,
-            })
+            link(entry.url, entry.title.as_deref())
         })
         .collect())
 }

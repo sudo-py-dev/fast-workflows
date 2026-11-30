@@ -1,7 +1,9 @@
-use super::programs::image_path;
-use crate::launch::validate_target;
-use crate::store::Kind;
-use std::collections::{HashMap, HashSet};
+//! Live Chromium tabs through Windows UI Automation.
+
+use super::chromium::ChromiumBrowser;
+use super::{Found, link};
+use crate::platform::windows::programs::image_path;
+use std::collections::HashMap;
 use std::path::Path;
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::HWND;
@@ -48,11 +50,8 @@ fn browser_process(pid: u32) -> bool {
         Path::new(&path)
             .file_stem()
             .and_then(|name| name.to_str())
-            .is_some_and(|name| {
-                ["chrome", "msedge", "brave"]
-                    .iter()
-                    .any(|browser| name.eq_ignore_ascii_case(browser))
-            })
+            .and_then(ChromiumBrowser::from_executable)
+            .is_some()
     })
 }
 
@@ -209,12 +208,12 @@ fn read_window(
     }
 }
 
-pub struct BrowserScan {
-    pub links: Vec<(String, String)>,
-    pub incomplete: bool,
+pub(super) struct BrowserScan {
+    pub(super) links: Vec<Found>,
+    pub(super) incomplete: bool,
 }
 
-pub fn scan(all_tabs: bool, infer_scheme: bool) -> Result<BrowserScan> {
+pub(super) fn scan(all_tabs: bool, infer_scheme: bool) -> Result<BrowserScan> {
     // UI Automation is isolated on a worker thread with an MTA apartment.
     unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok()? };
     let _apartment = Apartment;
@@ -236,7 +235,6 @@ pub fn scan(all_tabs: bool, infer_scheme: bool) -> Result<BrowserScan> {
             incomplete |= read_window(&automation, window, all_tabs, &mut addresses) != Ok(true);
         }
     }
-    let mut seen = HashSet::new();
     let links = addresses
         .into_iter()
         .filter_map(|address| {
@@ -245,13 +243,8 @@ pub fn scan(all_tabs: bool, infer_scheme: bool) -> Result<BrowserScan> {
             } else {
                 address
             };
-            validate_target(Kind::Link, &address).ok()?;
-            let parsed = url::Url::parse(&address).ok()?;
-            let host = parsed.host_str()?;
-            if (infer_scheme && !host.contains('.')) || !seen.insert(address.clone()) {
-                return None;
-            }
-            Some((host.to_owned(), address))
+            let row = link(address, None)?;
+            (!infer_scheme || row.name.contains('.')).then_some(row)
         })
         .collect();
     Ok(BrowserScan { links, incomplete })
