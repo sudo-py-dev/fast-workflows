@@ -73,16 +73,10 @@ pub struct Workspace {
     pub id: String,
     pub name: String,
     pub description: Option<String>,
-    // Categories were removed. Keep accepting the old field so existing
-    // stores still load; it is never written back.
-    #[serde(rename = "category", default, skip_serializing)]
-    pub _category: Option<String>,
     pub created_at: Option<String>,
     pub last_opened_at: Option<String>,
     pub color: Option<String>,
     pub image_path: Option<String>,
-    #[serde(rename = "effectiveCategory", default, skip_serializing)]
-    pub _effective_category: Option<String>,
     #[serde(default)]
     pub items: Vec<Member>,
 }
@@ -95,9 +89,6 @@ pub struct Store {
     pub items: BTreeMap<String, Item>,
     #[serde(default)]
     pub workspaces: Vec<Workspace>,
-    // Same compatibility shim for the old store-level category list.
-    #[serde(rename = "customCategories", default, skip_serializing)]
-    _custom_categories: Vec<String>,
 }
 
 fn unique_items<'de, D: serde::Deserializer<'de>>(
@@ -134,7 +125,6 @@ impl Default for Store {
             schema_version: 4,
             items: BTreeMap::new(),
             workspaces: Vec::new(),
-            _custom_categories: Vec::new(),
         }
     }
 }
@@ -318,7 +308,7 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let original = directory.path().join("legacy.json");
         let preview = directory.path().join("preview/store.json");
-        let bytes = br##"{"schemaVersion":2,"items":{"a":{"id":"a","type":"link","name":"Site","target":"https://example.com","description":"Shared"}},"workspaces":[{"id":"w","name":"Work","color":"#012345","effectiveCategory":"General","items":[{"itemId":"a"}]}]}"##;
+        let bytes = br##"{"schemaVersion":2,"items":{"a":{"id":"a","type":"link","name":"Site","target":"https://example.com","description":"Shared"}},"workspaces":[{"id":"w","name":"Work","color":"#012345","items":[{"itemId":"a"}]}]}"##;
         fs::write(&original, bytes).unwrap();
         let (repository, store) = Repository::open(preview.clone(), Some(&original)).unwrap();
         let member = &store.workspaces[0].items[0];
