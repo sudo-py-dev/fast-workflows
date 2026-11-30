@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-30 19:26+0000\n"
+"POT-Creation-Date: 2026-11-30 19:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -434,134 +434,139 @@ msgctxt "ResourceItem"
 msgid "Move {0} down"
 msgstr ""
 
-#: ui/pages/details.slint:95
+#: ui/pages/details.slint:81
+msgctxt "ResourceItem"
+msgid "Remove {0} from workspace"
+msgstr ""
+
+#: ui/pages/details.slint:102
 msgctxt "ResourceItem"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:98
+#: ui/pages/details.slint:105
 msgctxt "ResourceItem"
 msgid "Item name"
 msgstr ""
 
-#: ui/pages/details.slint:103
+#: ui/pages/details.slint:110
 msgctxt "ResourceItem"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:106
+#: ui/pages/details.slint:113
 msgctxt "ResourceItem"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/details.slint:107
+#: ui/pages/details.slint:114
 msgctxt "ResourceItem"
 msgid "Item description"
 msgstr ""
 
-#: ui/pages/details.slint:112
+#: ui/pages/details.slint:119
 msgctxt "ResourceItem"
 msgid "Open with"
 msgstr ""
 
-#: ui/pages/details.slint:116
+#: ui/pages/details.slint:123
 msgctxt "ResourceItem"
 msgid "Default program"
 msgstr ""
 
-#: ui/pages/details.slint:117
+#: ui/pages/details.slint:124
 msgctxt "ResourceItem"
 msgid "Browser or program to open this item with"
 msgstr ""
 
-#: ui/pages/details.slint:125
+#: ui/pages/details.slint:132
 msgctxt "ResourceItem"
 msgid "Remove from workspace"
 msgstr ""
 
-#: ui/pages/details.slint:136
+#: ui/pages/details.slint:143
 msgctxt "ResourceItem"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/details.slint:141
+#: ui/pages/details.slint:148
 msgctxt "ResourceItem"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/details.slint:159
+#: ui/pages/details.slint:166
 msgctxt "DetailsPage"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ui/pages/details.slint:161
+#: ui/pages/details.slint:168
 msgctxt "DetailsPage"
 msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:167
+#: ui/pages/details.slint:174
 msgctxt "DetailsPage"
 msgid "Launch…"
 msgstr ""
 
-#: ui/pages/details.slint:190
+#: ui/pages/details.slint:197
 msgctxt "DetailsPage"
 msgid "Items"
 msgstr ""
 
-#: ui/pages/details.slint:198
+#: ui/pages/details.slint:205
 msgctxt "DetailsPage"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/details.slint:199
+#: ui/pages/details.slint:206
 msgctxt "DetailsPage"
 msgid "Use Add item to save an app, folder, file, or link."
 msgstr ""
 
-#: ui/pages/details.slint:233
+#: ui/pages/details.slint:240
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace settings"
 msgstr ""
 
-#: ui/pages/details.slint:251
+#: ui/pages/details.slint:258
 msgctxt "WorkspaceSettingsDialog"
 msgid "Name"
 msgstr ""
 
-#: ui/pages/details.slint:254
+#: ui/pages/details.slint:261
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace name"
 msgstr ""
 
-#: ui/pages/details.slint:258
+#: ui/pages/details.slint:265
 msgctxt "WorkspaceSettingsDialog"
 msgid "Description"
 msgstr ""
 
-#: ui/pages/details.slint:261
+#: ui/pages/details.slint:268
 msgctxt "WorkspaceSettingsDialog"
 msgid "Optional"
 msgstr ""
 
-#: ui/pages/details.slint:262
+#: ui/pages/details.slint:269
 msgctxt "WorkspaceSettingsDialog"
 msgid "Workspace description"
 msgstr ""
 
-#: ui/pages/details.slint:269
+#: ui/pages/details.slint:276
 msgctxt "WorkspaceSettingsDialog"
 msgid "Delete workspace"
 msgstr ""
 
-#: ui/pages/details.slint:281
+#: ui/pages/details.slint:288
 msgctxt "WorkspaceSettingsDialog"
 msgid "Cancel"
 msgstr ""
 
-#: ui/pages/details.slint:286
+#: ui/pages/details.slint:293
 msgctxt "WorkspaceSettingsDialog"
 msgid "Save"
 msgstr ""

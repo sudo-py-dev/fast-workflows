@@ -540,6 +540,12 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Save 1 item");
     assert_eq!(app.get_page(), Page::Home);
     assert_eq!(app.get_workspace_name(), "From Capture");
+    app.invoke_open_details(app.get_selected());
+    click("Remove Fresh link from workspace");
+    assert_eq!(app.get_resources().row_count(), 0);
+    let saved: crate::store::Store =
+        serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    assert!(saved.workspaces.last().unwrap().items.is_empty());
     app.invoke_open_details(0);
 
     // A failed write keeps the workspace and leaves its confirmation open.

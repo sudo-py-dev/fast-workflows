@@ -1624,3 +1624,7 @@ msgstr "יש להזין שם לסביבה כדי לשמור."
 msgctxt "SaveCard"
 msgid "No new items to save. Choose more items or allow duplicates."
 msgstr "אין פריטים חדשים לשמירה. אפשר לבחור עוד פריטים או לאפשר כפילויות."
+
+msgctxt "ResourceItem"
+msgid "Remove {0} from workspace"
+msgstr "הסרת {0} מהסביבה"
