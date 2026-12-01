@@ -136,6 +136,8 @@ export component Action inherits Rectangle {
     in property <bool> enabled: true;
     callback clicked();
     in property <bool> highlighted;
+    // Moves keyboard focus here once, when the button first appears.
+    in property <bool> autofocus;
     out property <bool> keyboard-focus: focus.ring;
     property <bool> filled: root.primary || (root.danger && !root.quiet);
     // A disabled filled button turns neutral, rather than a washed-out color that looks broken.
@@ -166,6 +168,15 @@ export component Action inherits Rectangle {
         : root.highlighted ? Theme.selected : root.quiet ? transparent : Theme.surface;
     opacity: root.enabled || root.inactive ? 1 : 0.45;
     animate background { duration: Theme.motion-fast; }
+
+    Timer {
+        interval: 1ms;
+        running: root.autofocus;
+        triggered => {
+            self.stop();
+            root.focus();
+        }
+    }
 
     focus := KeyFocus {
         enabled: root.enabled;
@@ -752,52 +763,62 @@ export component PageHeader inherits Row {
 }
 
 // Explains what will appear in an empty region and offers the action that fills it.
-export component EmptyState inherits VerticalLayout {
+export component EmptyState inherits HorizontalLayout {
     in property <string> title;
     in property <string> body;
     in property <image> icon: Icons.layers;
     alignment: center;
-    spacing: Theme.space-3;
     padding: Theme.space-5;
 
-    HorizontalLayout {
-        alignment: center;
-        Rectangle {
-            width: 56px;
-            height: 56px;
-            border-radius: 28px;
-            background: Theme.tint;
-            Glyph {
-                size: 26px;
-                source: root.icon;
-                colorize: Theme.accent;
+    // Content stays in a centered column of at most 400px and fades in, so swapping a list
+    // for this message (or back) does not flash.
+    Rectangle {
+        preferred-width: 400px;
+        max-width: 400px;
+        opacity: 0;
+        init => { self.opacity = 1; }
+        animate opacity { duration: Theme.motion-fast; }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: Theme.space-3;
+
+            HorizontalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 56px;
+                    height: 56px;
+                    border-radius: 28px;
+                    background: Theme.tint;
+                    Glyph {
+                        size: 26px;
+                        source: root.icon;
+                        colorize: Theme.accent;
+                    }
+                }
+            }
+            Text {
+                text: root.title;
+                color: Theme.text;
+                font-size: Theme.font-heading;
+                font-weight: 650;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+            if root.body != "": Text {
+                text: root.body;
+                color: Theme.muted;
+                font-size: Theme.font-body;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+            Row {
+                alignment: center;
+                spacing: Theme.space-2;
+                padding-top: Theme.space-2;
+                @children
             }
         }
-    }
-    Text {
-        text: root.title;
-        color: Theme.text;
-        font-size: Theme.font-heading;
-        font-weight: 650;
-        horizontal-alignment: center;
-        wrap: word-wrap;
-    }
-    if root.body != "": HorizontalLayout {
-        alignment: center;
-        Text {
-            text: root.body;
-            max-width: 440px;
-            color: Theme.muted;
-            font-size: Theme.font-body;
-            horizontal-alignment: center;
-            wrap: word-wrap;
-        }
-    }
-    Row {
-        alignment: center;
-        spacing: Theme.space-2;
-        padding-top: Theme.space-2;
-        @children
     }
 }
 
