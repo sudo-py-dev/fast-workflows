@@ -87,18 +87,6 @@ component WorkspaceTile inherits Rectangle {
                 clicked => { App.open-launch(root.data.index); }
             }
         }
-
-        Text {
-            text: root.data.description;
-            color: Theme.secondary;
-            font-size: Theme.font-body;
-            horizontal-alignment: Theme.start;
-            vertical-alignment: top;
-            wrap: word-wrap;
-            max-lines: 2;
-            overflow: elide;
-            vertical-stretch: 1;
-        }
     }
 }
 
@@ -106,7 +94,7 @@ component WorkspaceTile inherits Rectangle {
 // placed by position, so the grid never depends on text that wraps.
 component WorkspaceGrid inherits ScrollView {
     property <length> gap: Theme.space-3;
-    property <length> card-height: 124px;
+    property <length> card-height: 88px;
     property <int> columns: max(1, floor((self.visible-width + root.gap) / (320px + root.gap)));
     property <length> card-width: (self.visible-width - (root.columns - 1) * root.gap) / root.columns;
     property <int> rows: ceil(App.workspaces.length / root.columns);
