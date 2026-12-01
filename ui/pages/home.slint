@@ -10,13 +10,26 @@ component WorkspaceTile inherits Rectangle {
     property <bool> hovered: touch.has-hover && !App.busy;
     clip: true;
     background: root.hovered ? Theme.hover : Theme.surface;
-    border-color: root.hovered ? Theme.accent.with-alpha(0.45) : Theme.line;
+    border-color: fs.has-focus ? Theme.accent : root.hovered ? Theme.accent.with-alpha(0.45) : Theme.line;
     border-width: 1px;
     border-radius: Theme.radius-lg;
     animate background, border-color { duration: Theme.motion-fast; }
     accessible-role: button;
     accessible-label: root.data.name;
     accessible-action-default => { App.open-details(root.data.index); }
+
+    // Keyboard equivalent of clicking the card: tab to it, Enter/Space opens details.
+    fs := FocusScope {
+        enabled: !App.busy;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == Key.Space) {
+                App.open-details(root.data.index);
+                accept
+            } else {
+                reject
+            }
+        }
+    }
 
     touch := TouchArea {
         mouse-cursor: App.busy ? default : pointer;
