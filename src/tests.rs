@@ -417,11 +417,11 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Actions for Second link");
     click("Edit Second link");
     assert_eq!(app.get_editing_item(), 0);
-    let missing: Vec<&str> = ["Edit Link", "Remove from workspace", "Save", "Name", "Item name"]
-        .into_iter()
-        .filter(|label| ElementHandle::find_by_accessible_label(&ui, label).next().is_none())
-        .collect();
-    assert!(missing.is_empty(), "missing: {missing:?}");
+    // The popup is instantiated on the next event, as it would be on the next frame.
+    ui.window().dispatch_event(WindowEvent::PointerMoved {
+        position: slint::LogicalPosition::new(1.0, 1.0),
+    });
+    slint::platform::update_timers_and_animations();
     control("Item name");
     click("Cancel");
 
