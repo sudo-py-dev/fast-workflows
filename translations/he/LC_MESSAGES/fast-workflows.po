@@ -334,13 +334,18 @@ msgctxt "ResourceItem"
 msgid "Edit {0}"
 msgstr "עריכת {0}"
 
+#: ui/pages/details.slint:34
+msgctxt "EditResourceDialog"
+msgid "Edit {0}"
+msgstr "עריכת {0}"
+
 #: ui/pages/details.slint:48
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Name"
 msgstr "שם"
 
 #: ui/pages/details.slint:51
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Item name"
 msgstr "שם הפריט"
 
@@ -360,17 +365,17 @@ msgid "Item description"
 msgstr "תיאור הפריט"
 
 #: ui/pages/details.slint:65
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Open with"
 msgstr "פתח באמצעות"
 
 #: ui/pages/details.slint:69
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Default program"
 msgstr "תוכנת ברירת המחדל"
 
 #: ui/pages/details.slint:70
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Browser or program to open this item with"
 msgstr "הדפדפן או התוכנה לפתיחת הפריט"
 
@@ -385,17 +390,17 @@ msgid "Move down"
 msgstr "הזז למטה"
 
 #: ui/pages/details.slint:90
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Remove from workspace"
 msgstr "הסר מהסביבה"
 
 #: ui/pages/details.slint:100
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Cancel"
 msgstr "ביטול"
 
 #: ui/pages/details.slint:105
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Save"
 msgstr "שמור"
 

@@ -4,7 +4,7 @@ import { TitleBar } from "title-bar.slint";
 import { App, AboutLink, Page } from "state.slint";
 import { Action, ConfirmDialog, Icons, StatusBar, Tooltip, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
-import { DetailsPage, WorkspaceSettingsDialog } from "pages/details.slint";
+import { DetailsPage, EditResourceDialog, WorkspaceSettingsDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
 import { CopyItemsDialog } from "pages/picker.slint";
 import { LaunchPage, ReviewPage } from "pages/launch.slint";
@@ -64,7 +64,7 @@ export component MainWindow inherits Window {
         }
     }
 
-    property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0
+    property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0 || App.editing-item >= 0
         || App.settings || App.apps || App.picker || App.workspace-settings || App.confirm-delete || App.confirm-discard-capture;
     changed workspace-dialog-open => {
         if root.workspace-dialog-open {
@@ -92,6 +92,11 @@ export component MainWindow inherits Window {
         }
 
         if App.adding-kind >= 0: AddResourceDialog {
+            width: parent.width;
+            height: parent.height;
+        }
+
+        if App.editing-item >= 0 && App.page == Page.details: EditResourceDialog {
             width: parent.width;
             height: parent.height;
         }
