@@ -8,5 +8,5 @@ publish = false
 [dependencies]
 proc-macro2 = "1"
 rspolib = "0.1.2"
-syn = "2"
+syn = "3"
 tempfile = "3"
