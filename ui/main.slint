@@ -64,7 +64,7 @@ export component MainWindow inherits Window {
         }
     }
 
-    property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0
+    property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0 || App.editing-item >= 0
         || App.settings || App.apps || App.picker || App.workspace-settings || App.confirm-delete || App.confirm-discard-capture;
     changed workspace-dialog-open => {
         if root.workspace-dialog-open {
