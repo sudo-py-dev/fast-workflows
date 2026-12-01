@@ -17,7 +17,7 @@ slint = { version = "=1.19.0", default-features = false, features = ["std", "bac
 tempfile = "3"
 url = "2"
 uuid = { version = "1", features = ["v4"] }
-sysinfo = { version = "0.38", default-features = false, features = ["system"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 
 [build-dependencies]
 slint-build = "=1.19.0"
