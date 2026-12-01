@@ -417,6 +417,8 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Actions for Second link");
     click("Edit Second link");
     assert_eq!(app.get_editing_item(), 0);
+    assert!(ElementHandle::find_by_accessible_label(&ui, "Edit Link").next().is_some(), "dialog missing");
+    assert!(ElementHandle::find_by_accessible_label(&ui, "Cancel").next().is_some(), "cancel missing");
     control("Item name");
     click("Cancel");
 
