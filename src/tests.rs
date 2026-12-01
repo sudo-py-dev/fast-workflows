@@ -416,6 +416,7 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Move Second link up");
     click("Actions for Second link");
     click("Edit Second link");
+    assert_eq!(app.get_editing_item(), 0);
     control("Item name");
     click("Cancel");
 

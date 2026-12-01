@@ -4,29 +4,15 @@ import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { AddItemMenu, WorkspaceDialog } from "workspace-dialogs.slint";
 import { ResourceRow } from "../types.slint";
-import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
+import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, ItemIcon, ItemText, Kinds, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
 
 component ResourceItem inherits VerticalLayout {
     in property <ResourceRow> data;
     in property <int> index;
     in property <bool> last;
-    in property <bool> editing;
-    callback toggle-editor();
-    property <string> handler-text: root.data.handler;
-    changed editing => {
-        if root.editing {
-            root.handler-text = root.data.handler;
-        }
-    }
-    padding-bottom: root.editing ? Theme.space-2 : 0;
-
-    function close-editor() {
-        root.toggle-editor();
-        item-actions.focus();
-    }
-
+    callback edit();
     ListRow {
-        last: root.last || root.editing;
+        last: root.last;
         ItemIcon {
             kind: root.data.kind-index;
             icon: root.data.icon;
@@ -34,28 +20,23 @@ component ResourceItem inherits VerticalLayout {
         ItemText {
             name: root.data.name;
             target: root.data.target;
-            note: root.data.description;
         }
         Action {
             text: @tr("Open");
             accessible-label: @tr("Open {0}", root.data.name);
             icon: Icons.open;
             quiet: true;
-            enabled: !App.busy && !root.editing;
+            enabled: !App.busy;
             clicked => { App.launch-resources(root.index); }
         }
         item-actions := IconAction {
-            icon: root.editing ? Icons.close : Icons.more;
-            label: root.editing ? @tr("Close editor") : @tr("Actions for {0}", root.data.name);
-            accessible-expandable: !root.editing;
+            icon: Icons.more;
+            label: @tr("Actions for {0}", root.data.name);
+            accessible-expandable: true;
             accessible-expanded: menu.is-open;
-            enabled: !App.busy && (root.editing || App.editing-item < 0);
+            enabled: !App.busy && App.editing-item < 0;
             clicked => {
-                if root.editing {
-                    root.close-editor();
-                } else {
-                    menu.show();
-                }
+                menu.show();
             }
 
             menu := CommandMenu {
@@ -69,7 +50,7 @@ component ResourceItem inherits VerticalLayout {
                 restore-focus => { item-actions.focus(); }
                 selected(index) => {
                     if index == 0 {
-                        root.toggle-editor();
+                        root.edit();
                     } else {
                         App.move-resource(root.index, root.index + (index == 1 ? -1 : 1));
                     }
@@ -84,76 +65,65 @@ component ResourceItem inherits VerticalLayout {
             clicked => { App.remove-resource(root.index); }
         }
     }
+}
 
-    if root.editing: Inset {
-        Timer {
-            interval: 1ms;
-            triggered => {
-                self.stop();
-                item-name.ensure-visible(ScrollBehavior.instant);
-                item-name.focus();
+export component EditResourceDialog inherits WorkspaceDialog {
+    property <ResourceRow> data: App.resources[App.editing-item];
+    property <string> handler-text: root.data.handler;
+    title: @tr("Edit {0}", Kinds.label(root.data.kind-index));
+    panel-height: root.data.handler-available ? 284px : 216px;
+    dismissed => { App.editing-item = -1; }
+    focus-content => { item-name.focus(); }
+
+    function save() {
+        if !App.busy && App.edit-resource(App.editing-item, item-name.text, root.data.description, root.handler-text) {
+            App.editing-item = -1;
+        }
+    }
+
+    Field {
+        label: @tr("Name");
+        item-name := TextField {
+            text: root.data.name;
+            label: @tr("Item name");
+            accepted => { root.save(); }
+        }
+    }
+    if root.data.handler-available: Field {
+        label: @tr("Open with");
+        TextField {
+            text: root.data.handler;
+            left-to-right: true;
+            placeholder: @tr("Default program");
+            label: @tr("Browser or program to open this item with");
+            edited(text) => { root.handler-text = text; }
+            accepted => { root.save(); }
+        }
+    }
+    Row {
+        spacing: Theme.space-2;
+        Action {
+            icon: Icons.trash;
+            text: @tr("Remove from workspace");
+            danger: true;
+            quiet: true;
+            enabled: !App.busy;
+            clicked => {
+                App.remove-resource(App.editing-item);
+                App.editing-item = -1;
             }
         }
-
-        Row {
-            spacing: Theme.space-3;
-            Field {
-                horizontal-stretch: 1;
-                label: @tr("Name");
-                item-name := TextField {
-                    text: root.data.name;
-                    label: @tr("Item name");
-                }
-            }
-            Field {
-                horizontal-stretch: 2;
-                label: @tr("Description");
-                item-description := TextField {
-                    text: root.data.description;
-                    placeholder: @tr("Optional");
-                    label: @tr("Item description");
-                }
-            }
-            if root.data.handler-available: Field {
-                horizontal-stretch: 2;
-                label: @tr("Open with");
-                TextField {
-                    text: root.data.handler;
-                    left-to-right: true;
-                    placeholder: @tr("Default program");
-                    label: @tr("Browser or program to open this item with");
-                    edited(text) => { root.handler-text = text; }
-                }
-            }
+        Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            clicked => { root.dismissed(); }
         }
-        Row {
-            Action {
-                icon: Icons.trash;
-                text: @tr("Remove from workspace");
-                danger: true;
-                quiet: true;
-                enabled: !App.busy;
-                clicked => {
-                    root.close-editor();
-                    App.remove-resource(root.index);
-                }
-            }
-            Spacer { }
-            Action {
-                text: @tr("Cancel");
-                quiet: true;
-                clicked => { root.close-editor(); }
-            }
-            Action {
-                text: @tr("Save");
-                primary: true;
-                enabled: !App.busy;
-                clicked => {
-                    if App.edit-resource(root.index, item-name.text, item-description.text, root.handler-text) {
-                        root.close-editor();
-                    }
-                }
-            }
+        Action {
+            text: @tr("Save");
+            primary: true;
+            enabled: !App.busy;
+            clicked => { root.save(); }
         }
     }
 }
@@ -181,12 +151,6 @@ export component DetailsPage inherits VerticalLayout {
                 App.launch-panel = true;
             }
         }
-    }
-
-    if App.description != "": Caption {
-        text: App.description;
-        wrap: word-wrap;
-        max-height: 48px;
     }
 
     Card {
@@ -227,8 +191,7 @@ export component DetailsPage inherits VerticalLayout {
                 for resource[index] in App.resources: ResourceItem {
                     data: resource;
                     index: index;
-                    editing: index == App.editing-item;
-                    toggle-editor => { App.editing-item = self.editing ? -1 : index; }
+                    edit => { App.editing-item = index; }
                     last: index == App.resources.length - 1;
                 }
             }
@@ -238,7 +201,7 @@ export component DetailsPage inherits VerticalLayout {
 
 export component WorkspaceSettingsDialog inherits WorkspaceDialog {
     title: @tr("Workspace settings");
-    panel-height: 284px;
+    panel-height: 216px;
     dismissed => { App.close-workspace-settings(); }
 
     focus-content => { workspace-name.focus(); }
@@ -259,14 +222,6 @@ export component WorkspaceSettingsDialog inherits WorkspaceDialog {
                 workspace-name := TextField {
                     text <=> App.draft-name;
                     label: @tr("Workspace name");
-                }
-            }
-            Field {
-                label: @tr("Description");
-                TextField {
-                    text <=> App.draft-description;
-                    placeholder: @tr("Optional");
-                    label: @tr("Workspace description");
                 }
             }
         }

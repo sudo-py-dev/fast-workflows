@@ -24,7 +24,6 @@ component StagedItem inherits VerticalLayout {
             ItemText {
                 name: root.data.name;
                 target: root.data.target;
-                note: root.data.description;
             }
             if root.duplicate: Caption {
                 text: root.skip-duplicates ? @tr("Already saved · Skipped") : @tr("Already saved");
@@ -54,14 +53,6 @@ component StagedItem inherits VerticalLayout {
                 label: @tr("Item name");
             }
         }
-        Field {
-            label: @tr("Description");
-            staged-description := TextField {
-                text: root.data.description;
-                placeholder: @tr("Optional");
-                label: @tr("Item description");
-            }
-        }
         Row {
             Spacer { }
             Action {
@@ -74,7 +65,7 @@ component StagedItem inherits VerticalLayout {
                 primary: true;
                 enabled: !App.busy;
                 clicked => {
-                    if App.edit-staged-capture(root.index, staged-name.text, staged-description.text) {
+                    if App.edit-staged-capture(root.index, staged-name.text, root.data.description) {
                         root.editing = false;
                     }
                 }

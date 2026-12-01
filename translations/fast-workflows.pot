@@ -419,6 +419,11 @@ msgctxt "ResourceItem"
 msgid "Edit {0}"
 msgstr ""
 
+#: ui/pages/details.slint:64
+msgctxt "EditResourceDialog"
+msgid "Edit {0}"
+msgstr ""
+
 #: ui/pages/details.slint:66
 msgctxt "ResourceItem"
 msgid "Move up"
@@ -445,12 +450,12 @@ msgid "Remove {0} from workspace"
 msgstr ""
 
 #: ui/pages/details.slint:102
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Name"
 msgstr ""
 
 #: ui/pages/details.slint:105
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Item name"
 msgstr ""
 
@@ -470,32 +475,32 @@ msgid "Item description"
 msgstr ""
 
 #: ui/pages/details.slint:119
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Open with"
 msgstr ""
 
 #: ui/pages/details.slint:123
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Default program"
 msgstr ""
 
 #: ui/pages/details.slint:124
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Browser or program to open this item with"
 msgstr ""
 
 #: ui/pages/details.slint:132
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Remove from workspace"
 msgstr ""
 
 #: ui/pages/details.slint:143
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Cancel"
 msgstr ""
 
 #: ui/pages/details.slint:148
-msgctxt "ResourceItem"
+msgctxt "EditResourceDialog"
 msgid "Save"
 msgstr ""
 
