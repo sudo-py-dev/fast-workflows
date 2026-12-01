@@ -117,10 +117,10 @@ export component HomePage inherits VerticalLayout {
     PageHeader {
         can-go-back: false;
         title: @tr("Workspaces");
-        subtitle: App.workspace-total == 0
+        subtitle: App.workspace-total == 0 || App.load-failed
             ? ""
             : @tr("{n} saved workspace" | "{n} saved workspaces" % App.workspace-total);
-        if App.workspace-total > 0: SearchField {
+        if App.workspace-total > 0 && !App.load-failed: SearchField {
             horizontal-stretch: 0;
             preferred-width: 260px;
             max-width: 260px;
@@ -129,13 +129,13 @@ export component HomePage inherits VerticalLayout {
             focus-request <=> App.workspace-search-focus;
             edited(text) => { App.filter-workspaces(text); }
         }
-        if App.capture-supported && App.workspace-total > 0: Action {
+        if App.capture-supported && App.workspace-total > 0 && !App.load-failed: Action {
             text: @tr("Capture");
             icon: Icons.capture;
             enabled: !App.busy;
             clicked => { App.open-capture(); }
         }
-        if App.workspace-total > 0: Action {
+        if App.workspace-total > 0 && !App.load-failed: Action {
             text: @tr("New workspace");
             icon: Icons.plus;
             primary: true;
@@ -145,7 +145,7 @@ export component HomePage inherits VerticalLayout {
                 App.creating-workspace = true;
             }
         }
-        IconAction {
+        if !App.load-failed: IconAction {
             icon: Icons.settings;
             label: @tr("Settings");
             enabled: !App.busy;
@@ -153,8 +153,22 @@ export component HomePage inherits VerticalLayout {
         }
     }
 
+    // Storage could not be read: nothing else on the page can work until it can.
+    if App.load-failed: EmptyState {
+        vertical-stretch: 1;
+        icon: Icons.warning;
+        title: @tr("Could not load your workspaces");
+        body: App.load-error;
+        Action {
+            text: @tr("Retry");
+            primary: true;
+            autofocus: true;
+            clicked => { App.retry-load(); }
+        }
+    }
+
     // First run: two clear ways to start.
-    if App.workspace-total == 0: EmptyState {
+    if App.workspace-total == 0 && !App.load-failed: EmptyState {
         vertical-stretch: 1;
         icon: Icons.layers;
         title: @tr("Create your first workspace");
@@ -163,6 +177,7 @@ export component HomePage inherits VerticalLayout {
             text: @tr("New workspace");
             icon: Icons.plus;
             primary: true;
+            autofocus: true;
             enabled: !App.busy;
             clicked => {
                 App.status = "";
@@ -177,13 +192,13 @@ export component HomePage inherits VerticalLayout {
         }
     }
 
-    if App.workspace-total > 0: VerticalLayout {
+    if App.workspace-total > 0 && !App.load-failed: VerticalLayout {
         vertical-stretch: 1;
 
         if App.workspaces.length == 0: EmptyState {
             vertical-stretch: 1;
             icon: Icons.search;
-            title: @tr("No workspaces match");
+            title: @tr("No workspaces match “{0}”", App.workspace-query);
             body: @tr("Try a shorter or different search.");
             Action {
                 text: @tr("Clear search");

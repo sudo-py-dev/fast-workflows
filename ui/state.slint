@@ -80,6 +80,10 @@ export global App {
     // Set when Back would discard unsaved workspace details.
     in-out property <bool> confirm-discard;
 
+    // Set when the saved workspaces could not be read at startup.
+    in-out property <bool> load-failed;
+    in-out property <string> load-error;
+    callback retry-load();
     callback select-workspace(int);
     callback create-workspace(string) -> bool;
     callback save-details(string, string) -> bool;

@@ -1412,3 +1412,19 @@ msgstr ""
 msgctxt "Rust"
 msgid "{0} Could not save the launch time: {1}"
 msgstr ""
+
+msgctxt "HomePage"
+msgid "Could not load your workspaces"
+msgstr ""
+
+msgctxt "HomePage"
+msgid "Retry"
+msgstr ""
+
+msgctxt "HomePage"
+msgid "No workspaces match “{0}”"
+msgstr ""
+
+msgctxt "DetailsPage"
+msgid "Capture open apps"
+msgstr ""

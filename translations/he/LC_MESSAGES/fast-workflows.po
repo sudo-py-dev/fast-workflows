@@ -1642,3 +1642,19 @@ msgstr "הסרת {0} מהסביבה"
 msgctxt "Rust"
 msgid "Could not read Firefox’s saved tabs."
 msgstr "לא ניתן לקרוא את הלשוניות השמורות של Firefox."
+
+msgctxt "HomePage"
+msgid "Could not load your workspaces"
+msgstr "לא ניתן לטעון את סביבות העבודה שלך"
+
+msgctxt "HomePage"
+msgid "Retry"
+msgstr "נסה שוב"
+
+msgctxt "HomePage"
+msgid "No workspaces match “{0}”"
+msgstr "אין סביבות תואמות ל־“{0}”"
+
+msgctxt "DetailsPage"
+msgid "Capture open apps"
+msgstr "לכידת אפליקציות פתוחות"
