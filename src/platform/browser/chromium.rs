@@ -14,7 +14,9 @@ use std::path::{Path, PathBuf};
 pub(super) fn capture(all_tabs: bool) -> Vec<Found> {
     use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind, get_current_pid};
 
-    let mut system = System::new();
+    let Ok(mut system) = System::new() else {
+        return Vec::new();
+    };
     system.refresh_processes_specifics(
         ProcessesToUpdate::All,
         true,
