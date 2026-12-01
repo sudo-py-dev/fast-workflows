@@ -34,7 +34,6 @@ component ResourceItem inherits VerticalLayout {
         ItemText {
             name: root.data.name;
             target: root.data.target;
-            note: root.data.description;
         }
         Action {
             text: @tr("Open");
@@ -105,15 +104,6 @@ component ResourceItem inherits VerticalLayout {
                     label: @tr("Item name");
                 }
             }
-            Field {
-                horizontal-stretch: 2;
-                label: @tr("Description");
-                item-description := TextField {
-                    text: root.data.description;
-                    placeholder: @tr("Optional");
-                    label: @tr("Item description");
-                }
-            }
             if root.data.handler-available: Field {
                 horizontal-stretch: 2;
                 label: @tr("Open with");
@@ -149,7 +139,7 @@ component ResourceItem inherits VerticalLayout {
                 primary: true;
                 enabled: !App.busy;
                 clicked => {
-                    if App.edit-resource(root.index, item-name.text, item-description.text, root.handler-text) {
+                    if App.edit-resource(root.index, item-name.text, root.data.description, root.handler-text) {
                         root.close-editor();
                     }
                 }
