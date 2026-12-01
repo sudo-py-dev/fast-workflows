@@ -87,8 +87,10 @@ pub(super) fn decode(bytes: &[u8], all_tabs: bool) -> Option<Vec<Found>> {
                     .to_owned();
                 let title = String::from_utf16(
                     &pickle_string(&mut payload, 2)?
-                        .chunks_exact(2)
-                        .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
+                        .map(|pair| u16::from_le_bytes(*pair))
                         .collect::<Vec<_>>(),
                 )
                 .ok();

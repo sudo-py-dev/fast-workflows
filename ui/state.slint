@@ -26,6 +26,8 @@ export global App {
     // Workspaces in the store; `workspaces` holds only those matching the search.
     in-out property <int> workspace-total;
     in-out property <string> workspace-query;
+    // Set true to move keyboard focus to the workspace search field (one-shot).
+    in-out property <bool> workspace-search-focus;
     // Items checked in the launch list.
     in-out property <int> launch-count;
     in-out property <int> selected: -1;

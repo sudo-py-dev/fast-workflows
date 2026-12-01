@@ -544,6 +544,14 @@ export component SearchField inherits Rectangle {
     in-out property <string> text;
     in property <string> placeholder;
     callback edited(string);
+    // Set true to move keyboard focus here (one-shot, resets itself).
+    in-out property <bool> focus-request;
+    changed focus-request => {
+        if root.focus-request {
+            input.focus();
+            root.focus-request = false;
+        }
+    }
     forward-focus: input;
     height: Theme.control;
     min-width: 120px;
