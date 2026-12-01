@@ -13,7 +13,7 @@ mod settings;
 mod settings_page;
 mod store;
 
-use crate::app::{AppState, Tone};
+use crate::app::AppState;
 use crate::i18n::tr;
 use app::{Session, connect};
 use settings::Settings;
@@ -121,8 +121,24 @@ fn main() -> Result<()> {
         Err(error) => {
             settings_page::apply(&ui, &Settings::default());
             let app = ui.app();
-            app.set_busy(true);
-            ui.notify(Tone::Error, tr!("Could not load workspaces: {0}", error));
+            app.set_load_failed(true);
+            app.set_load_error(error.to_string().into());
+            // Retrying opens the store again; on success the app starts as it would have.
+            let weak = ui.as_weak();
+            app.on_retry_load(move || {
+                let Some(ui) = weak.upgrade() else {
+                    return;
+                };
+                match store_paths().and_then(|(path, previous)| open_session(path, &previous)) {
+                    Ok(session) => {
+                        settings_page::apply(&ui, &session.settings);
+                        session.refresh(&ui);
+                        connect(&ui, Rc::new(RefCell::new(session)));
+                        ui.app().set_load_failed(false);
+                    }
+                    Err(error) => ui.app().set_load_error(error.to_string().into()),
+                }
+            });
         }
     }
     ui.run()?;

@@ -160,7 +160,7 @@ export component DetailsPage inherits VerticalLayout {
                 horizontal-stretch: 1;
                 text: @tr("Items");
             }
-            AddItemMenu { primary: App.resources.length == 0; }
+            if App.resources.length > 0: AddItemMenu { }
         }
 
         if App.resources.length == 0: EmptyState {
@@ -168,9 +168,22 @@ export component DetailsPage inherits VerticalLayout {
             icon: Icons.plus;
             title: @tr("No items yet");
             body: @tr("Use Add item to save an app, folder, file, or link.");
+            AddItemMenu {
+                primary: true;
+                autofocus: true;
+            }
+            if App.capture-supported: Action {
+                text: @tr("Capture open apps");
+                icon: Icons.capture;
+                enabled: !App.busy;
+                clicked => { App.open-capture(); }
+            }
         }
         if App.resources.length > 0: resources-panel := Rectangle {
             vertical-stretch: 1;
+            opacity: 0;
+            init => { self.opacity = 1; }
+            animate opacity { duration: Theme.motion-fast; }
             property <int> edit-index: App.editing-item;
             changed edit-index => {
                 if resources-panel.edit-index >= 0 {
