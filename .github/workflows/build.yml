@@ -50,3 +50,18 @@ jobs:
         if: runner.os == 'Linux'
       - run: cargo test --locked
       - run: cargo clippy --locked --all-targets -- -D warnings
+
+  # Single check for branch protection: passes only when every job above passed
+  # (or was skipped on purpose). The "main protection" ruleset requires it.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
