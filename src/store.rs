@@ -130,6 +130,11 @@ impl Default for Store {
 }
 
 impl Store {
+    /// Reads the saved workspaces without taking the store lock.
+    pub fn load(path: &Path) -> Result<Self> {
+        Self::decode(&fs::read(path)?)
+    }
+
     fn decode(bytes: &[u8]) -> Result<Self> {
         let mut store: Self =
             serde_json::from_slice(bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes))?;

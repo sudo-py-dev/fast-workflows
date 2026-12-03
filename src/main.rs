@@ -11,6 +11,7 @@ mod opening;
 mod platform;
 mod settings;
 mod settings_page;
+mod shortcut;
 mod store;
 mod update_flow;
 mod updater;
@@ -90,6 +91,10 @@ fn open_session(path: PathBuf, previous_stores: &[PathBuf]) -> Result<Session> {
 }
 
 fn main() -> Result<()> {
+    let args: Vec<String> = std::env::args().collect();
+    if let Some(code) = shortcut::run_from_args(&args) {
+        std::process::exit(code);
+    }
     let session = store_paths().and_then(|(path, previous)| open_session(path, &previous));
     if matches!(
         session

@@ -149,6 +149,12 @@ export component DetailsPage inherits VerticalLayout {
             clicked => { App.status = ""; App.workspace-settings = true; }
         }
         if App.resources.length > 0: Action {
+            text: @tr("Desktop shortcut");
+            icon: Icons.link;
+            enabled: !App.busy;
+            clicked => { App.create-shortcut(); }
+        }
+        if App.resources.length > 0: Action {
             text: @tr("Launch…");
             icon: Icons.launch;
             primary: true;
