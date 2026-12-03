@@ -304,6 +304,47 @@ fn connect_workspace_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
 
     let weak = ui.as_weak();
     let session = state.clone();
+    ui.app().on_create_shortcut(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        let Some(workspace) = ({
+            let state = session.borrow();
+            state
+                .selected
+                .and_then(|index| state.store.workspaces.get(index))
+                .map(|workspace| (workspace.id.clone(), workspace.name.clone()))
+        }) else {
+            return;
+        };
+        ui.app().set_busy(true);
+        let started = background(
+            &ui,
+            "workspace-shortcut",
+            move || crate::shortcut::create(&workspace.0, &workspace.1),
+            |ui, result| {
+                ui.app().set_busy(false);
+                match result {
+                    Ok(path) => ui.notify(
+                        Tone::Info,
+                        tr!("Desktop shortcut created: {0}", path.display()),
+                    ),
+                    Err(error) => ui.notify(
+                        Tone::Error,
+                        tr!("Could not create the desktop shortcut: {0}", error),
+                    ),
+                }
+            },
+        );
+        if let Err(error) = started {
+            ui.app().set_busy(false);
+            ui.notify(
+                Tone::Error,
+                tr!("Could not create the desktop shortcut: {0}", error),
+            );
+        }
+    });
+
+    let weak = ui.as_weak();
+    let session = state.clone();
     ui.app().on_delete_workspace(move || {
         let Some(ui) = weak.upgrade() else {
             return false;
