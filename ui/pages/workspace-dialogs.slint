@@ -137,38 +137,46 @@ export component NewWorkspaceDialog inherits WorkspaceDialog {
     }
 }
 
+export component ResourceTargetField inherits Field {
+    in property <int> kind;
+    property <string> target-label: root.kind == 0 ? @tr("Address") : @tr("Full path");
+    callback accepted();
+    forward-focus: target;
+    label: root.target-label;
+    Row {
+        spacing: Theme.space-2;
+        target := TextField {
+            text <=> App.draft-target;
+            left-to-right: true;
+            placeholder: root.kind == 0 ? "https://" : "";
+            label: root.target-label;
+            accepted => { root.accepted(); }
+        }
+        if App.file-picker-supported && root.kind > 0: Action {
+            text: @tr("Browse");
+            icon: Icons.folder;
+            enabled: !App.busy;
+            clicked => { App.pick-path(root.kind); }
+        }
+    }
+}
+
 export component AddResourceDialog inherits WorkspaceDialog {
     property <int> kind: App.adding-kind;
-    property <string> target-label: root.kind == 0 ? @tr("Address") : @tr("Full path");
     title: @tr("Add {0}", Kinds.label(root.kind));
     panel-height: 284px;
     dismissed => { App.adding-kind = -1; }
     focus-content => { target.focus(); }
 
     function add() {
-        if !App.busy && target.text != "" && App.add-resource(root.kind, item-name.text, target.text) {
+        if !App.busy && App.draft-target != "" && App.add-resource(root.kind, item-name.text, App.draft-target) {
             App.adding-kind = -1;
         }
     }
 
-    Field {
-        label: root.target-label;
-        Row {
-            spacing: Theme.space-2;
-            target := TextField {
-                text <=> App.draft-target;
-                left-to-right: true;
-                placeholder: root.kind == 0 ? "https://" : "";
-                label: root.target-label;
-                accepted => { root.add(); }
-            }
-            if App.file-picker-supported && root.kind > 0: Action {
-                text: @tr("Browse");
-                icon: Icons.folder;
-                enabled: !App.busy;
-                clicked => { App.pick-path(root.kind); }
-            }
-        }
+    target := ResourceTargetField {
+        kind: root.kind;
+        accepted => { root.add(); }
     }
     Field {
         label: @tr("Name (optional)");
@@ -189,7 +197,7 @@ export component AddResourceDialog inherits WorkspaceDialog {
         Action {
             text: @tr("Add");
             primary: true;
-            enabled: !App.busy && target.text != "";
+            enabled: !App.busy && App.draft-target != "";
             clicked => { root.add(); }
         }
     }

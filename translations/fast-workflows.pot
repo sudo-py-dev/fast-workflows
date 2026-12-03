@@ -444,7 +444,12 @@ msgctxt "ResourceItem"
 msgid "Move {0} down"
 msgstr ""
 
-#: ui/pages/details.slint:81
+#: ui/pages/details.slint:54
+msgctxt "ResourceItem"
+msgid "Remove from workspace"
+msgstr ""
+
+#: ui/pages/details.slint:55
 msgctxt "ResourceItem"
 msgid "Remove {0} from workspace"
 msgstr ""
@@ -581,13 +586,13 @@ msgctxt "WorkspaceSettingsDialog"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/home.slint:88
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:81
+msgctxt "WorkspaceListRow"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/home.slint:89
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:82
+msgctxt "WorkspaceListRow"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
@@ -603,13 +608,13 @@ msgctxt "WorkspaceTile"
 msgid "Details for {0}"
 msgstr ""
 
-#: ui/pages/home.slint:109
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:94
+msgctxt "WorkspaceListRow"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/home.slint:110
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:95
+msgctxt "WorkspaceListRow"
 msgid "Launch {0}"
 msgstr ""
 
@@ -920,12 +925,12 @@ msgid "Create"
 msgstr ""
 
 #: ui/pages/workspace-dialogs.slint:142
-msgctxt "AddResourceDialog"
+msgctxt "ResourceTargetField"
 msgid "Address"
 msgstr ""
 
 #: ui/pages/workspace-dialogs.slint:142
-msgctxt "AddResourceDialog"
+msgctxt "ResourceTargetField"
 msgid "Full path"
 msgstr ""
 
@@ -934,8 +939,8 @@ msgctxt "AddResourceDialog"
 msgid "Add {0}"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:166
-msgctxt "AddResourceDialog"
+#: ui/pages/workspace-dialogs.slint:156
+msgctxt "ResourceTargetField"
 msgid "Browse"
 msgstr ""
 

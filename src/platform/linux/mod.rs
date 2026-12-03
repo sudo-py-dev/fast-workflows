@@ -120,6 +120,7 @@ pub fn pick_path(
         done,
     );
     if let Err(error) = started {
+        ui.app().set_busy(false);
         ui.notify(
             Tone::Error,
             tr!("Could not start the file picker: {0}", error),

@@ -201,7 +201,18 @@ impl Store {
         name: &str,
         target: &str,
     ) -> &mut Member {
-        let item_id = match self
+        let item_id = self.catalog_item_id(kind, name, target);
+        self.workspaces[workspace].items.push_mut(Member {
+            item_id,
+            id: Some(new_id()),
+            launch: None,
+            name: Some(name.to_owned()),
+            description: None,
+        })
+    }
+
+    pub fn catalog_item_id(&mut self, kind: Kind, name: &str, target: &str) -> String {
+        match self
             .items
             .values()
             .find(|item| item.kind == kind && item.target == target)
@@ -221,14 +232,7 @@ impl Store {
                 );
                 id
             }
-        };
-        self.workspaces[workspace].items.push_mut(Member {
-            item_id,
-            id: Some(new_id()),
-            launch: None,
-            name: Some(name.to_owned()),
-            description: None,
-        })
+        }
     }
 
     pub fn remove_unused_items(&mut self) {

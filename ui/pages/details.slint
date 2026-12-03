@@ -1,8 +1,8 @@
 import { ListView } from "std-widgets.slint";
-import { CommandMenu } from "../command-menu.slint";
+import { Command, CommandMenu } from "../command-menu.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
-import { AddItemMenu, WorkspaceDialog } from "workspace-dialogs.slint";
+import { AddItemMenu, ResourceTargetField, WorkspaceDialog } from "workspace-dialogs.slint";
 import { ResourceRow } from "../types.slint";
 import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, ItemIcon, ItemText, Kinds, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
 
@@ -10,6 +10,9 @@ component ResourceItem inherits VerticalLayout {
     in property <ResourceRow> data;
     in property <int> index;
     in property <bool> last;
+    property <Command> edit-command: {
+        text: @tr("Edit item"), label: @tr("Edit {0}", root.data.name), icon: Icons.edit
+    };
     callback edit();
     ListRow {
         last: root.last;
@@ -42,27 +45,28 @@ component ResourceItem inherits VerticalLayout {
             menu := CommandMenu {
                 x: Theme.rtl ? 0px : parent.width - self.width;
                 y: parent.height + Theme.space-1;
-                commands: [{ text: @tr("Edit item"), label: @tr("Edit {0}", root.data.name), icon: Icons.edit }];
-                secondary: App.resources.length > 1 ? [
+                commands: App.resources.length > 1 ? [
+                    root.edit-command,
                     { text: @tr("Move up"), label: @tr("Move {0} up", root.data.name), icon: Icons.arrow-up, disabled: root.index == 0 },
                     { text: @tr("Move down"), label: @tr("Move {0} down", root.data.name), icon: Icons.arrow-down, disabled: root.index + 1 == App.resources.length },
-                ] : [];
+                ] : [root.edit-command];
+                secondary: [{
+                    text: @tr("Remove from workspace"),
+                    label: @tr("Remove {0} from workspace", root.data.name),
+                    icon: Icons.trash,
+                    danger: true,
+                }];
                 restore-focus => { item-actions.focus(); }
                 selected(index) => {
                     if index == 0 {
                         root.edit();
+                    } else if index == self.commands.length {
+                        App.remove-resource(root.index);
                     } else {
                         App.move-resource(root.index, root.index + (index == 1 ? -1 : 1));
                     }
                 }
             }
-        }
-        IconAction {
-            icon: Icons.trash;
-            label: @tr("Remove {0} from workspace", root.data.name);
-            danger: true;
-            enabled: !App.busy && App.editing-item < 0;
-            clicked => { App.remove-resource(root.index); }
         }
     }
 }
@@ -71,16 +75,20 @@ export component EditResourceDialog inherits WorkspaceDialog {
     property <ResourceRow> data: App.resources[App.editing-item];
     property <string> handler-text: root.data.handler;
     title: @tr("Edit {0}", Kinds.label(root.data.kind-index));
-    panel-height: root.data.handler-available ? 284px : 216px;
+    panel-height: root.data.handler-available ? 352px : 284px;
     dismissed => { App.editing-item = -1; }
-    focus-content => { item-name.focus(); }
+    focus-content => { target.focus(); }
 
     function save() {
-        if !App.busy && App.edit-resource(App.editing-item, item-name.text, root.data.description, root.handler-text) {
+        if !App.busy && App.draft-target != "" && App.edit-resource(App.editing-item, item-name.text, App.draft-target, root.data.description, root.handler-text) {
             App.editing-item = -1;
         }
     }
 
+    target := ResourceTargetField {
+        kind: root.data.kind-index;
+        accepted => { root.save(); }
+    }
     Field {
         label: @tr("Name");
         item-name := TextField {
@@ -122,7 +130,7 @@ export component EditResourceDialog inherits WorkspaceDialog {
         Action {
             text: @tr("Save");
             primary: true;
-            enabled: !App.busy;
+            enabled: !App.busy && App.draft-target != "";
             clicked => { root.save(); }
         }
     }
@@ -204,7 +212,7 @@ export component DetailsPage inherits VerticalLayout {
                 for resource[index] in App.resources: ResourceItem {
                     data: resource;
                     index: index;
-                    edit => { App.editing-item = index; }
+                    edit => { App.begin-item-edit(index); }
                     last: index == App.resources.length - 1;
                 }
             }

@@ -186,10 +186,15 @@ fn preview() {
     app.invoke_select_workspace(0);
     app.set_status(crate::i18n::translate("Workspace details saved.").into());
     save(&ui, &window, dir, "home");
+    app.set_workspace_search_focus(true);
+    save(&ui, &window, dir, "home-search-focused");
 
     app.invoke_open_details(1);
     app.invoke_reset_details();
     save(&ui, &window, dir, "details");
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "details-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
     if cfg!(debug_assertions) {
         click(if rtl {
             "הוספת פריט"
@@ -214,7 +219,7 @@ fn preview() {
         save(&ui, &window, dir, &format!("add-{filename}"));
         app.set_adding_kind(-1);
     }
-    app.set_editing_item(0);
+    app.invoke_begin_item_edit(0);
     save(&ui, &window, dir, "edit-item");
     app.set_editing_item(-1);
 
@@ -380,6 +385,11 @@ fn preview() {
     save(&ui, &window, dir, "home-dark");
     app.invoke_open_details(1);
     save(&ui, &window, dir, "details-dark");
+    app.invoke_begin_item_edit(0);
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "edit-item-dark-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
+    app.set_editing_item(-1);
     app.set_details(false);
     app.set_settings(true);
     save(&ui, &window, dir, "settings-dark");
