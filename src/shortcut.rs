@@ -1,0 +1,273 @@
+//! Desktop shortcuts that open a workspace without showing the main window.
+//!
+//! A shortcut starts this program with `--launch <workspace id>`. That mode reads the saved
+//! workspaces, sends the open requests, and exits. It does not take the store lock, so it
+//! works while the app is open, and it does not record the launch time.
+
+use crate::launch;
+use crate::store::{Result, Store};
+use std::path::{Path, PathBuf};
+
+/// The command-line flag the shortcuts pass.
+pub const LAUNCH_FLAG: &str = "--launch";
+
+/// Runs the headless launch when the program was started by a shortcut. Returns the exit
+/// code, or `None` for a normal start.
+pub fn run_from_args(args: &[String]) -> Option<i32> {
+    let position = args.iter().position(|arg| arg == LAUNCH_FLAG)?;
+    let Some(id) = args.get(position + 1) else {
+        eprintln!("{LAUNCH_FLAG} needs a workspace id.");
+        return Some(2);
+    };
+    let result = crate::store_paths()
+        .and_then(|(path, _)| Store::load(&path))
+        .and_then(|store| open_workspace(&store, id));
+    Some(match result {
+        Ok(0) => 0,
+        Ok(failed) => {
+            eprintln!("{failed} item(s) could not be opened.");
+            1
+        }
+        Err(error) => {
+            eprintln!("{error}");
+            2
+        }
+    })
+}
+
+/// Sends the open request for every item in the workspace and returns how many failed.
+fn open_workspace(store: &Store, id: &str) -> Result<usize> {
+    let workspace = store
+        .workspaces
+        .iter()
+        .find(|workspace| workspace.id == id)
+        .ok_or_else(|| format!("No workspace has the id {id}."))?;
+    let mut failed = 0;
+    for member in &workspace.items {
+        let Some(item) = store.items.get(&member.item_id) else {
+            failed += 1;
+            continue;
+        };
+        if let Err(error) = launch::launch(item, member.launch.as_ref()) {
+            eprintln!("{}: {error}", item.name);
+            failed += 1;
+        }
+    }
+    Ok(failed)
+}
+
+/// Creates (or replaces) the desktop shortcut for a workspace and returns its path.
+pub fn create(id: &str, name: &str) -> Result<PathBuf> {
+    let exe = std::env::current_exe()?;
+    let title = file_stem(name);
+    create_for_platform(&exe, id, name, &title)
+}
+
+/// A file name for the shortcut: letters, digits, spaces, dashes, and underscores.
+#[cfg_attr(not(any(test, unix, windows)), allow(dead_code))]
+fn file_stem(name: &str) -> String {
+    let cleaned: String = name
+        .chars()
+        .map(|c| {
+            if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_') {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let trimmed = cleaned.trim().trim_matches('.');
+    if trimmed.is_empty() {
+        "Workspace".to_owned()
+    } else {
+        trimmed.chars().take(60).collect()
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn create_for_platform(exe: &Path, id: &str, name: &str, title: &str) -> Result<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    let directory = linux_desktop_dir()?;
+    let path = directory.join(format!("{title}.desktop"));
+    std::fs::write(&path, desktop_entry(exe, id, name))?;
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755))?;
+    // GNOME shows an untrusted launcher as a plain file until it is allowed to launch.
+    let _ = std::process::Command::new("gio")
+        .args(["set"])
+        .arg(&path)
+        .arg("metadata::trusted")
+        .arg("true")
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status();
+    Ok(path)
+}
+
+#[cfg(target_os = "linux")]
+fn linux_desktop_dir() -> Result<PathBuf> {
+    let from_xdg = std::process::Command::new("xdg-user-dir")
+        .arg("DESKTOP")
+        .stdin(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .output()
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| PathBuf::from(String::from_utf8_lossy(&output.stdout).trim()))
+        .filter(|path| path.is_absolute() && path.is_dir());
+    if let Some(path) = from_xdg {
+        return Ok(path);
+    }
+    let home = std::env::var_os("HOME").ok_or("The home directory is unavailable.")?;
+    let path = PathBuf::from(home).join("Desktop");
+    if path.is_dir() {
+        Ok(path)
+    } else {
+        Err("The Desktop folder was not found.".into())
+    }
+}
+
+/// The text of a freedesktop launcher for the workspace.
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn desktop_entry(exe: &Path, id: &str, name: &str) -> String {
+    let single_line: String = name.chars().filter(|c| !c.is_control()).collect();
+    format!(
+        "[Desktop Entry]\nType=Application\nName={single_line}\nComment=Open this Fast Workflows workspace\nExec={} {LAUNCH_FLAG} {id}\nTerminal=false\nCategories=Utility;\n",
+        exec_quote(&exe.to_string_lossy()),
+    )
+}
+
+/// Quotes one argument of an `Exec` line as the desktop entry specification requires.
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+fn exec_quote(argument: &str) -> String {
+    let mut quoted = String::from("\"");
+    for c in argument.chars() {
+        match c {
+            '"' | '`' | '$' | '\\' => {
+                quoted.push('\\');
+                quoted.push(c);
+            }
+            '%' => quoted.push_str("%%"),
+            _ => quoted.push(c),
+        }
+    }
+    quoted.push('"');
+    quoted
+}
+
+#[cfg(target_os = "macos")]
+fn create_for_platform(exe: &Path, id: &str, name: &str, title: &str) -> Result<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    let home = std::env::var_os("HOME").ok_or("The home directory is unavailable.")?;
+    let bundle = PathBuf::from(home)
+        .join("Desktop")
+        .join(format!("{title}.app"));
+    let macos = bundle.join("Contents/MacOS");
+    std::fs::create_dir_all(&macos)?;
+    std::fs::write(bundle.join("Contents/Info.plist"), info_plist(name, id))?;
+    let script = macos.join("launch");
+    std::fs::write(&script, launcher_script(exe, id))?;
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))?;
+    Ok(bundle)
+}
+
+/// The property list of the small app bundle that macOS shortcuts use.
+#[cfg_attr(not(any(test, target_os = "macos")), allow(dead_code))]
+fn info_plist(name: &str, id: &str) -> String {
+    let escaped = name
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;");
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleName</key><string>{escaped}</string>\n<key>CFBundleExecutable</key><string>launch</string>\n<key>CFBundleIdentifier</key><string>io.github.sudo-py-dev.fast-workflows.{id}</string>\n<key>CFBundlePackageType</key><string>APPL</string>\n<key>LSUIElement</key><true/>\n</dict>\n</plist>\n"
+    )
+}
+
+#[cfg_attr(not(any(test, target_os = "macos")), allow(dead_code))]
+fn launcher_script(exe: &Path, id: &str) -> String {
+    let quoted = exe.to_string_lossy().replace('\'', "'\\''");
+    format!("#!/bin/sh\nexec '{quoted}' {LAUNCH_FLAG} {id}\n")
+}
+
+#[cfg(windows)]
+fn create_for_platform(exe: &Path, id: &str, _name: &str, title: &str) -> Result<PathBuf> {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    // The values travel in the environment, so no name or path is parsed as script text.
+    let script = "$d=[Environment]::GetFolderPath('Desktop'); \
+        $p=Join-Path $d ($env:FW_TITLE+'.lnk'); \
+        $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); \
+        $s.TargetPath=$env:FW_EXE; $s.Arguments='--launch '+$env:FW_ID; \
+        $s.IconLocation=$env:FW_EXE; $s.Description='Open this Fast Workflows workspace'; \
+        $s.Save(); [Console]::Out.Write($p)";
+    let output = std::process::Command::new("powershell.exe")
+        .args(["-NoProfile", "-NonInteractive", "-Command", script])
+        .env("FW_EXE", exe)
+        .env("FW_ID", id)
+        .env("FW_TITLE", title)
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()?;
+    if !output.status.success() {
+        return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned().into());
+    }
+    Ok(PathBuf::from(
+        String::from_utf8_lossy(&output.stdout).trim().to_owned(),
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn store_with(items: &str) -> Store {
+        let json = format!(
+            r#"{{"schemaVersion":4,"items":{{"a":{{"id":"a","type":"link","name":"Site","target":"https://example.com","description":null}}}},"workspaces":[{{"id":"w1","name":"Work","items":[{items}]}}]}}"#
+        );
+        Store::decode(json.as_bytes()).unwrap()
+    }
+
+    #[test]
+    fn file_stem_keeps_names_safe() {
+        assert_eq!(file_stem("Client review"), "Client review");
+        assert_eq!(file_stem("a/b\\c:d"), "a_b_c_d");
+        assert_eq!(file_stem("  .. "), "Workspace");
+        assert_eq!(file_stem("עבודה"), "עבודה");
+        assert_eq!(file_stem(&"x".repeat(100)).chars().count(), 60);
+    }
+
+    #[test]
+    fn desktop_entry_quotes_the_program_path() {
+        let entry = desktop_entry(Path::new("/opt/my apps/fw\"$x"), "w1", "Work\nHacked=1");
+        assert!(entry.contains("Name=WorkHacked=1\n"));
+        assert!(entry.contains("Exec=\"/opt/my apps/fw\\\"\\$x\" --launch w1\n"));
+        assert_eq!(entry.matches('\n').count(), 7);
+        assert!(entry.contains("Terminal=false"));
+    }
+
+    #[test]
+    fn launcher_script_and_plist_escape_their_inputs() {
+        let script = launcher_script(Path::new("/Apps/it's/fw"), "w1");
+        assert_eq!(script, "#!/bin/sh\nexec '/Apps/it'\\''s/fw' --launch w1\n");
+        let plist = info_plist("A & <B>", "w1");
+        assert!(plist.contains("<string>A &amp; &lt;B&gt;</string>"));
+        assert!(plist.contains("fast-workflows.w1"));
+    }
+
+    #[test]
+    fn missing_arguments_and_unknown_workspaces_are_errors() {
+        assert_eq!(run_from_args(&["fast-workflows".into()]), None);
+        assert_eq!(
+            run_from_args(&["fast-workflows".into(), LAUNCH_FLAG.into()]),
+            Some(2)
+        );
+        let store = store_with("");
+        assert!(open_workspace(&store, "nope").is_err());
+        assert_eq!(open_workspace(&store, "w1").unwrap(), 0);
+    }
+
+    #[test]
+    fn items_that_cannot_open_are_counted() {
+        let store = store_with(r#"{"itemId":"gone"}"#);
+        assert_eq!(open_workspace(&store, "w1").unwrap(), 1);
+    }
+}

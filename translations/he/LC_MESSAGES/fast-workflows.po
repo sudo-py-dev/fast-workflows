@@ -1766,3 +1766,18 @@ msgstr "הגרסה אינה כוללת מתקין נתמך."
 msgctxt "Rust"
 msgid "The update could not be verified."
 msgstr "לא ניתן לאמת את העדכון."
+
+#: ui/pages/details.slint
+msgctxt "DetailsPage"
+msgid "Desktop shortcut"
+msgstr "קיצור דרך בשולחן העבודה"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Desktop shortcut created: {0}"
+msgstr "קיצור הדרך נוצר בשולחן העבודה: {0}"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Could not create the desktop shortcut: {0}"
+msgstr "לא ניתן היה ליצור את קיצור הדרך: {0}"

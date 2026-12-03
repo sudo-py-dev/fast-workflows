@@ -1537,3 +1537,18 @@ msgstr ""
 msgctxt "Rust"
 msgid "The update could not be verified."
 msgstr ""
+
+#: ui/pages/details.slint
+msgctxt "DetailsPage"
+msgid "Desktop shortcut"
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Desktop shortcut created: {0}"
+msgstr ""
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Could not create the desktop shortcut: {0}"
+msgstr ""
