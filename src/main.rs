@@ -12,6 +12,8 @@ mod platform;
 mod settings;
 mod settings_page;
 mod store;
+mod update_flow;
+mod updater;
 
 use crate::app::AppState;
 use crate::i18n::tr;

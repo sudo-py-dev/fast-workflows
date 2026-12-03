@@ -236,6 +236,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     connect_resource_callbacks(ui, &state);
     capture_flow::connect(ui, state.clone());
     settings_page::connect(ui, state.clone());
+    crate::update_flow::connect(ui, &state.borrow().repository);
     apps_page::connect(ui, state.clone());
     opening::connect(ui, state);
 }

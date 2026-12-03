@@ -6,6 +6,37 @@ use crate::store::Kind;
 use slint::Model;
 
 #[test]
+fn ready_updates_wait_until_home_is_idle_and_can_be_dismissed() {
+    use i_slint_backend_testing::ElementHandle;
+    use slint::platform::PointerEventButton;
+
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = MainWindow::new().unwrap();
+    settings_page::apply(
+        &ui,
+        &Settings {
+            language: "en".into(),
+            ..Settings::default()
+        },
+    );
+    ui.window().set_size(slint::LogicalSize::new(760.0, 540.0));
+    ui.show().unwrap();
+    let app = ui.app();
+    app.set_settings(true);
+    app.set_update_version("9.8.7".into());
+    app.set_update_pending(true);
+    app.set_update_phase(UpdatePhase::Ready);
+    let later = || ElementHandle::find_by_accessible_label(&ui, "Later").next();
+    assert!(later().is_none());
+    app.set_settings(false);
+    i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(20));
+    later().unwrap().mock_single_click(PointerEventButton::Left);
+    assert!(!app.get_update_pending());
+    assert!(!app.get_update_panel());
+    assert_eq!(app.get_update_phase(), UpdatePhase::Ready);
+}
+
+#[test]
 fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
     use i_slint_backend_testing::ElementHandle;
     use std::time::Duration;

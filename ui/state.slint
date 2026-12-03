@@ -4,6 +4,7 @@ import { AppRow, CaptureRow, LaunchResultRow, OpenProgramRow, PickerRow, Resourc
 export enum AboutLink { source, issues, releases, license }
 
 export enum Page { home, details, capture, launch, review }
+export enum UpdatePhase { idle, checking, available, downloading, ready, opening, opened, current, failed }
 
 // Shared application state. MainWindow re-exposes these members to Rust, and the pages
 // read and call them directly instead of threading every property through each file.
@@ -70,6 +71,13 @@ export global App {
     in-out property <bool> check-open-items: true;
     in-out property <string> data-folder;
     in-out property <string> version;
+    in-out property <bool> auto-updates;
+    in-out property <bool> update-supported;
+    in-out property <UpdatePhase> update-phase;
+    in-out property <string> update-version;
+    in-out property <string> update-error;
+    in-out property <bool> update-panel;
+    in-out property <bool> update-pending;
 
     // Drafts that survive switching between sub-pages.
     in-out property <string> draft-name;
@@ -114,6 +122,10 @@ export global App {
     callback set-language(int);
     callback set-appearance(int);
     callback set-check-open-items(bool);
+    callback set-auto-updates(bool);
+    callback check-update(bool);
+    callback download-update();
+    callback open-update();
     callback open-data-folder();
     callback open-link(AboutLink);
     callback open-installed();

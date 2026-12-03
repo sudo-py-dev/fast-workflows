@@ -1,0 +1,59 @@
+import { App, UpdatePhase } from "../state.slint";
+import { Action, Icons, Row, Spacer } from "../components.slint";
+import { Theme } from "../theme.slint";
+import { WorkspaceDialog } from "workspace-dialogs.slint";
+
+export component UpdateDialog inherits WorkspaceDialog {
+    property <UpdatePhase> phase: App.update-phase;
+    property <bool> offer: root.phase == UpdatePhase.available || root.phase == UpdatePhase.ready;
+    title: root.offer ? @tr("Fast Workflows {0} is available", App.update-version) : @tr("Software update");
+    panel-height: 200px;
+    error-message: App.update-error;
+    dismissed => {
+        App.update-pending = false;
+        App.update-panel = false;
+    }
+    focus-content => { dismiss.focus(); }
+
+    Text {
+        text: root.phase == UpdatePhase.checking ? @tr("Checking for updates…")
+            : root.phase == UpdatePhase.available ? @tr("Download the update to verify it before opening the installer.")
+            : root.phase == UpdatePhase.downloading ? @tr("Downloading and verifying the update…")
+            : root.phase == UpdatePhase.ready ? @tr("The download is verified. Open the installer when you’re ready.")
+            : root.phase == UpdatePhase.opening ? @tr("Opening the verified installer…")
+            : root.phase == UpdatePhase.opened ? @tr("Complete installation, then reopen Fast Workflows.")
+            : root.phase == UpdatePhase.current ? @tr("You’re up to date.")
+            : @tr("You can try again when you’re ready.");
+        color: Theme.secondary;
+        font-size: Theme.font-body;
+        horizontal-alignment: Theme.start;
+        wrap: word-wrap;
+        vertical-stretch: 1;
+    }
+
+    Row {
+        Spacer { }
+        dismiss := Action {
+            text: root.offer ? @tr("Later") : @tr("Dismiss");
+            quiet: root.offer || root.phase == UpdatePhase.failed;
+            clicked => { root.dismissed(); }
+        }
+        if root.phase == UpdatePhase.available: Action {
+            text: @tr("Download update");
+            icon: Icons.refresh;
+            primary: true;
+            clicked => { App.download-update(); }
+        }
+        if root.phase == UpdatePhase.ready: Action {
+            text: @tr("Open installer");
+            icon: Icons.open;
+            primary: true;
+            clicked => { App.open-update(); }
+        }
+        if root.phase == UpdatePhase.failed: Action {
+            text: @tr("Retry");
+            primary: true;
+            clicked => { App.check-update(false); }
+        }
+    }
+}
