@@ -524,14 +524,14 @@ msgid "Add"
 msgstr "הוסף"
 
 #: ui/pages/home.slint:65
-msgctxt "WorkspaceTile"
+msgctxt "WorkspaceListRow"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "פריט אחד"
 msgstr[1] "{n} פריטים"
 
 #: ui/pages/home.slint:77
-msgctxt "WorkspaceTile"
+msgctxt "WorkspaceListRow"
 msgid "Launch"
 msgstr "שגר"
 
@@ -1490,7 +1490,7 @@ msgid_plural "{n} saved workspaces"
 msgstr[0] "סביבת עבודה שמורה אחת"
 msgstr[1] "{n} סביבות עבודה שמורות"
 
-msgctxt "WorkspaceTile"
+msgctxt "WorkspaceListRow"
 msgid "No items yet"
 msgstr "אין עדיין פריטים"
 
@@ -1525,7 +1525,7 @@ msgid "Details for {0}"
 msgstr "פרטים עבור {0}"
 
 #: ui/pages/home.slint
-msgctxt "WorkspaceTile"
+msgctxt "WorkspaceListRow"
 msgid "Launch {0}"
 msgstr "הפעלת {0}"
 

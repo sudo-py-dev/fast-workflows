@@ -600,9 +600,8 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     assert_eq!(app.get_workspaces().row_count(), 1);
     type_text("plan");
     assert_eq!(app.get_workspace_query(), "plan");
-    // From the header search field, tab past the in-field clear button and the
-    // Capture, New workspace and Settings actions to reach the workspace card.
-    for _ in 0..5 {
+    // Search is followed by its clear button and the first matching workspace.
+    for _ in 0..2 {
         press(Key::Tab.into());
     }
     press(Key::Return.into());

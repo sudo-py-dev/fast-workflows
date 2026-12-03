@@ -586,13 +586,13 @@ msgctxt "WorkspaceSettingsDialog"
 msgid "Save"
 msgstr ""
 
-#: ui/pages/home.slint:88
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:81
+msgctxt "WorkspaceListRow"
 msgid "No items yet"
 msgstr ""
 
-#: ui/pages/home.slint:89
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:82
+msgctxt "WorkspaceListRow"
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
@@ -608,13 +608,13 @@ msgctxt "WorkspaceTile"
 msgid "Details for {0}"
 msgstr ""
 
-#: ui/pages/home.slint:109
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:94
+msgctxt "WorkspaceListRow"
 msgid "Launch"
 msgstr ""
 
-#: ui/pages/home.slint:110
-msgctxt "WorkspaceTile"
+#: ui/pages/home.slint:95
+msgctxt "WorkspaceListRow"
 msgid "Launch {0}"
 msgstr ""
 
