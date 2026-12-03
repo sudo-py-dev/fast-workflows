@@ -581,27 +581,33 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
             ..Default::default()
         },
     ]));
-    click("Add Captured link");
-    assert!(
-        ElementHandle::find_by_accessible_label(&ui, "Captured link added")
-            .any(|element| element.accessible_role() == Some(AccessibleRole::Text))
-    );
+    click("Captured link");
+    assert_eq!(control("Captured link").accessible_checked(), Some(true));
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
-    assert!(app.invoke_edit_staged_capture(0, "Reviewed link".into(), "".into()));
-    click("Add all");
+    click("Edit Captured link");
+    control("Item name");
+    assert!(app.invoke_edit_staged_capture(0, "Captured link reviewed".into(), "".into()));
+    assert_eq!(
+        app.get_staged_capture().row_data(0).unwrap().name,
+        "Captured link reviewed"
+    );
+    assert_eq!(
+        app.get_capture_rows().row_data(0).unwrap().chosen_name,
+        "Captured link reviewed"
+    );
+    click("Select all");
     assert_eq!(app.get_staged_capture().row_count(), 2);
     assert_eq!(
         app.get_staged_capture().row_data(0).unwrap().name,
-        "Reviewed link"
+        "Captured link reviewed"
     );
     assert_eq!(app.get_resources().row_count(), 2);
     assert_eq!(control("Save 2 items").accessible_enabled(), Some(true));
-    assert_eq!(control("Add all").accessible_enabled(), Some(false));
-    click("Remove Second captured link");
-    assert_eq!(control("Add all").accessible_enabled(), Some(true));
-    click("Remove Reviewed link");
-    control("Add Captured link");
-    click("Add Captured link");
+    click("Select none");
+    assert_eq!(app.get_staged_capture().row_count(), 0);
+    // Unselecting forgets the chosen name.
+    assert_eq!(control("Captured link").accessible_checked(), Some(false));
+    click("Captured link");
     click("Back");
     assert!(app.get_confirm_discard_capture());
     press(Key::Escape.into());
@@ -675,20 +681,18 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
         target: "https://fresh.example".into(),
         ..Default::default()
     }]));
-    click("Add Fresh link");
-    click("Destination type");
-    click("New workspace");
+    click("Fresh link");
+    click("Save to a new workspace");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
     click("New workspace name");
     type_text("  ");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
     type_text("From Capture");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
-    click("Destination type");
-    click("Existing workspace");
+    click("Save to an existing workspace");
     control("Workspace to save to");
-    click("Destination type");
-    click("New workspace");
+    click("Save to a new workspace");
+    // The typed name is kept while switching back and forth.
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
     click("Save 1 item");
     assert_eq!(app.get_page(), Page::Home);

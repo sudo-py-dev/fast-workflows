@@ -1,56 +1,85 @@
+// Capture: one checklist of what is open, then where to save the chosen items.
 import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { CaptureRow } from "../types.slint";
-import { Action, ChoiceMenu, Caption, Card, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField, TickBox } from "../components.slint";
+import { Action, Caption, Card, ChoiceMenu, Chip, EmptyState, Field, IconAction, Icons, Inset, ItemIcon, ItemText, ListRow, PageHeader, Row, Spacer, TextField, TickBox } from "../components.slint";
 
-component StagedItem inherits VerticalLayout {
+// A found item. Checking it selects it for saving; a selected item can be renamed first.
+component CaptureItem inherits VerticalLayout {
     in property <CaptureRow> data;
     in property <int> index;
     in property <bool> last;
-    in property <bool> duplicate;
+    in property <bool> show-duplicate;
     in property <bool> skip-duplicates;
-    property <bool> editing;
+    property <bool> editing: root.editing-requested && root.data.staged;
+    property <bool> editing-requested;
+    property <string> draft-name;
+    property <string> shown-name: root.data.chosen-name != "" ? root.data.chosen-name : root.data.name;
+
+    function toggle(on: bool) {
+        if on {
+            App.stage-capture(root.index);
+        } else {
+            root.editing-requested = false;
+            App.unstage-capture(root.index);
+        }
+    }
+
+    function save-name() {
+        if App.edit-staged-capture(root.index, root.draft-name, "") {
+            root.editing-requested = false;
+        }
+    }
 
     ListRow {
-        last: root.last || root.editing;
+        last: root.last && !root.editing;
+        interactive: !App.busy;
+        activated => {
+            selection.focus();
+            root.toggle(!root.data.staged);
+        }
+        selection := TickBox {
+            checked: root.data.staged;
+            enabled: !App.busy;
+            label: root.shown-name;
+            toggled(on) => { root.toggle(on); }
+        }
         ItemIcon {
             kind: root.data.kind-index;
             icon: root.data.icon;
         }
-        VerticalLayout {
-            horizontal-stretch: 1;
-            min-width: 0px;
-            ItemText {
-                name: root.data.name;
-                target: root.data.target;
-            }
-            if root.duplicate: Caption {
-                text: root.skip-duplicates ? @tr("Already saved · Skipped") : @tr("Already saved");
-                accessible-role: text;
-            }
+        ItemText {
+            name: root.shown-name;
+            target: root.data.target;
         }
-        IconAction {
+        if root.show-duplicate && root.data.duplicate: Chip {
+            max-width: 220px;
+            text: root.data.staged && root.skip-duplicates ? @tr("Already saved · Skipped") : @tr("Already saved");
+            fill: Theme.subtle;
+            ink: Theme.muted;
+            accessible-role: text;
+            accessible-label: self.text;
+        }
+        if root.data.staged: IconAction {
             icon: root.editing ? Icons.close : Icons.edit;
-            label: root.editing ? @tr("Close editor") : @tr("Edit {0}", root.data.name);
+            label: root.editing ? @tr("Close editor") : @tr("Edit {0}", root.shown-name);
             enabled: !App.busy;
-            clicked => { root.editing = !root.editing; }
-        }
-        IconAction {
-            icon: Icons.trash;
-            label: @tr("Remove {0}", root.data.name);
-            danger: true;
-            enabled: !App.busy;
-            clicked => { App.unstage-capture(root.index); }
+            clicked => {
+                root.draft-name = root.shown-name;
+                root.editing-requested = !root.editing;
+            }
         }
     }
 
     if root.editing: Inset {
         Field {
             label: @tr("Name");
-            staged-name := TextField {
-                text: root.data.name;
+            TextField {
+                text <=> root.draft-name;
                 label: @tr("Item name");
+                init => { self.focus(); }
+                accepted => { root.save-name(); }
             }
         }
         Row {
@@ -58,162 +87,93 @@ component StagedItem inherits VerticalLayout {
             Action {
                 text: @tr("Cancel");
                 quiet: true;
-                clicked => { root.editing = false; }
+                clicked => { root.editing-requested = false; }
             }
             Action {
                 text: @tr("Save");
                 primary: true;
                 enabled: !App.busy;
-                clicked => {
-                    if App.edit-staged-capture(root.index, staged-name.text, root.data.description) {
-                        root.editing = false;
-                    }
-                }
+                clicked => { root.save-name(); }
             }
         }
     }
 }
 
-component FoundCard inherits Card {
-    horizontal-stretch: 1;
-    min-width: 0px;
-    preferred-width: 0px;
-    Row {
-        height: Theme.control;
-        SectionTitle {
-            text: App.busy ? @tr("Found") : @tr("Found ({0})", App.capture-rows.length);
-            horizontal-stretch: 1;
-        }
-        if !App.busy && App.capture-rows.length > 0: Action {
-            text: @tr("Add all");
-            icon: Icons.plus;
-            enabled: App.capture-rows.length > App.capture-found-staged-count;
-            clicked => { App.stage-all-capture(); }
-        }
-    }
-    if App.busy: EmptyState {
-        vertical-stretch: 1;
-        icon: Icons.search;
-        title: @tr("Looking for open items…");
-    }
-    if !App.busy && App.capture-rows.length == 0: EmptyState {
-        vertical-stretch: 1;
-        icon: Icons.capture;
-        title: @tr("Nothing open was found");
-        body: @tr("Open the apps and folders you want, then scan again.");
-    }
-    if !App.busy && App.capture-rows.length > 0: ListView {
-        vertical-stretch: 1;
-        for item[index] in App.capture-rows: ListRow {
-            last: index == App.capture-rows.length - 1;
-            ItemIcon {
-                kind: item.kind-index;
-                icon: item.icon;
-            }
-            ItemText {
-                name: item.name;
-                target: item.target;
-            }
-            if item.staged: Caption {
-                text: @tr("Added");
-                min-width: self.preferred-width;
-                accessible-role: text;
-                accessible-label: @tr("{0} added", item.name);
-            }
-            if !item.staged: IconAction {
-                icon: Icons.plus;
-                label: @tr("Add {0}", item.name);
-                clicked => { App.stage-capture(index); }
-            }
-        }
-    }
-}
-
-component SaveCard inherits Card {
+// Where to save, and the page's main action at the trailing end.
+component SaveBar inherits VerticalLayout {
+    in-out property <bool> choose-new;
+    in-out property <bool> allow-duplicates;
+    in property <bool> new-workspace;
     property <string> new-name;
-    property <int> destination;
-    property <bool> new-workspace: !App.details && (App.workspace-names.length == 0 || root.destination == 1);
     property <bool> valid-name: App.valid-capture-name(root.new-name);
-    property <int> save-count: root.new-workspace || allow-duplicates.checked
+    property <bool> has-duplicates: !root.new-workspace && App.capture-new-count < App.staged-capture.length;
+    property <int> save-count: root.new-workspace || root.allow-duplicates
         ? App.staged-capture.length : App.capture-new-count;
-    horizontal-stretch: 1;
-    min-width: 0px;
-    preferred-width: 0px;
-    SectionTitle {
-        height: Theme.control;
-        text: @tr("To save ({0})", App.staged-capture.length);
-    }
+    spacing: Theme.space-3;
 
-    if !App.details && App.workspace-names.length > 0: Field {
-        label: @tr("Save to");
-        ChoiceMenu {
-            choices: [@tr("Existing workspace"), @tr("New workspace")];
-            current-index: root.destination;
+    // Hints sit above the controls so the save row keeps one steady height.
+    if root.has-duplicates || (App.staged-capture.length > 0 && root.save-count == 0): Row {
+        if root.has-duplicates: TickBox {
+            checked: root.allow-duplicates;
+            toggled(on) => { root.allow-duplicates = on; }
             enabled: !App.busy;
-            field-label: @tr("Destination type");
-            selected(index) => { root.destination = index; }
+            text: @tr("Also add items already in the workspace");
+        }
+        Spacer { }
+        if App.staged-capture.length > 0 && root.save-count == 0: Caption {
+            text: @tr("No new items to save. Choose more items or allow duplicates.");
+            accessible-role: text;
         }
     }
-    if !root.new-workspace: Field {
-        label: @tr("Workspace");
-        ChoiceMenu {
+
+    Row {
+        Text {
+            text: @tr("Save to");
+            color: Theme.secondary;
+            font-size: Theme.font-body;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+        if !root.new-workspace: ChoiceMenu {
+            max-width: 320px;
             choices: App.workspace-names;
             current-index: App.selected;
             enabled: !App.details && !App.busy;
             field-label: @tr("Workspace to save to");
             selected(index) => { App.select-workspace(index); }
         }
-    }
-    if root.new-workspace: Field {
-        label: @tr("New workspace name");
-        TextField {
+        if root.new-workspace: TextField {
+            max-width: 320px;
             text <=> root.new-name;
             placeholder: @tr("New workspace name");
+            label: @tr("New workspace name");
             enabled: !App.busy;
+            init => {
+                if App.workspace-names.length > 0 {
+                    self.focus();
+                }
+            }
         }
-        if !root.valid-name: Caption {
-            text: @tr("Enter a workspace name to save.");
-            wrap: word-wrap;
-            accessible-role: text;
+        if !App.details && App.workspace-names.length > 0: IconAction {
+            icon: root.choose-new ? Icons.close : Icons.plus;
+            label: root.choose-new ? @tr("Save to an existing workspace") : @tr("Save to a new workspace");
+            enabled: !App.busy;
+            clicked => { root.choose-new = !root.choose-new; }
         }
-    }
-
-    if App.staged-capture.length == 0: EmptyState {
-        vertical-stretch: 1;
-        icon: Icons.plus;
-        title: @tr("Nothing selected");
-        body: @tr("Add found items to save them to the workspace.");
-    }
-    if App.staged-capture.length > 0: ListView {
-        vertical-stretch: 1;
-        for item[index] in App.staged-capture: StagedItem {
-            data: item;
-            duplicate: !root.new-workspace && item.duplicate;
-            skip-duplicates: !allow-duplicates.checked;
-            index: index;
-            last: index == App.staged-capture.length - 1;
-        }
-    }
-
-    allow-duplicates := TickBox {
-        visible: !root.new-workspace && App.capture-new-count < App.staged-capture.length;
-        enabled: !App.busy;
-        text: @tr("Also add items already in the workspace");
-    }
-    if App.staged-capture.length > 0 && root.save-count == 0: Caption {
-        text: @tr("No new items to save. Choose more items or allow duplicates.");
-        wrap: word-wrap;
-        accessible-role: text;
-    }
-    Row {
         Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            enabled: !App.busy;
+            clicked => { App.back(); }
+        }
         Action {
             text: @tr("Save {n} item" | "Save {n} items" % root.save-count);
             icon: Icons.check;
             primary: true;
             enabled: !App.busy && root.save-count > 0 && (root.new-workspace ? root.valid-name : App.selected >= 0);
             clicked => {
-                if App.save-capture(!root.new-workspace && allow-duplicates.checked, root.new-workspace ? root.new-name : "") {
+                if App.save-capture(!root.new-workspace && root.allow-duplicates, root.new-workspace ? root.new-name : "") {
                     App.capture = false;
                 }
             }
@@ -223,20 +183,39 @@ component SaveCard inherits Card {
 
 export component CapturePage inherits VerticalLayout {
     spacing: Theme.space-4;
+    property <int> found: App.capture-rows.length;
+    property <bool> all-selected: root.found > 0 && App.capture-found-staged-count == root.found;
+    property <bool> choose-new;
+    property <bool> allow-duplicates;
+    property <bool> new-workspace: !App.details && (App.workspace-names.length == 0 || root.choose-new);
 
     PageHeader {
         title: @tr("Capture open items");
+        subtitle: App.busy || root.found == 0
+            ? ""
+            : @tr("{0} of {1} selected", App.capture-found-staged-count, root.found);
+        if !App.busy && root.found > 1: Action {
+            text: root.all-selected ? @tr("Select none") : @tr("Select all");
+            quiet: true;
+            clicked => {
+                if root.all-selected {
+                    App.unstage-all-capture();
+                } else {
+                    App.stage-all-capture();
+                }
+            }
+        }
+        if App.all-tabs-scan-supported: IconAction {
+            icon: Icons.link;
+            label: @tr("Scan all browser tabs");
+            enabled: !App.busy;
+            clicked => { App.scan-resources(true); }
+        }
         IconAction {
             icon: Icons.refresh;
             label: @tr("Scan again");
             enabled: !App.busy;
             clicked => { App.scan-resources(false); }
-        }
-        if App.all-tabs-scan-supported: Action {
-            text: @tr("Scan all browser tabs");
-            icon: Icons.link;
-            enabled: !App.busy;
-            clicked => { App.scan-resources(true); }
         }
     }
 
@@ -245,13 +224,41 @@ export component CapturePage inherits VerticalLayout {
         wrap: word-wrap;
     }
 
-    // The cards hold wrapping text, so this is a plain layout; what was found comes first
-    // in the reading direction.
-    HorizontalLayout {
+    Card {
         vertical-stretch: 1;
-        spacing: Theme.space-4;
-        if !Theme.rtl: FoundCard { }
-        SaveCard { }
-        if Theme.rtl: FoundCard { }
+        pad: Theme.space-2;
+
+        if App.busy: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.search;
+            title: @tr("Looking for open items…");
+        }
+        if !App.busy && root.found == 0: EmptyState {
+            vertical-stretch: 1;
+            icon: Icons.capture;
+            title: @tr("Nothing open was found");
+            body: @tr("Open the apps and folders you want, then scan again.");
+            Action {
+                text: @tr("Scan again");
+                icon: Icons.refresh;
+                clicked => { App.scan-resources(false); }
+            }
+        }
+        if !App.busy && root.found > 0: ListView {
+            vertical-stretch: 1;
+            for item[index] in App.capture-rows: CaptureItem {
+                data: item;
+                index: index;
+                last: index == root.found - 1;
+                show-duplicate: !root.new-workspace;
+                skip-duplicates: !root.allow-duplicates;
+            }
+        }
+    }
+
+    if root.found > 0 || App.staged-capture.length > 0: SaveBar {
+        choose-new <=> root.choose-new;
+        allow-duplicates <=> root.allow-duplicates;
+        new-workspace: root.new-workspace;
     }
 }

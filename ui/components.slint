@@ -1289,7 +1289,7 @@ export component TooltipLayer inherits Rectangle {
 
 // An on/off switch in the theme's colors, for settings that apply immediately.
 export component Toggle inherits Rectangle {
-    in-out property <bool> checked;
+    in property <bool> checked;
     in property <string> label;
     callback toggled(bool);
     width: 40px;
@@ -1307,9 +1307,10 @@ export component Toggle inherits Rectangle {
     border-color: Theme.accent;
     animate background { duration: Theme.motion-fast; }
 
+    // Like TickBox, the owner updates `checked` from `toggled`, so the switch keeps showing
+    // the saved setting (for example when saving it fails).
     function flip() {
-        root.checked = !root.checked;
-        root.toggled(root.checked);
+        root.toggled(!root.checked);
     }
 
     Rectangle {
@@ -1341,8 +1342,10 @@ export component Toggle inherits Rectangle {
 }
 
 // A check box in the theme's colors. The label, when given, follows the reading direction.
+// The owner keeps `checked` in its own state from `toggled`. The box never sets it itself, so
+// a binding such as `checked: row.checked` keeps following the model after a click.
 export component TickBox inherits Row {
-    in-out property <bool> checked;
+    in property <bool> checked;
     in property <string> text;
     in property <string> label: root.text;
     in property <bool> enabled: true;
@@ -1353,8 +1356,7 @@ export component TickBox inherits Row {
 
     function flip() {
         if root.enabled {
-            root.checked = !root.checked;
-            root.toggled(root.checked);
+            root.toggled(!root.checked);
         }
     }
 

@@ -101,10 +101,13 @@ export global App {
     callback remove-resource(int);
     callback filter-picker(string);
     callback scan-resources(bool);
+    // Capture callbacks take the index of a found row.
     callback stage-capture(int);
     callback stage-all-capture();
     callback unstage-capture(int);
+    callback unstage-all-capture();
     callback edit-staged-capture(int, string, string) -> bool;
+    callback refresh-capture();
     in-out property <int> capture-new-count;
     in-out property <int> capture-found-staged-count;
     pure callback valid-capture-name(string) -> bool;
