@@ -44,6 +44,8 @@ export struct OpenProgramRow {
 export struct CaptureRow {
     staged: bool,
     duplicate: bool,
+    // On a found row: the name chosen for it while selected, or empty.
+    chosen-name: string,
     description: string,
     kind-index: int,
     icon: image,

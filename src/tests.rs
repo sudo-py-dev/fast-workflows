@@ -564,20 +564,50 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Cancel");
 
     app.set_capture(true);
-    app.set_capture_rows(model(vec![CaptureRow {
-        name: "Captured link".into(),
-        target: "https://capture.example".into(),
-        ..Default::default()
-    }]));
-    click("Add Captured link");
-    assert!(
-        ElementHandle::find_by_accessible_label(&ui, "Captured link added")
-            .any(|element| element.accessible_role() == Some(AccessibleRole::Text))
-    );
+    app.set_capture_rows(model(vec![
+        CaptureRow {
+            name: "Captured link".into(),
+            target: "https://capture.example".into(),
+            ..Default::default()
+        },
+        CaptureRow {
+            name: "Second captured link".into(),
+            target: "https://second.example".into(),
+            ..Default::default()
+        },
+        CaptureRow {
+            name: "Same target".into(),
+            target: "https://second.example".into(),
+            ..Default::default()
+        },
+    ]));
+    click("Captured link");
+    assert_eq!(control("Captured link").accessible_checked(), Some(true));
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
-    click("Remove Captured link");
-    control("Add Captured link");
-    click("Add Captured link");
+    click("Edit Captured link");
+    control("Item name");
+    assert!(app.invoke_edit_staged_capture(0, "Captured link reviewed".into(), "".into()));
+    assert_eq!(
+        app.get_staged_capture().row_data(0).unwrap().name,
+        "Captured link reviewed"
+    );
+    assert_eq!(
+        app.get_capture_rows().row_data(0).unwrap().chosen_name,
+        "Captured link reviewed"
+    );
+    click("Select all");
+    assert_eq!(app.get_staged_capture().row_count(), 2);
+    assert_eq!(
+        app.get_staged_capture().row_data(0).unwrap().name,
+        "Captured link reviewed"
+    );
+    assert_eq!(app.get_resources().row_count(), 2);
+    assert_eq!(control("Save 2 items").accessible_enabled(), Some(true));
+    click("Select none");
+    assert_eq!(app.get_staged_capture().row_count(), 0);
+    // Unselecting forgets the chosen name.
+    assert_eq!(control("Captured link").accessible_checked(), Some(false));
+    click("Captured link");
     click("Back");
     assert!(app.get_confirm_discard_capture());
     press(Key::Escape.into());
@@ -595,22 +625,29 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     press(Key::Escape.into());
     assert!(!app.get_apps());
 
-    click("Workspace settings");
+    assert!(app.invoke_save_details("Planning".into(), "Notes".into()));
+    app.invoke_reset_details();
+    click("Back");
+    assert_eq!(app.get_page(), Page::Home);
+    click("Actions for Planning");
     click("Delete workspace");
     assert!(app.get_confirm_delete());
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
-    assert!(app.get_workspace_settings());
-    // Set the draft directly: the dialog's open-focus timer would steal the
-    // field's focus mid-typing in the mock-time test backend. UI typing is
-    // covered by the new-workspace and search steps above.
-    app.set_draft_description("Notes".into());
-    click("Save");
-    assert!(!app.get_workspace_settings());
+    assert_eq!(app.get_page(), Page::Home);
+    click("Actions for Planning");
+    click("Rename workspace");
+    assert!(app.get_renaming_workspace());
+    assert_eq!(control("Rename").accessible_enabled(), Some(false));
+    type_text("Planning board");
+    press(Key::Return.into());
+    assert!(!app.get_renaming_workspace());
+    assert_eq!(app.get_page(), Page::Home);
 
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let workspace = &saved.workspaces[0];
+    assert_eq!(workspace.name, "Planning board");
     assert_eq!(workspace.description.as_deref(), Some("Notes"));
     assert_eq!(
         saved.items[&workspace.items[0].item_id].target,
@@ -618,7 +655,6 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     );
 
     // Search works with one workspace, and clearing a failed search restores keyboard focus.
-    click("Back");
     click("Search workspaces");
     type_text("missing");
     assert_eq!(app.get_workspaces().row_count(), 0);
@@ -645,20 +681,18 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
         target: "https://fresh.example".into(),
         ..Default::default()
     }]));
-    click("Add Fresh link");
-    click("Destination type");
-    click("New workspace");
+    click("Fresh link");
+    click("Save to a new workspace");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
     click("New workspace name");
     type_text("  ");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(false));
     type_text("From Capture");
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
-    click("Destination type");
-    click("Existing workspace");
+    click("Save to an existing workspace");
     control("Workspace to save to");
-    click("Destination type");
-    click("New workspace");
+    click("Save to a new workspace");
+    // The typed name is kept while switching back and forth.
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
     click("Save 1 item");
     assert_eq!(app.get_page(), Page::Home);
@@ -670,17 +704,19 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     assert!(saved.workspaces.last().unwrap().items.is_empty());
-    app.invoke_open_details(0);
+    click("Back");
+    app.set_workspace_query("".into());
+    app.invoke_filter_workspaces("".into());
 
     // A failed write keeps the workspace and leaves its confirmation open.
     std::fs::remove_file(&path).unwrap();
     std::fs::create_dir(&path).unwrap();
-    click("Workspace settings");
+    click("Actions for Planning board");
     click("Delete workspace");
     click("Delete");
     assert!(app.get_confirm_delete());
     assert_eq!(app.get_status_tone(), 2);
-    assert_eq!(app.get_workspace_name(), "Planning");
+    assert_eq!(app.get_workspace_name(), "Planning board");
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
 }

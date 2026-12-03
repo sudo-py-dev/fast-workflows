@@ -1,10 +1,10 @@
-import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.slint";
+import { AddResourceDialog, NewWorkspaceDialog, RenameWorkspaceDialog } from "pages/workspace-dialogs.slint";
 import { Theme } from "theme.slint";
 import { TitleBar } from "title-bar.slint";
 import { App, AboutLink, Page, UpdatePhase } from "state.slint";
 import { Action, ConfirmDialog, Icons, StatusBar, Tooltip, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
-import { DetailsPage, EditResourceDialog, WorkspaceSettingsDialog } from "pages/details.slint";
+import { DetailsPage, EditResourceDialog } from "pages/details.slint";
 import { CapturePage } from "pages/capture.slint";
 import { CopyItemsDialog } from "pages/picker.slint";
 import { LaunchPage, ReviewPage } from "pages/launch.slint";
@@ -77,7 +77,7 @@ export component MainWindow inherits Window {
     }
 
     property <bool> other-dialog-open: App.creating-workspace || App.adding-kind >= 0 || App.editing-item >= 0
-        || App.settings || App.apps || App.picker || App.workspace-settings || App.confirm-delete || App.confirm-discard-capture;
+        || App.settings || App.apps || App.picker || App.renaming-workspace || App.confirm-delete || App.confirm-discard-capture;
     property <bool> update-visible: App.update-panel
         || (App.update-pending && App.update-phase == UpdatePhase.ready
             && !root.other-dialog-open && !App.confirm-discard
@@ -133,7 +133,7 @@ export component MainWindow inherits Window {
             height: parent.height;
         }
 
-        if App.workspace-settings && !App.confirm-delete: WorkspaceSettingsDialog {
+        if App.renaming-workspace: RenameWorkspaceDialog {
             width: parent.width;
             height: parent.height;
         }

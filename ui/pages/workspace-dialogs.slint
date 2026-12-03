@@ -138,6 +138,50 @@ export component NewWorkspaceDialog inherits WorkspaceDialog {
     }
 }
 
+export component RenameWorkspaceDialog inherits WorkspaceDialog {
+    title: @tr("Rename workspace");
+    panel-height: 216px;
+    property <bool> can-rename: !App.busy && App.draft-name != "" && App.draft-name != App.workspace-name;
+    dismissed => {
+        App.reset-details();
+        App.renaming-workspace = false;
+    }
+    focus-content => {
+        workspace-name.focus();
+        workspace-name.select-all();
+    }
+
+    function rename() {
+        if root.can-rename && App.save-details(App.draft-name, App.draft-description) {
+            root.dismissed();
+        }
+    }
+
+    Field {
+        label: @tr("Name");
+        workspace-name := TextField {
+            text <=> App.draft-name;
+            label: @tr("Workspace name");
+            accepted => { root.rename(); }
+        }
+    }
+    Row {
+        spacing: Theme.space-2;
+        Spacer { }
+        Action {
+            text: @tr("Cancel");
+            quiet: true;
+            clicked => { root.dismissed(); }
+        }
+        Action {
+            text: @tr("Rename");
+            primary: true;
+            enabled: root.can-rename;
+            clicked => { root.rename(); }
+        }
+    }
+}
+
 export component ResourceTargetField inherits Field {
     in property <int> kind;
     property <string> target-label: root.kind == 0 ? @tr("Address") : @tr("Full path");

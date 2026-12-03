@@ -17,7 +17,7 @@
 
 </div>
 
-![Fast Workflows demo showing how to select two items from a workspace, launch them, and review the results](docs/media/fast-workflows-launch.gif)
+![Fast Workflows demo showing how to capture open apps, folders, and tabs into a new workspace, then reopen it from Home](docs/media/fast-workflows-launch.gif)
 
 ## Install
 
@@ -43,9 +43,9 @@ The workflows below describe the current source. Some controls may appear in a l
 
 1. Choose **New workspace** and name it, for example *Client review*.
 2. Open **Add item** to add an installed app, a website link, a file, or a folder. Use **Copy from other workspaces** to reuse items you’ve saved before.
-3. Choose **Launch** on the workspace card to open all its items. To open a subset, open **Details**, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
+3. Choose the play button on the workspace row to open all its items. To open a subset, open the workspace, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
 
-In **Details**, use an item’s **…** menu to edit its name, description, or supported **Open with** preference, or to move it up or down. The trash button removes the saved entry from the workspace. Use **Workspace settings** to rename the workspace or add a description you can search for from Home.
+Use a workspace’s **…** menu on Home to rename or delete it. Inside a workspace, an item’s **…** menu lets you edit its name, address or path, and supported **Open with** preference, move the item, or remove it from the workspace.
 
 **Skip what is already open** is on by default. Fast Workflows skips apps, folders, and links it can detect as already open. When every selected item is unavailable, the launch results expand automatically and show each reason with an **Edit** action.
 
@@ -53,8 +53,8 @@ In **Details**, use an item’s **…** menu to edit its name, description, or s
 
 Use **Capture** on Home when you’ve already opened the items you want to save.
 
-1. Click the plus beside a found item to stage it. You can edit its name and description before saving.
-2. Choose an **Existing workspace** or enter a name for a **New workspace**.
+1. Check the items you want, or use **Select all**. Use the pencil on a checked item to rename it before saving.
+2. Under **Save to**, pick a workspace, or use the plus beside it to name a new one.
 3. Review the Save count. Items already in the destination are marked and skipped by default. Enable **Also add items already in the workspace** to include them.
 
 | Platform | What Capture can find |
