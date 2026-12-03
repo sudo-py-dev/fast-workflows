@@ -145,13 +145,13 @@ fn preview() {
     let names = if rtl {
         [
             "פוקוס של בוקר",
-            "סקירת לקוח — עיצוב מחדש",
+            "סקירת לקוח: עיצוב מחדש",
             "קריאה לסוף השבוע",
         ]
     } else {
         [
             "Morning focus",
-            "Client review — Northwind redesign",
+            "Client review: Northwind redesign",
             "Weekend reading",
         ]
     };

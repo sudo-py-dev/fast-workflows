@@ -17,7 +17,7 @@
 
 </div>
 
-![Fast Workflows demo showing how to select two items from a workspace, launch them, and review the results](docs/media/fast-workflows-launch.gif)
+![Fast Workflows demo showing how to capture open apps, folders, and tabs into a new workspace, then reopen it from Home](docs/media/fast-workflows-launch.gif)
 
 ## Install
 
