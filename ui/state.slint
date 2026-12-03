@@ -99,7 +99,7 @@ export global App {
     pure callback valid-capture-name(string) -> bool;
     callback save-capture(bool, string) -> bool;
     callback copy-resource(int, int, bool) -> bool;
-    callback edit-resource(int, string, string, string) -> bool;
+    callback edit-resource(int, string, string, string, string) -> bool;
     callback move-resource(int, int);
     callback toggle-resource(int, bool);
     callback select-all-resources(bool);
@@ -127,8 +127,12 @@ export global App {
         draft-description = description;
     }
 
-    public function accept-picked-path(purpose: int, path: string) {
-        draft-target = path;
+    public function begin-item-edit(index: int) {
+        if index >= 0 && index < resources.length {
+            status = "";
+            draft-target = resources[index].target;
+            editing-item = index;
+        }
     }
 
     public function open-details(index: int) {

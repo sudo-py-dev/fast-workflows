@@ -433,25 +433,32 @@ fn connect_resource_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
     let weak = ui.as_weak();
     let session = state.clone();
     ui.app()
-        .on_edit_resource(move |index, input, description, handler| {
+        .on_edit_resource(move |index, input, target, description, handler| {
             let Some(ui) = weak.upgrade() else {
                 return false;
             };
             session
                 .borrow_mut()
                 .change(&ui, &tr!("Item saved."), |draft, current| {
-                    let member = draft.workspaces[selected(current)?]
+                    let workspace = selected(current)?;
+                    let index = usize::try_from(index)?;
+                    let member = draft.workspaces[workspace]
                         .items
-                        .get_mut(usize::try_from(index)?)
+                        .get(index)
                         .ok_or_else(|| tr!("Item no longer exists."))?;
-                    member.name = if input.trim().is_empty() {
+                    let item = &draft.items[&member.item_id];
+                    let kind = item.kind;
+                    let target_changed = target != item.target;
+                    if target_changed {
+                        launch::validate_target(kind, &target)?;
+                    }
+                    let member_name = if input.trim().is_empty() {
                         None
                     } else {
                         Some(name(&input)?)
                     };
-                    let kind = draft.items[&member.item_id].kind;
                     let handler = handler.trim();
-                    member.launch = if handler.is_empty() {
+                    let preference = if handler.is_empty() {
                         None
                     } else {
                         if kind == Kind::Program {
@@ -470,7 +477,21 @@ fn connect_resource_callbacks(ui: &MainWindow, state: &Rc<RefCell<Session>>) {
                             }
                         })
                     };
-                    member.description = optional_description(&description)?;
+                    let description = optional_description(&description)?;
+                    let item_id = if target_changed {
+                        let catalog_name = member_name.as_deref().unwrap_or(&item.name).to_owned();
+                        draft.catalog_item_id(kind, &catalog_name, &target)
+                    } else {
+                        member.item_id.clone()
+                    };
+                    let member = &mut draft.workspaces[workspace].items[index];
+                    member.item_id = item_id;
+                    member.name = member_name;
+                    member.launch = preference;
+                    member.description = description;
+                    if target_changed {
+                        draft.remove_unused_items();
+                    }
                     Ok(current)
                 })
         });
