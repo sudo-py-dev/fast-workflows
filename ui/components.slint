@@ -494,6 +494,16 @@ export component Caption inherits Text {
     min-width: 0px;
 }
 
+// Leave space for the caret at the starting edge of an empty input.
+component InputPlaceholder inherits Text {
+    x: self.horizontal-alignment == TextHorizontalAlignment.right ? 0px : Theme.space-1;
+    color: Theme.muted;
+    font-size: Theme.font-body;
+    vertical-alignment: center;
+    horizontal-alignment: Theme.start;
+    overflow: elide;
+}
+
 // A text input aligned to the reading direction. Paths and links keep left-to-right inputs,
 // since they read that way in every language.
 export component TextField inherits Rectangle {
@@ -521,15 +531,11 @@ export component TextField inherits Rectangle {
         x: Theme.space-3;
         width: parent.width - 2 * Theme.space-3;
         clip: true;
-        if root.text == "": Text {
-            width: parent.width;
+        if root.text == "": InputPlaceholder {
+            width: parent.width - Theme.space-1;
             height: parent.height;
             text: root.placeholder;
-            color: Theme.muted;
-            font-size: Theme.font-body;
-            vertical-alignment: center;
             horizontal-alignment: root.left-to-right ? TextHorizontalAlignment.left : Theme.start;
-            overflow: elide;
         }
         input := TextInput {
             width: parent.width;
@@ -591,17 +597,10 @@ export component SearchField inherits Rectangle {
             min-width: 0px;
             height: Theme.control;
             clip: true;
-            if root.text == "": Text {
-                // Leave room for the caret at the reading-start edge.
-                x: Theme.rtl ? 0px : Theme.space-1;
+            if root.text == "": InputPlaceholder {
                 width: parent.width - Theme.space-1;
                 height: parent.height;
                 text: root.placeholder;
-                color: Theme.muted;
-                font-size: Theme.font-body;
-                vertical-alignment: center;
-                horizontal-alignment: Theme.start;
-                overflow: elide;
             }
             input := TextInput {
                 width: parent.width;
@@ -741,6 +740,8 @@ export component PageHeader inherits Row {
     VerticalLayout {
         horizontal-stretch: 1;
         min-width: 0px;
+        // Give action labels their natural width before assigning space to the title.
+        preferred-width: 0px;
         alignment: center;
         spacing: 2px;
         Text {

@@ -192,6 +192,9 @@ fn preview() {
     app.invoke_open_details(1);
     app.invoke_reset_details();
     save(&ui, &window, dir, "details");
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "details-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
     if cfg!(debug_assertions) {
         click(if rtl {
             "הוספת פריט"
