@@ -114,6 +114,7 @@ export component HomePage inherits VerticalLayout {
 
     PageHeader {
         can-go-back: false;
+        leading-image: Icons.brand;
         title: @tr("Workspaces");
         subtitle: App.workspace-total == 0 || App.load-failed
             ? ""

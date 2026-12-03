@@ -1433,3 +1433,107 @@ msgstr ""
 msgctxt "DetailsPage"
 msgid "Capture open apps"
 msgstr ""
+
+msgctxt "SettingsPage"
+msgid "Updates"
+msgstr ""
+
+msgctxt "SettingsPage"
+msgid "Software update"
+msgstr ""
+
+msgctxt "SettingsPage"
+msgid "View update"
+msgstr ""
+
+msgctxt "SettingsPage"
+msgid "Check now"
+msgstr ""
+
+msgctxt "SettingsPage"
+msgid "Automatic updates"
+msgstr ""
+
+msgctxt "SettingsPage"
+msgid "Check for updates and download them for you to install."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Fast Workflows {0} is available"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Software update"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Checking for updates…"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Download the update to verify it before opening the installer."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Downloading and verifying the update…"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "The download is verified. Open the installer when you’re ready."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Opening the verified installer…"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Complete installation, then reopen Fast Workflows."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "You’re up to date."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "You can try again when you’re ready."
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Later"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Dismiss"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Download update"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Open installer"
+msgstr ""
+
+msgctxt "UpdateDialog"
+msgid "Retry"
+msgstr ""
+
+msgctxt "Rust"
+msgid "Could not open the installer."
+msgstr ""
+
+msgctxt "Rust"
+msgid "Could not reach the update server."
+msgstr ""
+
+msgctxt "Rust"
+msgid "Could not save or read the update on this computer."
+msgstr ""
+
+msgctxt "Rust"
+msgid "The release does not contain a supported installer."
+msgstr ""
+
+msgctxt "Rust"
+msgid "The update could not be verified."
+msgstr ""

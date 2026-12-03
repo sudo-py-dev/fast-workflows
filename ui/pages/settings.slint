@@ -1,6 +1,6 @@
 import { ScrollView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
-import { App, AboutLink } from "../state.slint";
+import { App, AboutLink, UpdatePhase } from "../state.slint";
 import { WorkspaceDialog } from "workspace-dialogs.slint";
 import { Action, ChoiceMenu, Chip, GroupTitle, Icons, LinkRow, ListCard, RowDivider, Segmented, SettingRow, Toggle } from "../components.slint";
 
@@ -71,6 +71,31 @@ export component SettingsPage inherits WorkspaceDialog {
                         checked: App.check-open-items;
                         label: @tr("Skip what is already open");
                         toggled(on) => { App.set-check-open-items(on); }
+                    }
+                }
+            }
+
+            if App.update-supported: Rectangle { height: Theme.space-2; }
+            if App.update-supported: GroupTitle { text: @tr("Updates"); }
+            if App.update-supported: ListCard {
+                SettingRow {
+                    icon: Icons.refresh;
+                    title: @tr("Software update");
+                    Action {
+                        text: App.update-phase == UpdatePhase.available || App.update-phase == UpdatePhase.ready
+                            ? @tr("View update") : @tr("Check now");
+                        clicked => { App.check-update(false); }
+                    }
+                }
+                RowDivider { }
+                SettingRow {
+                    icon: Icons.system;
+                    title: @tr("Automatic updates");
+                    description: @tr("Check for updates and download them for you to install.");
+                    Toggle {
+                        checked: App.auto-updates;
+                        label: @tr("Automatic updates");
+                        toggled(on) => { App.set-auto-updates(on); }
                     }
                 }
             }

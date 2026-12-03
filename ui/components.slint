@@ -727,6 +727,7 @@ export component Chip inherits Rectangle {
 export component PageHeader inherits Row {
     in property <string> title;
     in property <string> subtitle;
+    in property <image> leading-image;
     in property <bool> can-go-back: true;
     spacing: Theme.space-3;
 
@@ -735,6 +736,12 @@ export component PageHeader inherits Row {
         label: @tr("Back");
         enabled: !App.busy;
         clicked => { App.back(); }
+    }
+
+    if root.leading-image.width > 0: Glyph {
+        size: 32px;
+        source: root.leading-image;
+        colorize: transparent;
     }
 
     VerticalLayout {

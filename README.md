@@ -31,6 +31,12 @@ Pick the installer for your system from the [Releases page](https://github.com/s
 
 Each installer has a matching `.minisig` file. To verify a download, keep both files together and follow the Minisign instructions in the release notes. Releases also include a `SHA256SUMS` file. The [release public key](packaging/release-key.pub) is included in this repository.
 
+### Update the app
+
+Open **Settings → Updates → Check now** to check for a newer stable release. Enable **Automatic updates** to check shortly after launch and once a day while the app is running. Automatic mode downloads the update in the background and offers it once verification succeeds.
+
+Choose **Open installer** to continue through your operating system’s installer, or **Later** to keep working. Downloads are checked against the release checksum and a Minisign signature tied to the exact version and platform. Windows uses the setup program, macOS opens the disk image, and Debian-based Linux opens the package with the system’s file handler.
+
 ## Create and launch a workspace
 
 The workflows below describe the current source. Some controls may appear in a later installer.

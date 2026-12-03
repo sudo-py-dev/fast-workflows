@@ -376,6 +376,15 @@ fn preview() {
     save(&ui, &window, dir, "settings-about");
     app.set_settings(false);
 
+    app.set_update_version("9.8.7".into());
+    app.set_update_phase(crate::UpdatePhase::Available);
+    app.set_update_panel(true);
+    save(&ui, &window, dir, "update-available");
+    app.set_update_phase(crate::UpdatePhase::Ready);
+    save(&ui, &window, dir, "update-ready");
+    app.set_update_panel(false);
+    app.set_update_phase(crate::UpdatePhase::Idle);
+
     assert!(!app.invoke_add_resource(0, "".into(), "not a link".into()));
     save(&ui, &window, dir, "home-error");
     ui.notify(Tone::Info, "");
