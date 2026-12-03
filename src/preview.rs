@@ -186,6 +186,8 @@ fn preview() {
     app.invoke_select_workspace(0);
     app.set_status(crate::i18n::translate("Workspace details saved.").into());
     save(&ui, &window, dir, "home");
+    app.set_workspace_search_focus(true);
+    save(&ui, &window, dir, "home-search-focused");
 
     app.invoke_open_details(1);
     app.invoke_reset_details();

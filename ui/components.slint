@@ -592,7 +592,9 @@ export component SearchField inherits Rectangle {
             height: Theme.control;
             clip: true;
             if root.text == "": Text {
-                width: parent.width;
+                // Leave room for the caret at the reading-start edge.
+                x: Theme.rtl ? 0px : Theme.space-1;
+                width: parent.width - Theme.space-1;
                 height: parent.height;
                 text: root.placeholder;
                 color: Theme.muted;
