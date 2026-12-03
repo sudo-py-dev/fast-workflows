@@ -40,6 +40,7 @@ pub(crate) fn apply(ui: &MainWindow, settings: &Settings) {
             .unwrap_or(0) as i32,
     );
     app.set_check_open_items(settings.check_open_items);
+    app.set_auto_updates(settings.auto_updates);
 }
 
 /// Saves a settings change, then applies it and redraws text built in Rust.
@@ -122,9 +123,18 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
     });
 
     let weak = ui.as_weak();
+    let session = state.clone();
     app.on_set_check_open_items(move |enabled| {
         let Some(ui) = weak.upgrade() else { return };
-        update(&ui, &state, |settings| settings.check_open_items = enabled);
+        update(&ui, &session, |settings| {
+            settings.check_open_items = enabled
+        });
+    });
+
+    let weak = ui.as_weak();
+    app.on_set_auto_updates(move |enabled| {
+        let Some(ui) = weak.upgrade() else { return };
+        update(&ui, &state, |settings| settings.auto_updates = enabled);
     });
 
     let weak = ui.as_weak();

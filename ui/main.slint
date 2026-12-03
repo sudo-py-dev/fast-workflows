@@ -1,7 +1,7 @@
 import { AddResourceDialog, NewWorkspaceDialog } from "pages/workspace-dialogs.slint";
 import { Theme } from "theme.slint";
 import { TitleBar } from "title-bar.slint";
-import { App, AboutLink, Page } from "state.slint";
+import { App, AboutLink, Page, UpdatePhase } from "state.slint";
 import { Action, ConfirmDialog, Icons, StatusBar, Tooltip, TooltipLayer } from "components.slint";
 import { HomePage } from "pages/home.slint";
 import { DetailsPage, EditResourceDialog, WorkspaceSettingsDialog } from "pages/details.slint";
@@ -9,10 +9,11 @@ import { CapturePage } from "pages/capture.slint";
 import { CopyItemsDialog } from "pages/picker.slint";
 import { LaunchPage, ReviewPage } from "pages/launch.slint";
 import { SettingsPage } from "pages/settings.slint";
+import { UpdateDialog } from "pages/update.slint";
 import { InstalledAppsDialog } from "pages/apps.slint";
 
 export { AppRow, CaptureRow, LaunchResultRow, OpenProgramRow, PickerRow, ResourceRow, WorkspaceCard } from "types.slint";
-export { App, AboutLink, Theme }
+export { App, AboutLink, Theme, UpdatePhase }
 
 export component MainWindow inherits Window {
     title: @tr("Fast Workflows");
@@ -64,8 +65,24 @@ export component MainWindow inherits Window {
         }
     }
 
-    property <bool> workspace-dialog-open: App.creating-workspace || App.adding-kind >= 0 || App.editing-item >= 0
+    Timer {
+        interval: 3s;
+        running: App.auto-updates && App.update-supported;
+        triggered => { self.stop(); App.check-update(true); }
+    }
+    Timer {
+        interval: 86400s;
+        running: App.auto-updates && App.update-supported;
+        triggered => { App.check-update(true); }
+    }
+
+    property <bool> other-dialog-open: App.creating-workspace || App.adding-kind >= 0 || App.editing-item >= 0
         || App.settings || App.apps || App.picker || App.workspace-settings || App.confirm-delete || App.confirm-discard-capture;
+    property <bool> update-visible: App.update-panel
+        || (App.update-pending && App.update-phase == UpdatePhase.ready
+            && !root.other-dialog-open && !App.confirm-discard
+            && !App.busy && App.page == Page.home);
+    property <bool> workspace-dialog-open: root.other-dialog-open || root.update-visible;
     changed workspace-dialog-open => {
         if root.workspace-dialog-open {
             workspace-dialog.show();
@@ -81,7 +98,12 @@ export component MainWindow inherits Window {
         height: root.height;
         close-policy: no-auto-close;
 
-        if App.settings: SettingsPage {
+        if App.settings && !root.update-visible: SettingsPage {
+            width: parent.width;
+            height: parent.height;
+        }
+
+        if root.update-visible: UpdateDialog {
             width: parent.width;
             height: parent.height;
         }

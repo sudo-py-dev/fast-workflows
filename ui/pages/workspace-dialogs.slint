@@ -8,7 +8,8 @@ export component WorkspaceDialog inherits Rectangle {
     in property <string> subtitle;
     in property <length> panel-width: 480px;
     in property <length> panel-height;
-    property <bool> has-error: App.status-tone == 2 && App.status != "";
+    in property <string> error-message: App.status-tone == 2 ? App.status : "";
+    property <bool> has-error: root.error-message != "";
     callback dismissed();
     callback focus-content();
     focus-content => { close-button.focus(); }
@@ -84,7 +85,7 @@ export component WorkspaceDialog inherits Rectangle {
                     }
                     Text {
                         horizontal-stretch: 1;
-                        text: App.status;
+                        text: root.error-message;
                         font-size: Theme.font-body;
                         color: Theme.danger;
                         wrap: word-wrap;

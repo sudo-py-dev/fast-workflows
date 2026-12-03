@@ -27,6 +27,8 @@ pub struct Settings {
     pub appearance: Appearance,
     /// Skip apps, folders, and links that are already open, without asking first.
     pub check_open_items: bool,
+    /// Check for and prepare signed updates in the background.
+    pub auto_updates: bool,
 }
 
 impl Default for Settings {
@@ -35,6 +37,7 @@ impl Default for Settings {
             language: String::new(),
             appearance: Appearance::System,
             check_open_items: true,
+            auto_updates: false,
         }
     }
 }
@@ -76,10 +79,13 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("settings.json");
         assert_eq!(Settings::load(&path), Settings::default());
+        std::fs::write(&path, b"{\"appearance\":\"light\"}").unwrap();
+        assert!(!Settings::load(&path).auto_updates);
         let settings = Settings {
             language: "he".into(),
             appearance: Appearance::Dark,
             check_open_items: false,
+            auto_updates: true,
         };
         settings.save(&path).unwrap();
         assert_eq!(Settings::load(&path), settings);
