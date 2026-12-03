@@ -5,27 +5,89 @@ use crate::i18n::{tr, trn};
 use crate::store::{Kind, Store, Workspace};
 use crate::{CaptureRow, MainWindow, launch};
 use crate::{icons, platform};
-use slint::{ComponentHandle, Image, Model, ModelRc};
-use std::{cell::RefCell, rc::Rc};
+use slint::{ComponentHandle, Image, Model, ModelRc, SharedString};
+use std::{
+    cell::RefCell,
+    collections::{HashMap, HashSet},
+    rc::Rc,
+};
 
-fn same_target(a: &CaptureRow, b: &CaptureRow) -> bool {
-    a.kind_index == b.kind_index && a.target == b.target
+fn target_key(row: &CaptureRow) -> (i32, SharedString) {
+    (row.kind_index, row.target.clone())
 }
 
+/// Marks found rows that are selected and carries the name chosen for them, so the one list
+/// on the page reflects the selection.
 fn refresh_found(ui: &MainWindow) {
     let app = ui.app();
-    let staged = app.get_staged_capture();
+    let staged: HashMap<_, _> = app
+        .get_staged_capture()
+        .iter()
+        .map(|row| (target_key(&row), row.name))
+        .collect();
     let found = app.get_capture_rows();
+    let mut staged_count = 0;
     for index in 0..found.row_count() {
         let Some(mut row) = found.row_data(index) else {
             continue;
         };
-        let added = staged.iter().any(|item| same_target(&row, &item));
-        if row.staged != added {
-            row.staged = added;
+        let staged_name = staged.get(&target_key(&row));
+        staged_count += i32::from(staged_name.is_some());
+        let chosen_name = staged_name.cloned().unwrap_or_default();
+        if row.staged != staged_name.is_some() || row.chosen_name != chosen_name {
+            row.staged = staged_name.is_some();
+            row.chosen_name = chosen_name;
             found.set_row_data(index, row);
         }
     }
+    app.set_capture_found_staged_count(staged_count);
+}
+
+fn refresh_all(ui: &MainWindow, session: &RefCell<Session>) {
+    let state = session.borrow();
+    refresh_duplicates(
+        ui,
+        state.selected.map(|index| &state.store.workspaces[index]),
+        &state.store,
+    );
+    refresh_found(ui);
+}
+
+/// Index of the selected row with the same target as found row `index`.
+fn staged_index(ui: &MainWindow, index: i32) -> Option<usize> {
+    let app = ui.app();
+    let found = app
+        .get_capture_rows()
+        .row_data(usize::try_from(index).ok()?)?;
+    let key = target_key(&found);
+    app.get_staged_capture()
+        .iter()
+        .position(|row| target_key(&row) == key)
+}
+
+fn stage_items(
+    ui: &MainWindow,
+    session: &RefCell<Session>,
+    items: impl IntoIterator<Item = CaptureRow>,
+) {
+    let app = ui.app();
+    if app.get_busy() {
+        return;
+    }
+    let mut staged: Vec<_> = app.get_staged_capture().iter().collect();
+    let previous_count = staged.len();
+    let mut targets: HashSet<_> = staged.iter().map(target_key).collect();
+    staged.extend(
+        items
+            .into_iter()
+            .filter(|item| targets.insert(target_key(item))),
+    );
+    if staged.len() == previous_count {
+        return;
+    }
+    app.set_staged_capture(model(staged));
+    refresh_all(ui, session);
+    ui.notify(Tone::Info, "");
 }
 
 fn is_duplicate(store: &Store, workspace: &Workspace, row: &CaptureRow) -> bool {
@@ -51,6 +113,18 @@ pub(crate) fn refresh_duplicates(ui: &MainWindow, workspace: Option<&Workspace>,
         }
     }
     app.set_capture_new_count(new_count);
+    // Found rows show the same "Already saved" hint before they are selected.
+    let found = app.get_capture_rows();
+    for index in 0..found.row_count() {
+        let Some(mut row) = found.row_data(index) else {
+            continue;
+        };
+        let duplicate = workspace.is_some_and(|workspace| is_duplicate(store, workspace, &row));
+        if row.duplicate != duplicate {
+            row.duplicate = duplicate;
+            found.set_row_data(index, row);
+        }
+    }
 }
 
 pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
@@ -61,46 +135,54 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
         let Ok(index) = usize::try_from(index) else {
             return;
         };
-        let Some(item) = ui.app().get_capture_rows().row_data(index) else {
-            return;
-        };
-        let staged = ui.app().get_staged_capture();
-        if staged.iter().any(|row| same_target(&row, &item)) {
-            return;
-        }
-        ui.app()
-            .set_staged_capture(model(staged.iter().chain(std::iter::once(item)).collect()));
-        let state = session.borrow();
-        refresh_duplicates(
-            &ui,
-            state.selected.map(|index| &state.store.workspaces[index]),
-            &state.store,
-        );
-        refresh_found(&ui);
-        ui.notify(Tone::Info, "");
+        stage_items(&ui, &session, ui.app().get_capture_rows().row_data(index));
+    });
+
+    let weak = ui.as_weak();
+    let session = state.clone();
+    ui.app().on_stage_all_capture(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        stage_items(&ui, &session, ui.app().get_capture_rows().iter());
     });
 
     let weak = ui.as_weak();
     let session = state.clone();
     ui.app().on_unstage_capture(move |index| {
         let Some(ui) = weak.upgrade() else { return };
+        if ui.app().get_busy() {
+            return;
+        }
+        let Some(position) = staged_index(&ui, index) else {
+            return;
+        };
+        let staged = ui.app().get_staged_capture();
         ui.app().set_staged_capture(model(
-            ui.app()
-                .get_staged_capture()
+            staged
                 .iter()
                 .enumerate()
-                .filter_map(|(position, row)| {
-                    (usize::try_from(index) != Ok(position)).then_some(row)
-                })
+                .filter_map(|(other, row)| (other != position).then_some(row))
                 .collect(),
         ));
-        let state = session.borrow();
-        refresh_duplicates(
-            &ui,
-            state.selected.map(|index| &state.store.workspaces[index]),
-            &state.store,
-        );
-        refresh_found(&ui);
+        refresh_all(&ui, &session);
+    });
+
+    let weak = ui.as_weak();
+    let session = state.clone();
+    ui.app().on_unstage_all_capture(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        if ui.app().get_busy() {
+            return;
+        }
+        ui.app().set_staged_capture(ModelRc::default());
+        refresh_all(&ui, &session);
+    });
+
+    // Scan results arrive on a worker thread's callback, which cannot hold the session.
+    let weak = ui.as_weak();
+    let session = state.clone();
+    ui.app().on_refresh_capture(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        refresh_all(&ui, &session);
     });
 
     let weak = ui.as_weak();
@@ -109,7 +191,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             let Some(ui) = weak.upgrade() else {
                 return false;
             };
-            let Ok(index) = usize::try_from(index) else {
+            let Some(index) = staged_index(&ui, index) else {
                 return false;
             };
             let staged = ui.app().get_staged_capture();
@@ -123,6 +205,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
                     row.name = name.into();
                     row.description = description.unwrap_or_default().into();
                     staged.set_row_data(index, row);
+                    refresh_found(&ui);
                     true
                 }
                 Err(error) => {
@@ -211,20 +294,27 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             |ui, scan| {
                 let app = ui.app();
                 app.set_busy(false);
-                app.set_capture_rows(model(
-                    scan.found
-                        .into_iter()
-                        .map(|found| CaptureRow {
-                            kind_index: found.kind.index(),
-                            name: found.name.into(),
-                            target: found.target.into(),
-                            description: "".into(),
-                            icon: Image::default(),
-                            ..Default::default()
-                        })
-                        .collect(),
-                ));
-                refresh_found(&ui);
+                let mut rows: Vec<_> = scan
+                    .found
+                    .into_iter()
+                    .map(|found| CaptureRow {
+                        kind_index: found.kind.index(),
+                        name: found.name.into(),
+                        target: found.target.into(),
+                        description: "".into(),
+                        icon: Image::default(),
+                        ..Default::default()
+                    })
+                    .collect();
+                // Selected items stay listed after a new scan, even if they were closed.
+                let mut targets: HashSet<_> = rows.iter().map(target_key).collect();
+                rows.extend(
+                    app.get_staged_capture()
+                        .iter()
+                        .filter(|row| targets.insert(target_key(row))),
+                );
+                app.set_capture_rows(model(rows));
+                app.invoke_refresh_capture();
                 if scan.notes.is_empty() {
                     ui.notify(Tone::Info, "");
                 } else {

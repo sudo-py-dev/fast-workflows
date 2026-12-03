@@ -145,13 +145,13 @@ fn preview() {
     let names = if rtl {
         [
             "פוקוס של בוקר",
-            "סקירת לקוח — עיצוב מחדש",
+            "סקירת לקוח: עיצוב מחדש",
             "קריאה לסוף השבוע",
         ]
     } else {
         [
             "Morning focus",
-            "Client review — Northwind redesign",
+            "Client review: Northwind redesign",
             "Weekend reading",
         ]
     };
@@ -186,6 +186,15 @@ fn preview() {
     app.invoke_select_workspace(0);
     app.set_status(crate::i18n::translate("Workspace details saved.").into());
     save(&ui, &window, dir, "home");
+    if cfg!(debug_assertions) {
+        click(if rtl {
+            "פעולות עבור פוקוס של בוקר"
+        } else {
+            "Actions for Morning focus"
+        });
+        save(&ui, &window, dir, "workspace-actions-menu");
+        escape();
+    }
     app.set_workspace_search_focus(true);
     save(&ui, &window, dir, "home-search-focused");
 
@@ -223,9 +232,11 @@ fn preview() {
     save(&ui, &window, dir, "edit-item");
     app.set_editing_item(-1);
 
-    app.set_workspace_settings(true);
-    save(&ui, &window, dir, "workspace-settings");
-    app.set_workspace_settings(false);
+    app.set_details(false);
+    app.set_renaming_workspace(true);
+    save(&ui, &window, dir, "rename-workspace");
+    app.set_renaming_workspace(false);
+    app.invoke_open_details(1);
 
     app.invoke_filter_picker("".into());
     app.set_picker(true);
@@ -238,9 +249,11 @@ fn preview() {
     app.invoke_reset_details();
     app.set_confirm_discard(false);
 
+    app.set_details(false);
     app.set_confirm_delete(true);
     save(&ui, &window, dir, "confirm-delete");
     app.set_confirm_delete(false);
+    app.invoke_open_details(1);
 
     crate::apps_page::preload(programs.to_vec());
     app.invoke_open_installed();

@@ -166,137 +166,99 @@ msgid_plural "Add {n} apps"
 msgstr[0] "הוספת יישום אחד"
 msgstr[1] "הוספת {n} יישומים"
 
-#: ui/pages/capture.slint:26
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
+msgid "Already saved · Skipped"
+msgstr "כבר נשמר · ידולג"
+
+msgctxt "CaptureItem"
+msgid "Already saved"
+msgstr "כבר נשמר"
+
+msgctxt "CaptureItem"
 msgid "Close editor"
 msgstr "סגירת העורך"
 
-#: ui/pages/capture.slint:26
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
 msgid "Edit {0}"
 msgstr "עריכת {0}"
 
-#: ui/pages/capture.slint:32
-msgctxt "StagedItem"
-msgid "Remove {0}"
-msgstr "הסר את {0}"
-
-#: ui/pages/capture.slint:41
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
 msgid "Name"
 msgstr "שם"
 
-#: ui/pages/capture.slint:44
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
 msgid "Item name"
 msgstr "שם הפריט"
 
-#: ui/pages/capture.slint:48
-msgctxt "StagedItem"
-msgid "Description"
-msgstr "תיאור"
-
-#: ui/pages/capture.slint:51
-msgctxt "StagedItem"
-msgid "Optional"
-msgstr "אופציונלי"
-
-#: ui/pages/capture.slint:52
-msgctxt "StagedItem"
-msgid "Item description"
-msgstr "תיאור הפריט"
-
-#: ui/pages/capture.slint:58
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
 msgid "Cancel"
 msgstr "ביטול"
 
-#: ui/pages/capture.slint:63
-msgctxt "StagedItem"
+msgctxt "CaptureItem"
 msgid "Save"
 msgstr "שמור"
 
-#: ui/pages/capture.slint:80
-msgctxt "FoundCard"
-msgid "Found"
-msgstr "נמצאו"
-
-#: ui/pages/capture.slint:80
-msgctxt "FoundCard"
-msgid "Found ({0})"
-msgstr "נמצאו ({0})"
-
-#: ui/pages/capture.slint:85
-msgctxt "FoundCard"
-msgid "Looking for open items…"
-msgstr "מחפש פריטים פתוחים…"
-
-#: ui/pages/capture.slint:90
-msgctxt "FoundCard"
-msgid "Nothing open was found"
-msgstr "לא נמצא שום דבר פתוח"
-
-#: ui/pages/capture.slint:91
-msgctxt "FoundCard"
-msgid "Open the apps and folders you want, then scan again."
-msgstr "פתחו את היישומים והתיקיות הרצויים, ואז סרקו שוב."
-
-#: ui/pages/capture.slint:107
-msgctxt "FoundCard"
-msgid "Add {0}"
-msgstr "הוסף את {0}"
-
-#: ui/pages/capture.slint:119
-msgctxt "SaveCard"
-msgid "To save ({0})"
-msgstr "לשמירה ({0})"
-
-#: ui/pages/capture.slint:123
-msgctxt "SaveCard"
-msgid "Workspace"
-msgstr "סביבה"
-
-#: ui/pages/capture.slint:123
-msgctxt "SaveCard"
-msgid "Save to"
-msgstr "שמירה אל"
-
-#: ui/pages/capture.slint:128
-msgctxt "SaveCard"
-msgid "Workspace to save to"
-msgstr "הסביבה לשמירה"
-
-#: ui/pages/capture.slint:133
-msgctxt "SaveCard"
-msgid "Or a new workspace"
-msgstr "או סביבה חדשה"
-
-#: ui/pages/capture.slint:135
-msgctxt "SaveCard"
-msgid "New workspace name"
-msgstr "שם סביבה חדשה"
-
-#: ui/pages/capture.slint:144
-msgctxt "SaveCard"
-msgid "Nothing selected"
-msgstr "לא נבחר דבר"
-
-#: ui/pages/capture.slint:145
-msgctxt "SaveCard"
-msgid "Add found items to save them to the workspace."
-msgstr "הוסיפו פריטים שנמצאו כדי לשמור אותם בסביבה."
-
-#: ui/pages/capture.slint:159
-msgctxt "SaveCard"
+msgctxt "SaveBar"
 msgid "Also add items already in the workspace"
 msgstr "הוסף גם פריטים שכבר נמצאים בסביבה"
 
-#: ui/pages/capture.slint:163
-msgctxt "SaveCard"
+msgctxt "SaveBar"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr "אין פריטים חדשים לשמירה. אפשר לבחור עוד פריטים או לאפשר כפילויות."
+
+msgctxt "SaveBar"
+msgid "Save to"
+msgstr "שמירה אל"
+
+msgctxt "SaveBar"
+msgid "Workspace to save to"
+msgstr "הסביבה לשמירה"
+
+msgctxt "SaveBar"
+msgid "New workspace name"
+msgstr "שם סביבה חדשה"
+
+msgctxt "SaveBar"
+msgid "Save to an existing workspace"
+msgstr "שמירה בסביבה קיימת"
+
+msgctxt "SaveBar"
+msgid "Save to a new workspace"
+msgstr "שמירה בסביבה חדשה"
+
+msgctxt "SaveBar"
+msgid "Cancel"
+msgstr "ביטול"
+
+msgctxt "SaveBar"
 msgid "Save {n} item"
 msgid_plural "Save {n} items"
 msgstr[0] "שמור פריט אחד"
 msgstr[1] "שמור {n} פריטים"
+
+msgctxt "CapturePage"
+msgid "{0} of {1} selected"
+msgstr "{0} מתוך {1} נבחרו"
+
+msgctxt "CapturePage"
+msgid "Select none"
+msgstr "בטל בחירה"
+
+msgctxt "CapturePage"
+msgid "Select all"
+msgstr "בחר הכול"
+
+msgctxt "CapturePage"
+msgid "Looking for open items…"
+msgstr "מחפש פריטים פתוחים…"
+
+msgctxt "CapturePage"
+msgid "Nothing open was found"
+msgstr "לא נמצא שום דבר פתוח"
+
+msgctxt "CapturePage"
+msgid "Open the apps and folders you want, then scan again."
+msgstr "פתחו את היישומים והתיקיות הרצויים, ואז סרקו שוב."
 
 #: ui/pages/capture.slint:180
 msgctxt "CapturePage"
@@ -529,11 +491,6 @@ msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "פריט אחד"
 msgstr[1] "{n} פריטים"
-
-#: ui/pages/home.slint:77
-msgctxt "WorkspaceListRow"
-msgid "Launch"
-msgstr "שגר"
 
 #: ui/pages/home.slint:100
 msgctxt "HomePage"
@@ -1599,42 +1556,6 @@ msgctxt "LaunchResultEdit"
 msgid "Edit {0}"
 msgstr "עריכת {0}"
 
-msgctxt "StagedItem"
-msgid "Already saved · Skipped"
-msgstr "כבר נשמר · ידולג"
-
-msgctxt "StagedItem"
-msgid "Already saved"
-msgstr "כבר נשמר"
-
-msgctxt "FoundCard"
-msgid "Added"
-msgstr "נוסף"
-
-msgctxt "FoundCard"
-msgid "{0} added"
-msgstr "הפריט {0} נוסף"
-
-msgctxt "SaveCard"
-msgid "Existing workspace"
-msgstr "סביבה קיימת"
-
-msgctxt "SaveCard"
-msgid "New workspace"
-msgstr "סביבה חדשה"
-
-msgctxt "SaveCard"
-msgid "Destination type"
-msgstr "סוג יעד השמירה"
-
-msgctxt "SaveCard"
-msgid "Enter a workspace name to save."
-msgstr "יש להזין שם לסביבה כדי לשמור."
-
-msgctxt "SaveCard"
-msgid "No new items to save. Choose more items or allow duplicates."
-msgstr "אין פריטים חדשים לשמירה. אפשר לבחור עוד פריטים או לאפשר כפילויות."
-
 msgctxt "ResourceItem"
 msgid "Remove from workspace"
 msgstr "הסרה מסביבת העבודה"
@@ -1781,3 +1702,35 @@ msgstr "קיצור הדרך נוצר בשולחן העבודה: {0}"
 msgctxt "Rust"
 msgid "Could not create the desktop shortcut: {0}"
 msgstr "לא ניתן היה ליצור את קיצור הדרך: {0}"
+
+msgctxt "WorkspaceListRow"
+msgid "Actions for {0}"
+msgstr "פעולות עבור {0}"
+
+msgctxt "WorkspaceListRow"
+msgid "Rename workspace"
+msgstr "שינוי שם הסביבה"
+
+msgctxt "WorkspaceListRow"
+msgid "Delete workspace"
+msgstr "מחיקת סביבת העבודה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename workspace"
+msgstr "שינוי שם הסביבה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Name"
+msgstr "שם"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Workspace name"
+msgstr "שם הסביבה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename"
+msgstr "שינוי שם"

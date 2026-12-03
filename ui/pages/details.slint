@@ -142,15 +142,9 @@ export component DetailsPage inherits VerticalLayout {
     PageHeader {
         title: App.workspace-name;
         subtitle: @tr("{n} item" | "{n} items" % App.resources.length);
-        Action {
-            text: @tr("Workspace settings");
-            icon: Icons.settings;
-            enabled: !App.busy;
-            clicked => { App.status = ""; App.workspace-settings = true; }
-        }
-        if App.resources.length > 0: Action {
-            text: @tr("Desktop shortcut");
-            icon: Icons.link;
+        if App.resources.length > 0: IconAction {
+            label: @tr("Desktop shortcut");
+            icon: Icons.system;
             enabled: !App.busy;
             clicked => { App.create-shortcut(); }
         }
@@ -221,61 +215,6 @@ export component DetailsPage inherits VerticalLayout {
                     edit => { App.begin-item-edit(index); }
                     last: index == App.resources.length - 1;
                 }
-            }
-        }
-    }
-}
-
-export component WorkspaceSettingsDialog inherits WorkspaceDialog {
-    title: @tr("Workspace settings");
-    panel-height: 216px;
-    dismissed => { App.close-workspace-settings(); }
-
-    focus-content => { workspace-name.focus(); }
-
-    function save() {
-        if App.save-details(App.draft-name, App.draft-description) {
-            App.reset-details();
-            App.workspace-settings = false;
-        }
-    }
-
-    VerticalLayout {
-        spacing: Theme.space-4;
-        VerticalLayout {
-            spacing: Theme.space-3;
-            Field {
-                label: @tr("Name");
-                workspace-name := TextField {
-                    text <=> App.draft-name;
-                    label: @tr("Workspace name");
-                }
-            }
-        }
-        Row {
-            spacing: Theme.space-2;
-            Action {
-                text: @tr("Delete workspace");
-                icon: Icons.trash;
-                danger: true;
-                quiet: true;
-                enabled: !App.busy;
-                clicked => {
-                    App.status = "";
-                    App.confirm-delete = true;
-                }
-            }
-            Spacer { }
-            Action {
-                text: @tr("Cancel");
-                quiet: true;
-                clicked => { App.close-workspace-settings(); }
-            }
-            Action {
-                text: @tr("Save");
-                primary: true;
-                enabled: !App.busy && App.details-dirty;
-                clicked => { root.save(); }
             }
         }
     }
