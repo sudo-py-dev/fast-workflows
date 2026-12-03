@@ -208,7 +208,10 @@ fn create_for_platform(exe: &Path, id: &str, _name: &str, title: &str) -> Result
         .creation_flags(CREATE_NO_WINDOW)
         .output()?;
     if !output.status.success() {
-        return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned().into());
+        return Err(String::from_utf8_lossy(&output.stderr)
+            .trim()
+            .to_owned()
+            .into());
     }
     Ok(PathBuf::from(
         String::from_utf8_lossy(&output.stdout).trim().to_owned(),
