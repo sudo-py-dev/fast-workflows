@@ -53,7 +53,7 @@ Use a workspace’s **…** menu on Home to rename or delete it. Inside a worksp
 
 Use **Capture** on Home when you’ve already opened the items you want to save.
 
-1. Click the plus beside a found item to stage it. You can edit its name and description before saving.
+1. Click the plus beside a found item, or **Add all** above the results, to stage items. You can review and edit the selection before saving.
 2. Choose an **Existing workspace** or enter a name for a **New workspace**.
 3. Review the Save count. Items already in the destination are marked and skipped by default. Enable **Also add items already in the workspace** to include them.
 

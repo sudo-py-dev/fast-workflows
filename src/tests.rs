@@ -564,18 +564,42 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Cancel");
 
     app.set_capture(true);
-    app.set_capture_rows(model(vec![CaptureRow {
-        name: "Captured link".into(),
-        target: "https://capture.example".into(),
-        ..Default::default()
-    }]));
+    app.set_capture_rows(model(vec![
+        CaptureRow {
+            name: "Captured link".into(),
+            target: "https://capture.example".into(),
+            ..Default::default()
+        },
+        CaptureRow {
+            name: "Second captured link".into(),
+            target: "https://second.example".into(),
+            ..Default::default()
+        },
+        CaptureRow {
+            name: "Same target".into(),
+            target: "https://second.example".into(),
+            ..Default::default()
+        },
+    ]));
     click("Add Captured link");
     assert!(
         ElementHandle::find_by_accessible_label(&ui, "Captured link added")
             .any(|element| element.accessible_role() == Some(AccessibleRole::Text))
     );
     assert_eq!(control("Save 1 item").accessible_enabled(), Some(true));
-    click("Remove Captured link");
+    assert!(app.invoke_edit_staged_capture(0, "Reviewed link".into(), "".into()));
+    click("Add all");
+    assert_eq!(app.get_staged_capture().row_count(), 2);
+    assert_eq!(
+        app.get_staged_capture().row_data(0).unwrap().name,
+        "Reviewed link"
+    );
+    assert_eq!(app.get_resources().row_count(), 2);
+    assert_eq!(control("Save 2 items").accessible_enabled(), Some(true));
+    assert_eq!(control("Add all").accessible_enabled(), Some(false));
+    click("Remove Second captured link");
+    assert_eq!(control("Add all").accessible_enabled(), Some(true));
+    click("Remove Reviewed link");
     control("Add Captured link");
     click("Add Captured link");
     click("Back");

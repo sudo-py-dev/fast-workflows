@@ -266,6 +266,10 @@ msgctxt "FoundCard"
 msgid "Found ({0})"
 msgstr ""
 
+msgctxt "FoundCard"
+msgid "Add all"
+msgstr ""
+
 #: ui/pages/capture.slint:96
 msgctxt "FoundCard"
 msgid "Looking for open items…"

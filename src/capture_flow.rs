@@ -5,27 +5,65 @@ use crate::i18n::{tr, trn};
 use crate::store::{Kind, Store, Workspace};
 use crate::{CaptureRow, MainWindow, launch};
 use crate::{icons, platform};
-use slint::{ComponentHandle, Image, Model, ModelRc};
-use std::{cell::RefCell, rc::Rc};
+use slint::{ComponentHandle, Image, Model, ModelRc, SharedString};
+use std::{cell::RefCell, collections::HashSet, rc::Rc};
 
-fn same_target(a: &CaptureRow, b: &CaptureRow) -> bool {
-    a.kind_index == b.kind_index && a.target == b.target
+fn target_key(row: &CaptureRow) -> (i32, SharedString) {
+    (row.kind_index, row.target.clone())
 }
 
 fn refresh_found(ui: &MainWindow) {
     let app = ui.app();
-    let staged = app.get_staged_capture();
+    let staged: HashSet<_> = app
+        .get_staged_capture()
+        .iter()
+        .map(|row| target_key(&row))
+        .collect();
     let found = app.get_capture_rows();
+    let mut staged_count = 0;
     for index in 0..found.row_count() {
         let Some(mut row) = found.row_data(index) else {
             continue;
         };
-        let added = staged.iter().any(|item| same_target(&row, &item));
+        let added = staged.contains(&target_key(&row));
+        staged_count += i32::from(added);
         if row.staged != added {
             row.staged = added;
             found.set_row_data(index, row);
         }
     }
+    app.set_capture_found_staged_count(staged_count);
+}
+
+fn stage_items(
+    ui: &MainWindow,
+    session: &RefCell<Session>,
+    items: impl IntoIterator<Item = CaptureRow>,
+) {
+    let app = ui.app();
+    if app.get_busy() {
+        return;
+    }
+    let mut staged: Vec<_> = app.get_staged_capture().iter().collect();
+    let previous_count = staged.len();
+    let mut targets: HashSet<_> = staged.iter().map(target_key).collect();
+    staged.extend(
+        items
+            .into_iter()
+            .filter(|item| targets.insert(target_key(item))),
+    );
+    if staged.len() == previous_count {
+        return;
+    }
+    app.set_staged_capture(model(staged));
+    let state = session.borrow();
+    refresh_duplicates(
+        ui,
+        state.selected.map(|index| &state.store.workspaces[index]),
+        &state.store,
+    );
+    refresh_found(ui);
+    ui.notify(Tone::Info, "");
 }
 
 fn is_duplicate(store: &Store, workspace: &Workspace, row: &CaptureRow) -> bool {
@@ -61,23 +99,14 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
         let Ok(index) = usize::try_from(index) else {
             return;
         };
-        let Some(item) = ui.app().get_capture_rows().row_data(index) else {
-            return;
-        };
-        let staged = ui.app().get_staged_capture();
-        if staged.iter().any(|row| same_target(&row, &item)) {
-            return;
-        }
-        ui.app()
-            .set_staged_capture(model(staged.iter().chain(std::iter::once(item)).collect()));
-        let state = session.borrow();
-        refresh_duplicates(
-            &ui,
-            state.selected.map(|index| &state.store.workspaces[index]),
-            &state.store,
-        );
-        refresh_found(&ui);
-        ui.notify(Tone::Info, "");
+        stage_items(&ui, &session, ui.app().get_capture_rows().row_data(index));
+    });
+
+    let weak = ui.as_weak();
+    let session = state.clone();
+    ui.app().on_stage_all_capture(move || {
+        let Some(ui) = weak.upgrade() else { return };
+        stage_items(&ui, &session, ui.app().get_capture_rows().iter());
     });
 
     let weak = ui.as_weak();

@@ -78,8 +78,18 @@ component FoundCard inherits Card {
     horizontal-stretch: 1;
     min-width: 0px;
     preferred-width: 0px;
-    SectionTitle {
-        text: App.busy ? @tr("Found") : @tr("Found ({0})", App.capture-rows.length);
+    Row {
+        height: Theme.control;
+        SectionTitle {
+            text: App.busy ? @tr("Found") : @tr("Found ({0})", App.capture-rows.length);
+            horizontal-stretch: 1;
+        }
+        if !App.busy && App.capture-rows.length > 0: Action {
+            text: @tr("Add all");
+            icon: Icons.plus;
+            enabled: App.capture-rows.length > App.capture-found-staged-count;
+            clicked => { App.stage-all-capture(); }
+        }
     }
     if App.busy: EmptyState {
         vertical-stretch: 1;
@@ -130,6 +140,7 @@ component SaveCard inherits Card {
     min-width: 0px;
     preferred-width: 0px;
     SectionTitle {
+        height: Theme.control;
         text: @tr("To save ({0})", App.staged-capture.length);
     }
 

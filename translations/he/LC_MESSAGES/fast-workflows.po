@@ -226,6 +226,10 @@ msgctxt "FoundCard"
 msgid "Found ({0})"
 msgstr "נמצאו ({0})"
 
+msgctxt "FoundCard"
+msgid "Add all"
+msgstr "הוספת הכול"
+
 #: ui/pages/capture.slint:85
 msgctxt "FoundCard"
 msgid "Looking for open items…"

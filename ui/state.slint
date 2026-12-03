@@ -102,9 +102,11 @@ export global App {
     callback filter-picker(string);
     callback scan-resources(bool);
     callback stage-capture(int);
+    callback stage-all-capture();
     callback unstage-capture(int);
     callback edit-staged-capture(int, string, string) -> bool;
     in-out property <int> capture-new-count;
+    in-out property <int> capture-found-staged-count;
     pure callback valid-capture-name(string) -> bool;
     callback save-capture(bool, string) -> bool;
     callback copy-resource(int, int, bool) -> bool;
@@ -165,6 +167,7 @@ export global App {
 
     public function open-capture() {
         capture-rows = [];
+        capture-found-staged-count = 0;
         capture = true;
         scan-resources(false);
     }
@@ -174,6 +177,7 @@ export global App {
         staged-capture = [];
         capture-rows = [];
         capture-new-count = 0;
+        capture-found-staged-count = 0;
         capture = false;
         status = "";
     }
