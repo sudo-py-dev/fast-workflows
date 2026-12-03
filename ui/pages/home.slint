@@ -88,16 +88,14 @@ component WorkspaceListRow inherits Rectangle {
             text: root.data.last-opened;
             preferred-width: 170px;
         }
-        Row {
-            preferred-width: 116px;
-            alignment: end;
-            if root.data.item-count > 0: Action {
-                text: @tr("Launch");
-                accessible-label: @tr("Launch {0}", root.data.name);
-                icon: Icons.launch;
-                enabled: !App.busy;
-                clicked => { App.open-launch(root.data.index); }
-            }
+        if root.data.item-count > 0: IconAction {
+            icon: Icons.launch;
+            label: @tr("Launch {0}", root.data.name);
+            enabled: !App.busy;
+            clicked => { App.open-launch(root.data.index); }
+        }
+        if root.data.item-count == 0: Rectangle {
+            width: Theme.control;
         }
         actions := IconAction {
             icon: Icons.more;

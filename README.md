@@ -43,7 +43,7 @@ The workflows below describe the current source. Some controls may appear in a l
 
 1. Choose **New workspace** and name it, for example *Client review*.
 2. Open **Add item** to add an installed app, a website link, a file, or a folder. Use **Copy from other workspaces** to reuse items you’ve saved before.
-3. Choose **Launch** on the workspace row to open all its items. To open a subset, open the workspace, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
+3. Choose the play button on the workspace row to open all its items. To open a subset, open the workspace, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
 
 Use a workspace’s **…** menu on Home to rename or delete it. Inside a workspace, an item’s **…** menu lets you edit its name, address or path, and supported **Open with** preference, move the item, or remove it from the workspace.
 
