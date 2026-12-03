@@ -273,7 +273,16 @@ mod tests {
 
     #[test]
     fn items_that_cannot_open_are_counted() {
-        let store = store_with(r#"{"itemId":"gone"}"#);
+        let directory = tempfile::tempdir().unwrap();
+        let missing = directory.path().join("missing.txt");
+        let json = serde_json::json!({
+            "schemaVersion": 4,
+            "items": {"f": {"id": "f", "type": "file", "name": "Gone", "target": missing, "description": null}},
+            "workspaces": [{"id": "w1", "name": "Work", "items": [{"itemId": "f"}]}],
+        });
+        let path = directory.path().join("store.json");
+        std::fs::write(&path, json.to_string()).unwrap();
+        let store = Store::load(&path).unwrap();
         assert_eq!(open_workspace(&store, "w1").unwrap(), 1);
     }
 }
