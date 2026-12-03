@@ -1,5 +1,5 @@
 import { ListView } from "std-widgets.slint";
-import { CommandMenu } from "../command-menu.slint";
+import { Command, CommandMenu } from "../command-menu.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { AddItemMenu, ResourceTargetField, WorkspaceDialog } from "workspace-dialogs.slint";
@@ -10,6 +10,9 @@ component ResourceItem inherits VerticalLayout {
     in property <ResourceRow> data;
     in property <int> index;
     in property <bool> last;
+    property <Command> edit-command: {
+        text: @tr("Edit item"), label: @tr("Edit {0}", root.data.name), icon: Icons.edit
+    };
     callback edit();
     ListRow {
         last: root.last;
@@ -42,27 +45,28 @@ component ResourceItem inherits VerticalLayout {
             menu := CommandMenu {
                 x: Theme.rtl ? 0px : parent.width - self.width;
                 y: parent.height + Theme.space-1;
-                commands: [{ text: @tr("Edit item"), label: @tr("Edit {0}", root.data.name), icon: Icons.edit }];
-                secondary: App.resources.length > 1 ? [
+                commands: App.resources.length > 1 ? [
+                    root.edit-command,
                     { text: @tr("Move up"), label: @tr("Move {0} up", root.data.name), icon: Icons.arrow-up, disabled: root.index == 0 },
                     { text: @tr("Move down"), label: @tr("Move {0} down", root.data.name), icon: Icons.arrow-down, disabled: root.index + 1 == App.resources.length },
-                ] : [];
+                ] : [root.edit-command];
+                secondary: [{
+                    text: @tr("Remove from workspace"),
+                    label: @tr("Remove {0} from workspace", root.data.name),
+                    icon: Icons.trash,
+                    danger: true,
+                }];
                 restore-focus => { item-actions.focus(); }
                 selected(index) => {
                     if index == 0 {
                         root.edit();
+                    } else if index == self.commands.length {
+                        App.remove-resource(root.index);
                     } else {
                         App.move-resource(root.index, root.index + (index == 1 ? -1 : 1));
                     }
                 }
             }
-        }
-        IconAction {
-            icon: Icons.trash;
-            label: @tr("Remove {0} from workspace", root.data.name);
-            danger: true;
-            enabled: !App.busy && App.editing-item < 0;
-            clicked => { App.remove-resource(root.index); }
         }
     }
 }

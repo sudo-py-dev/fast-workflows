@@ -634,6 +634,7 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     assert_eq!(app.get_page(), Page::Home);
     assert_eq!(app.get_workspace_name(), "From Capture");
     app.invoke_open_details(app.get_selected());
+    click("Actions for Fresh link");
     click("Remove Fresh link from workspace");
     assert_eq!(app.get_resources().row_count(), 0);
     let saved: crate::store::Store =

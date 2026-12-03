@@ -444,7 +444,12 @@ msgctxt "ResourceItem"
 msgid "Move {0} down"
 msgstr ""
 
-#: ui/pages/details.slint:81
+#: ui/pages/details.slint:54
+msgctxt "ResourceItem"
+msgid "Remove from workspace"
+msgstr ""
+
+#: ui/pages/details.slint:55
 msgctxt "ResourceItem"
 msgid "Remove {0} from workspace"
 msgstr ""

@@ -6,6 +6,7 @@ export struct Command {
     label: string,
     icon: image,
     disabled: bool,
+    danger: bool,
 }
 
 export component CommandMenu inherits PopupWindow {
@@ -93,6 +94,7 @@ export component CommandMenu inherits PopupWindow {
                     icon: parent.command.icon;
                     accessible-label: parent.command.label != "" ? parent.command.label : parent.command.text;
                     enabled: !parent.command.disabled;
+                    danger: parent.command.danger;
                     horizontal-stretch: 1;
                     quiet: true;
                     highlighted: index == root.highlighted && navigation.has-focus;
