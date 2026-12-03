@@ -16,7 +16,7 @@ fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
     let ui = MainWindow::new().unwrap();
     let state = Rc::new(RefCell::new(Session::new(repository, store)));
     state.borrow().refresh(&ui);
-    connect(&ui, state);
+    connect(&ui, state.clone());
     ui.show().unwrap();
 
     let app = ui.app();
@@ -56,6 +56,26 @@ fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
         .invoke_accessible_default_action();
     assert_eq!(app.get_page(), Page::Details);
     assert_eq!(app.get_editing_item(), 1);
+    assert_eq!(app.get_draft_target(), missing.to_str().unwrap());
+    let replacement = directory.path().join("replacement.txt");
+    std::fs::write(&replacement, "Test document").unwrap();
+    #[cfg(target_os = "macos")]
+    let replacement = replacement.canonicalize().unwrap();
+    assert!(app.invoke_edit_resource(
+        app.get_editing_item(),
+        result.name,
+        replacement.to_str().unwrap().into(),
+        "".into(),
+        "".into(),
+    ));
+    let row = app.get_resources().row_data(1).unwrap();
+    assert_eq!(row.target, replacement.to_str().unwrap());
+    let state = state.borrow();
+    let member = &state.store.workspaces[0].items[1];
+    assert!(
+        crate::launch::preflight(&state.store.items[&member.item_id], member.launch.as_ref())
+            .is_ok()
+    );
 }
 
 #[test]
@@ -147,15 +167,34 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
     assert_eq!(app.get_status(), "Select at least one item to launch.");
     app.invoke_select_workspace(0);
     assert!(app.get_resources().row_data(0).unwrap().checked);
-    assert!(app.invoke_edit_resource(0, "Local name".into(), "Local notes".into(), "".into()));
-    assert!(!app.invoke_edit_resource(0, "Unsaved".into(), "".into(), "relative.exe".into()));
+    let original = app.get_resources().row_data(0).unwrap().target;
+    assert!(app.invoke_edit_resource(
+        0,
+        "Local name".into(),
+        original.clone(),
+        "Local notes".into(),
+        "".into()
+    ));
+    assert!(!app.invoke_edit_resource(
+        0,
+        "Unsaved".into(),
+        original.clone(),
+        "".into(),
+        "relative.exe".into()
+    ));
     assert_eq!(app.get_resources().row_data(0).unwrap().name, "Local name");
     let browser = if cfg!(windows) {
         r"C:\Apps\browser.exe"
     } else {
         "/opt/browser"
     };
-    assert!(app.invoke_edit_resource(0, "Local name".into(), "Local notes".into(), browser.into()));
+    assert!(app.invoke_edit_resource(
+        0,
+        "Local name".into(),
+        original.clone(),
+        "Local notes".into(),
+        browser.into()
+    ));
     assert_eq!(app.get_resources().row_data(0).unwrap().handler, browser);
     assert!(app.invoke_add_resource(0, "Second link".into(), "https://example.org".into()));
     app.invoke_move_resource(1, 0);
@@ -187,12 +226,49 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
         app.get_resources().row_data(0).unwrap().description,
         "Local notes"
     );
-    assert!(app.invoke_edit_resource(0, "Copied name".into(), "Copied notes".into(), "".into()));
+    assert!(app.invoke_edit_resource(
+        0,
+        "Copied name".into(),
+        "https://example.net/updated".into(),
+        "Copied notes".into(),
+        "".into()
+    ));
+    assert_eq!(
+        app.get_resources().row_data(0).unwrap().target,
+        "https://example.net/updated"
+    );
     app.invoke_select_workspace(0);
     assert_eq!(app.get_resources().row_data(1).unwrap().name, "Local name");
+    assert_eq!(app.get_resources().row_data(1).unwrap().target, original);
     app.invoke_select_workspace(1);
     app.invoke_remove_resource(0);
     app.invoke_select_workspace(0);
+    for (kind, old, new) in [
+        (Kind::Folder, "old-folder", "new-folder"),
+        (Kind::Program, "old-app.exe", "new-app.exe"),
+    ] {
+        let old = directory.path().join(old);
+        let new = directory.path().join(new);
+        let index = app.get_resources().row_count() as i32;
+        assert!(app.invoke_add_resource(
+            kind.index(),
+            "Test item".into(),
+            old.to_str().unwrap().into()
+        ));
+        app.invoke_begin_item_edit(index);
+        assert_eq!(app.get_draft_target(), old.to_str().unwrap());
+        assert!(app.invoke_edit_resource(
+            index,
+            "Test item".into(),
+            new.to_str().unwrap().into(),
+            "".into(),
+            "".into()
+        ));
+        let row = app.get_resources().row_data(index as usize).unwrap();
+        assert_eq!(row.kind_index, kind.index());
+        assert_eq!(row.target, new.to_str().unwrap());
+        app.set_editing_item(-1);
+    }
     assert!(app.invoke_delete_workspace());
     assert_eq!(app.get_workspaces().row_data(0).unwrap().name, "Second");
     drop(ui);
@@ -418,7 +494,20 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     click("Edit Second link");
     assert_eq!(app.get_editing_item(), 0);
     control("Item name");
+    control("Address");
+    assert_eq!(app.get_draft_target(), "https://example.org");
+    app.set_draft_target("file:///invalid".into());
+    click("Save");
+    assert_eq!(app.get_editing_item(), 0);
+    assert_eq!(app.get_status_tone(), 2);
+    assert_eq!(app.get_draft_target(), "file:///invalid");
     click("Cancel");
+    click("Actions for Second link");
+    click("Edit Second link");
+    assert_eq!(app.get_draft_target(), "https://example.org");
+    app.set_draft_target("https://example.org/updated".into());
+    click("Save");
+    assert_eq!(app.get_editing_item(), -1);
 
     click("Launch…");
     assert_eq!(app.get_page(), Page::Launch);
@@ -494,7 +583,7 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     assert_eq!(workspace.description.as_deref(), Some("Notes"));
     assert_eq!(
         saved.items[&workspace.items[0].item_id].target,
-        "https://example.org"
+        "https://example.org/updated"
     );
 
     // Search works with one workspace, and clearing a failed search restores keyboard focus.

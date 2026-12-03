@@ -250,7 +250,7 @@ pub(crate) fn connect(ui: &MainWindow, state: Rc<RefCell<Session>>) {
             let app = ui.app();
             app.set_busy(false);
             match result {
-                Ok(Some(path)) => app.invoke_accept_picked_path(purpose, path.into()),
+                Ok(Some(path)) => app.set_draft_target(path.into()),
                 Ok(None) => {}
                 Err(error) => ui.notify(
                     Tone::Error,

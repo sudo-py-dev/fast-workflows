@@ -2,7 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { CommandMenu } from "../command-menu.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
-import { AddItemMenu, WorkspaceDialog } from "workspace-dialogs.slint";
+import { AddItemMenu, ResourceTargetField, WorkspaceDialog } from "workspace-dialogs.slint";
 import { ResourceRow } from "../types.slint";
 import { Action, Caption, Card, EmptyState, Field, IconAction, Icons, ItemIcon, ItemText, Kinds, ListRow, PageHeader, Row, SectionTitle, Spacer, TextField } from "../components.slint";
 
@@ -71,16 +71,20 @@ export component EditResourceDialog inherits WorkspaceDialog {
     property <ResourceRow> data: App.resources[App.editing-item];
     property <string> handler-text: root.data.handler;
     title: @tr("Edit {0}", Kinds.label(root.data.kind-index));
-    panel-height: root.data.handler-available ? 284px : 216px;
+    panel-height: root.data.handler-available ? 352px : 284px;
     dismissed => { App.editing-item = -1; }
-    focus-content => { item-name.focus(); }
+    focus-content => { target.focus(); }
 
     function save() {
-        if !App.busy && App.edit-resource(App.editing-item, item-name.text, root.data.description, root.handler-text) {
+        if !App.busy && App.draft-target != "" && App.edit-resource(App.editing-item, item-name.text, App.draft-target, root.data.description, root.handler-text) {
             App.editing-item = -1;
         }
     }
 
+    target := ResourceTargetField {
+        kind: root.data.kind-index;
+        accepted => { root.save(); }
+    }
     Field {
         label: @tr("Name");
         item-name := TextField {
@@ -122,7 +126,7 @@ export component EditResourceDialog inherits WorkspaceDialog {
         Action {
             text: @tr("Save");
             primary: true;
-            enabled: !App.busy;
+            enabled: !App.busy && App.draft-target != "";
             clicked => { root.save(); }
         }
     }
@@ -204,7 +208,7 @@ export component DetailsPage inherits VerticalLayout {
                 for resource[index] in App.resources: ResourceItem {
                     data: resource;
                     index: index;
-                    edit => { App.editing-item = index; }
+                    edit => { App.begin-item-edit(index); }
                     last: index == App.resources.length - 1;
                 }
             }

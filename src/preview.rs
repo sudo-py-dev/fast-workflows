@@ -214,7 +214,7 @@ fn preview() {
         save(&ui, &window, dir, &format!("add-{filename}"));
         app.set_adding_kind(-1);
     }
-    app.set_editing_item(0);
+    app.invoke_begin_item_edit(0);
     save(&ui, &window, dir, "edit-item");
     app.set_editing_item(-1);
 
@@ -380,6 +380,11 @@ fn preview() {
     save(&ui, &window, dir, "home-dark");
     app.invoke_open_details(1);
     save(&ui, &window, dir, "details-dark");
+    app.invoke_begin_item_edit(0);
+    window.set_size(PhysicalSize::new(760, 540));
+    save(&ui, &window, dir, "edit-item-dark-minimum");
+    window.set_size(PhysicalSize::new(1080, 720));
+    app.set_editing_item(-1);
     app.set_details(false);
     app.set_settings(true);
     save(&ui, &window, dir, "settings-dark");

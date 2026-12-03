@@ -1404,13 +1404,13 @@ msgctxt "NewWorkspaceDialog"
 msgid "Create"
 msgstr "צור"
 
-#: ui/pages/workspace-dialogs.slint:115
-msgctxt "AddResourceDialog"
+#: ui/pages/workspace-dialogs.slint:142
+msgctxt "ResourceTargetField"
 msgid "Address"
 msgstr "כתובת"
 
-#: ui/pages/workspace-dialogs.slint:115
-msgctxt "AddResourceDialog"
+#: ui/pages/workspace-dialogs.slint:142
+msgctxt "ResourceTargetField"
 msgid "Full path"
 msgstr "נתיב מלא"
 
@@ -1419,8 +1419,8 @@ msgctxt "AddResourceDialog"
 msgid "Add {0}"
 msgstr "הוספת {0}"
 
-#: ui/pages/workspace-dialogs.slint:139
-msgctxt "AddResourceDialog"
+#: ui/pages/workspace-dialogs.slint:156
+msgctxt "ResourceTargetField"
 msgid "Browse"
 msgstr "עיון"
 

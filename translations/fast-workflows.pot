@@ -920,12 +920,12 @@ msgid "Create"
 msgstr ""
 
 #: ui/pages/workspace-dialogs.slint:142
-msgctxt "AddResourceDialog"
+msgctxt "ResourceTargetField"
 msgid "Address"
 msgstr ""
 
 #: ui/pages/workspace-dialogs.slint:142
-msgctxt "AddResourceDialog"
+msgctxt "ResourceTargetField"
 msgid "Full path"
 msgstr ""
 
@@ -934,8 +934,8 @@ msgctxt "AddResourceDialog"
 msgid "Add {0}"
 msgstr ""
 
-#: ui/pages/workspace-dialogs.slint:166
-msgctxt "AddResourceDialog"
+#: ui/pages/workspace-dialogs.slint:156
+msgctxt "ResourceTargetField"
 msgid "Browse"
 msgstr ""
 
