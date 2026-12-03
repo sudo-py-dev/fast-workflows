@@ -2,6 +2,7 @@ import { ListView } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { App } from "../state.slint";
 import { WorkspaceCard } from "../types.slint";
+import { CommandMenu } from "../command-menu.slint";
 import { Action, Caption, EmptyState, IconAction, Icons, ListCard, PageHeader, Row, SearchField } from "../components.slint";
 
 // The row opens the workspace. Its Launch button opens the workspace's items.
@@ -98,6 +99,30 @@ component WorkspaceListRow inherits Rectangle {
                 clicked => { App.open-launch(root.data.index); }
             }
         }
+        actions := IconAction {
+            icon: Icons.more;
+            label: @tr("Actions for {0}", root.data.name);
+            accessible-expandable: true;
+            accessible-expanded: menu.is-open;
+            enabled: !App.busy;
+            clicked => { menu.show(); }
+
+            menu := CommandMenu {
+                x: Theme.rtl ? 0px : parent.width - self.width;
+                y: parent.height + Theme.space-1;
+                commands: [{ text: @tr("Rename workspace"), icon: Icons.edit }];
+                secondary: [{ text: @tr("Delete workspace"), icon: Icons.trash, danger: true }];
+                restore-focus => { actions.focus(); }
+                selected(index) => {
+                    App.select-workspace(root.data.index);
+                    if index == 0 {
+                        App.renaming-workspace = true;
+                    } else {
+                        App.confirm-delete = true;
+                    }
+                }
+            }
+        }
     }
 
     if !root.last: Rectangle {
@@ -119,12 +144,6 @@ export component HomePage inherits VerticalLayout {
         subtitle: App.workspace-total == 0 || App.load-failed
             ? ""
             : @tr("{n} saved workspace" | "{n} saved workspaces" % App.workspace-total);
-        if App.capture-supported && App.workspace-total > 0 && !App.load-failed: Action {
-            text: @tr("Capture");
-            icon: Icons.capture;
-            enabled: !App.busy;
-            clicked => { App.open-capture(); }
-        }
         if App.workspace-total > 0 && !App.load-failed: Action {
             text: @tr("New workspace");
             icon: Icons.plus;
@@ -134,6 +153,12 @@ export component HomePage inherits VerticalLayout {
                 App.status = "";
                 App.creating-workspace = true;
             }
+        }
+        if App.capture-supported && App.workspace-total > 0 && !App.load-failed: IconAction {
+            label: @tr("Capture");
+            icon: Icons.capture;
+            enabled: !App.busy;
+            clicked => { App.open-capture(); }
         }
         if !App.load-failed: IconAction {
             icon: Icons.settings;

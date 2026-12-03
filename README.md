@@ -43,9 +43,9 @@ The workflows below describe the current source. Some controls may appear in a l
 
 1. Choose **New workspace** and name it, for example *Client review*.
 2. Open **Add item** to add an installed app, a website link, a file, or a folder. Use **Copy from other workspaces** to reuse items you’ve saved before.
-3. Choose **Launch** on the workspace card to open all its items. To open a subset, open **Details**, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
+3. Choose **Launch** on the workspace row to open all its items. To open a subset, open the workspace, choose **Launch…**, and check the items you want. Use **Open** on an item’s row to open it individually.
 
-In **Details**, use an item’s **…** menu to edit its name, description, or supported **Open with** preference, or to move it up or down. The trash button removes the saved entry from the workspace. Use **Workspace settings** to rename the workspace or add a description you can search for from Home.
+Use a workspace’s **…** menu on Home to rename or delete it. Inside a workspace, an item’s **…** menu lets you edit its name, address or path, and supported **Open with** preference, move the item, or remove it from the workspace.
 
 **Skip what is already open** is on by default. Fast Workflows skips apps, folders, and links it can detect as already open. When every selected item is unavailable, the launch results expand automatically and show each reason with an **Edit** action.
 

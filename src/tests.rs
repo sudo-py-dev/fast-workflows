@@ -595,22 +595,29 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     press(Key::Escape.into());
     assert!(!app.get_apps());
 
-    click("Workspace settings");
+    assert!(app.invoke_save_details("Planning".into(), "Notes".into()));
+    app.invoke_reset_details();
+    click("Back");
+    assert_eq!(app.get_page(), Page::Home);
+    click("Actions for Planning");
     click("Delete workspace");
     assert!(app.get_confirm_delete());
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
-    assert!(app.get_workspace_settings());
-    // Set the draft directly: the dialog's open-focus timer would steal the
-    // field's focus mid-typing in the mock-time test backend. UI typing is
-    // covered by the new-workspace and search steps above.
-    app.set_draft_description("Notes".into());
-    click("Save");
-    assert!(!app.get_workspace_settings());
+    assert_eq!(app.get_page(), Page::Home);
+    click("Actions for Planning");
+    click("Rename workspace");
+    assert!(app.get_renaming_workspace());
+    assert_eq!(control("Rename").accessible_enabled(), Some(false));
+    type_text("Planning board");
+    press(Key::Return.into());
+    assert!(!app.get_renaming_workspace());
+    assert_eq!(app.get_page(), Page::Home);
 
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let workspace = &saved.workspaces[0];
+    assert_eq!(workspace.name, "Planning board");
     assert_eq!(workspace.description.as_deref(), Some("Notes"));
     assert_eq!(
         saved.items[&workspace.items[0].item_id].target,
@@ -618,7 +625,6 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     );
 
     // Search works with one workspace, and clearing a failed search restores keyboard focus.
-    click("Back");
     click("Search workspaces");
     type_text("missing");
     assert_eq!(app.get_workspaces().row_count(), 0);
@@ -670,17 +676,19 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
     let saved: crate::store::Store =
         serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     assert!(saved.workspaces.last().unwrap().items.is_empty());
-    app.invoke_open_details(0);
+    click("Back");
+    app.set_workspace_query("".into());
+    app.invoke_filter_workspaces("".into());
 
     // A failed write keeps the workspace and leaves its confirmation open.
     std::fs::remove_file(&path).unwrap();
     std::fs::create_dir(&path).unwrap();
-    click("Workspace settings");
+    click("Actions for Planning board");
     click("Delete workspace");
     click("Delete");
     assert!(app.get_confirm_delete());
     assert_eq!(app.get_status_tone(), 2);
-    assert_eq!(app.get_workspace_name(), "Planning");
+    assert_eq!(app.get_workspace_name(), "Planning board");
     press(Key::Escape.into());
     assert!(!app.get_confirm_delete());
 }

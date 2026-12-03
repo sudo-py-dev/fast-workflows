@@ -1781,3 +1781,35 @@ msgstr "קיצור הדרך נוצר בשולחן העבודה: {0}"
 msgctxt "Rust"
 msgid "Could not create the desktop shortcut: {0}"
 msgstr "לא ניתן היה ליצור את קיצור הדרך: {0}"
+
+msgctxt "WorkspaceListRow"
+msgid "Actions for {0}"
+msgstr "פעולות עבור {0}"
+
+msgctxt "WorkspaceListRow"
+msgid "Rename workspace"
+msgstr "שינוי שם הסביבה"
+
+msgctxt "WorkspaceListRow"
+msgid "Delete workspace"
+msgstr "מחיקת סביבת העבודה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename workspace"
+msgstr "שינוי שם הסביבה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Name"
+msgstr "שם"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Workspace name"
+msgstr "שם הסביבה"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Cancel"
+msgstr "ביטול"
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename"
+msgstr "שינוי שם"

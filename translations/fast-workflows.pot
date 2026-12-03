@@ -1552,3 +1552,35 @@ msgstr ""
 msgctxt "Rust"
 msgid "Could not create the desktop shortcut: {0}"
 msgstr ""
+
+msgctxt "WorkspaceListRow"
+msgid "Actions for {0}"
+msgstr ""
+
+msgctxt "WorkspaceListRow"
+msgid "Rename workspace"
+msgstr ""
+
+msgctxt "WorkspaceListRow"
+msgid "Delete workspace"
+msgstr ""
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename workspace"
+msgstr ""
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Name"
+msgstr ""
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Workspace name"
+msgstr ""
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename"
+msgstr ""

@@ -40,7 +40,7 @@ export global App {
     // Navigation. Rust opens the launch and review panels and the delete confirmation.
     in-out property <bool> details;
     in-out property <bool> creating-workspace;
-    in-out property <bool> workspace-settings;
+    in-out property <bool> renaming-workspace;
     in-out property <int> adding-kind: -1;
     in-out property <int> editing-item: -1;
     in-out property <bool> picker;
@@ -178,11 +178,6 @@ export global App {
         status = "";
     }
 
-    public function close-workspace-settings() {
-        reset-details();
-        workspace-settings = false;
-    }
-
     public function back() {
         if open-program-panel {
             finish-open-program-review(false);
@@ -212,7 +207,7 @@ export global App {
         reset-details();
         confirm-delete = false;
         confirm-discard = false;
-        workspace-settings = false;
+        renaming-workspace = false;
         editing-item = -1;
         details = false;
     }
