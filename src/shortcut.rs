@@ -63,13 +63,13 @@ pub fn create(id: &str, name: &str) -> Result<PathBuf> {
     create_for_platform(&exe, id, name, &title)
 }
 
-/// A file name for the shortcut: letters, digits, spaces, dashes, and underscores.
+/// A file name for the shortcut: letters, digits, spaces, dots, dashes, and underscores.
 #[cfg_attr(not(any(test, unix, windows)), allow(dead_code))]
 fn file_stem(name: &str) -> String {
     let cleaned: String = name
         .chars()
         .map(|c| {
-            if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_') {
+            if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_' | '.') {
                 c
             } else {
                 '_'
