@@ -226,7 +226,10 @@ mod tests {
         let json = format!(
             r#"{{"schemaVersion":4,"items":{{"a":{{"id":"a","type":"link","name":"Site","target":"https://example.com","description":null}}}},"workspaces":[{{"id":"w1","name":"Work","items":[{items}]}}]}}"#
         );
-        Store::decode(json.as_bytes()).unwrap()
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("store.json");
+        std::fs::write(&path, json).unwrap();
+        Store::load(&path).unwrap()
     }
 
     #[test]
