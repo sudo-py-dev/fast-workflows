@@ -138,7 +138,7 @@ pub fn explorer_folders() -> windows::core::Result<Vec<(String, String)>> {
         let folder = (|| {
             let entry = unsafe { windows.Item(&VARIANT::from(index)).ok()? };
             let browser = entry.cast::<IWebBrowser2>().ok()?;
-            let executable = unsafe { browser.FullName().ok()? }.to_string();
+            let executable = unsafe { browser.FullName().ok()? }.display().to_string();
             if !Path::new(&executable)
                 .file_name()?
                 .to_str()?
@@ -146,7 +146,7 @@ pub fn explorer_folders() -> windows::core::Result<Vec<(String, String)>> {
             {
                 return None;
             }
-            let location = unsafe { browser.LocationURL().ok()? }.to_string();
+            let location = unsafe { browser.LocationURL().ok()? }.display().to_string();
             let path = url::Url::parse(&location).ok()?.to_file_path().ok()?;
             let target = path.to_str()?.to_owned();
             let name = path
