@@ -1,0 +1,1526 @@
+# Arabic translations for Fast Workflows.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fast Workflows\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#: ui/components.slint:54
+msgctxt "Kinds"
+msgid "Link"
+msgstr "رابط"
+
+#: ui/components.slint:56
+msgctxt "Kinds"
+msgid "File"
+msgstr "ملف"
+
+#: ui/components.slint:58
+msgctxt "Kinds"
+msgid "Folder"
+msgstr "مجلد"
+
+#: ui/components.slint:60
+msgctxt "Kinds"
+msgid "Program"
+msgstr "برنامج"
+
+#: ui/components.slint:624
+msgctxt "SearchField"
+msgid "Clear search"
+msgstr "مسح البحث"
+
+#: ui/components.slint:736
+msgctxt "PageHeader"
+msgid "Back"
+msgstr "رجوع"
+
+#: ui/components.slint:1105
+msgctxt "LaunchResultEdit"
+msgid "Edit"
+msgstr "تعديل"
+
+#: ui/components.slint:1106
+msgctxt "LaunchResultEdit"
+msgid "Edit {0}"
+msgstr "تعديل {0}"
+
+#: ui/components.slint:1165 ui/components.slint:1207
+msgctxt "StatusBar"
+msgid "Dismiss"
+msgstr "إغلاق الإشعار"
+
+#: ui/components.slint:1173 ui/components.slint:1199
+msgctxt "StatusBar"
+msgid "Hide details"
+msgstr "إخفاء التفاصيل"
+
+#: ui/components.slint:1173 ui/components.slint:1199
+msgctxt "StatusBar"
+msgid "Details"
+msgstr "التفاصيل"
+
+#: ui/components.slint:1183
+msgctxt "StatusBar"
+msgid "Working…"
+msgstr "جارٍ العمل…"
+
+#: ui/components.slint:1435
+msgctxt "ConfirmDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/main.slint:19
+msgctxt "MainWindow"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+#: ui/main.slint:144
+msgctxt "MainWindow"
+msgid "Discard captured items?"
+msgstr "هل تريد تجاهل العناصر الملتقطة؟"
+
+#: ui/main.slint:145
+msgctxt "MainWindow"
+msgid "Your selected items have not been saved to a workspace."
+msgstr "لم تُحفظ العناصر التي حددتها في مساحة عمل."
+
+#: ui/main.slint:146 ui/main.slint:178
+msgctxt "MainWindow"
+msgid "Discard"
+msgstr "تجاهل"
+
+#: ui/main.slint:155
+msgctxt "MainWindow"
+msgid "Delete workspace?"
+msgstr "هل تريد حذف مساحة العمل؟"
+
+#: ui/main.slint:156
+msgctxt "MainWindow"
+msgid "“{0}” and its item list will be deleted. This cannot be undone."
+msgstr "سيتم حذف «{0}» وقائمة عناصرها. لا يمكن التراجع عن هذا الإجراء."
+
+#: ui/main.slint:157
+msgctxt "MainWindow"
+msgid "Delete"
+msgstr "حذف"
+
+#: ui/main.slint:175
+msgctxt "MainWindow"
+msgid "Save your changes?"
+msgstr "هل تريد حفظ التغييرات؟"
+
+#: ui/main.slint:176
+msgctxt "MainWindow"
+msgid "Your changes to “{0}” have not been saved."
+msgstr "لم تُحفظ تغييراتك على «{0}»."
+
+#: ui/main.slint:177
+msgctxt "MainWindow"
+msgid "Keep editing"
+msgstr "متابعة التعديل"
+
+#: ui/main.slint:179
+msgctxt "MainWindow"
+msgid "Save"
+msgstr "حفظ"
+
+#: ui/main.slint:202
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+#: ui/main.slint:213
+msgctxt "AlreadyOpenDialog"
+msgid "Fast Workflows is already open."
+msgstr "Fast Workflows مفتوح بالفعل."
+
+#: ui/main.slint:220
+msgctxt "AlreadyOpenDialog"
+msgid "Close"
+msgstr "إغلاق"
+
+#: ui/pages/apps.slint:11
+msgctxt "InstalledAppsDialog"
+msgid "Add apps"
+msgstr "إضافة تطبيقات"
+
+#: ui/pages/apps.slint:30
+msgctxt "InstalledAppsDialog"
+msgid "Search installed apps"
+msgstr "البحث في التطبيقات المثبّتة"
+
+#: ui/pages/apps.slint:40
+msgctxt "InstalledAppsDialog"
+msgid "Finding installed apps…"
+msgstr "جارٍ البحث عن التطبيقات المثبّتة…"
+
+#: ui/pages/apps.slint:45
+msgctxt "InstalledAppsDialog"
+msgid "No installed apps were found"
+msgstr "لم يتم العثور على تطبيقات مثبّتة"
+
+#: ui/pages/apps.slint:45
+msgctxt "InstalledAppsDialog"
+msgid "No apps match"
+msgstr "لا توجد تطبيقات مطابقة"
+
+#: ui/pages/apps.slint:70
+msgctxt "InstalledAppsDialog"
+msgid "{n} app selected"
+msgid_plural "{n} apps selected"
+msgstr[0] "التطبيقات المحددة: {n}"
+msgstr[1] "التطبيقات المحددة: {n}"
+msgstr[2] "التطبيقات المحددة: {n}"
+msgstr[3] "التطبيقات المحددة: {n}"
+msgstr[4] "التطبيقات المحددة: {n}"
+msgstr[5] "التطبيقات المحددة: {n}"
+
+#: ui/pages/apps.slint:75
+msgctxt "InstalledAppsDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/apps.slint:80
+msgctxt "InstalledAppsDialog"
+msgid "Capture selection"
+msgstr "التقاط التحديد"
+
+#: ui/pages/apps.slint:86
+msgctxt "InstalledAppsDialog"
+msgid "Add {n} app"
+msgid_plural "Add {n} apps"
+msgstr[0] "إضافة تطبيقات ({n})"
+msgstr[1] "إضافة تطبيقات ({n})"
+msgstr[2] "إضافة تطبيقات ({n})"
+msgstr[3] "إضافة تطبيقات ({n})"
+msgstr[4] "إضافة تطبيقات ({n})"
+msgstr[5] "إضافة تطبيقات ({n})"
+
+#: ui/pages/capture.slint:58
+msgctxt "CaptureItem"
+msgid "Already saved · Skipped"
+msgstr "محفوظ بالفعل · تم التخطي"
+
+#: ui/pages/capture.slint:58
+msgctxt "CaptureItem"
+msgid "Already saved"
+msgstr "محفوظ بالفعل"
+
+#: ui/pages/capture.slint:66
+msgctxt "CaptureItem"
+msgid "Close editor"
+msgstr "إغلاق المحرر"
+
+#: ui/pages/capture.slint:66
+msgctxt "CaptureItem"
+msgid "Edit {0}"
+msgstr "تعديل {0}"
+
+#: ui/pages/capture.slint:77
+msgctxt "CaptureItem"
+msgid "Name"
+msgstr "الاسم"
+
+#: ui/pages/capture.slint:80
+msgctxt "CaptureItem"
+msgid "Item name"
+msgstr "اسم العنصر"
+
+#: ui/pages/capture.slint:88
+msgctxt "CaptureItem"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/capture.slint:93
+msgctxt "CaptureItem"
+msgid "Save"
+msgstr "حفظ"
+
+#: ui/pages/capture.slint:120
+msgctxt "SaveBar"
+msgid "Also add items already in the workspace"
+msgstr "إضافة العناصر الموجودة في مساحة العمل أيضًا"
+
+#: ui/pages/capture.slint:124
+msgctxt "SaveBar"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr "لا توجد عناصر جديدة للحفظ. اختر مزيدًا من العناصر أو اسمح بالتكرار."
+
+#: ui/pages/capture.slint:131
+msgctxt "SaveBar"
+msgid "Save to"
+msgstr "الحفظ في"
+
+#: ui/pages/capture.slint:142
+msgctxt "SaveBar"
+msgid "Workspace to save to"
+msgstr "مساحة العمل التي سيُحفظ فيها التحديد"
+
+#: ui/pages/capture.slint:148 ui/pages/capture.slint:149
+msgctxt "SaveBar"
+msgid "New workspace name"
+msgstr "اسم مساحة العمل الجديدة"
+
+#: ui/pages/capture.slint:159
+msgctxt "SaveBar"
+msgid "Save to an existing workspace"
+msgstr "الحفظ في مساحة عمل موجودة"
+
+#: ui/pages/capture.slint:159
+msgctxt "SaveBar"
+msgid "Save to a new workspace"
+msgstr "الحفظ في مساحة عمل جديدة"
+
+#: ui/pages/capture.slint:165
+msgctxt "SaveBar"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/capture.slint:171
+msgctxt "SaveBar"
+msgid "Save {n} item"
+msgid_plural "Save {n} items"
+msgstr[0] "حفظ العناصر ({n})"
+msgstr[1] "حفظ العناصر ({n})"
+msgstr[2] "حفظ العناصر ({n})"
+msgstr[3] "حفظ العناصر ({n})"
+msgstr[4] "حفظ العناصر ({n})"
+msgstr[5] "حفظ العناصر ({n})"
+
+#: ui/pages/capture.slint:193
+msgctxt "CapturePage"
+msgid "Capture open items"
+msgstr "التقاط العناصر المفتوحة"
+
+#: ui/pages/capture.slint:196
+msgctxt "CapturePage"
+msgid "{0} of {1} selected"
+msgstr "تم تحديد {0} من {1}"
+
+#: ui/pages/capture.slint:198
+msgctxt "CapturePage"
+msgid "Select none"
+msgstr "إلغاء تحديد الكل"
+
+#: ui/pages/capture.slint:198
+msgctxt "CapturePage"
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: ui/pages/capture.slint:210
+msgctxt "CapturePage"
+msgid "Scan all browser tabs"
+msgstr "فحص كل علامات تبويب المتصفح"
+
+#: ui/pages/capture.slint:216 ui/pages/capture.slint:242
+msgctxt "CapturePage"
+msgid "Scan again"
+msgstr "إعادة الفحص"
+
+#: ui/pages/capture.slint:223
+msgctxt "CapturePage"
+msgid ""
+"Scanning all tabs briefly switches between the tabs in each browser window."
+msgstr "يؤدي فحص كل علامات التبويب إلى التنقل بينها لفترة وجيزة في كل نافذة متصفح."
+
+#: ui/pages/capture.slint:234
+msgctxt "CapturePage"
+msgid "Looking for open items…"
+msgstr "جارٍ البحث عن العناصر المفتوحة…"
+
+#: ui/pages/capture.slint:239
+msgctxt "CapturePage"
+msgid "Nothing open was found"
+msgstr "لم يتم العثور على عناصر مفتوحة"
+
+#: ui/pages/capture.slint:240
+msgctxt "CapturePage"
+msgid "Open the apps and folders you want, then scan again."
+msgstr "افتح التطبيقات والمجلدات التي تريدها، ثم أعد الفحص."
+
+#: ui/pages/details.slint:14
+msgctxt "ResourceItem"
+msgid "Edit item"
+msgstr "تعديل العنصر"
+
+#: ui/pages/details.slint:14
+msgctxt "ResourceItem"
+msgid "Edit {0}"
+msgstr "تعديل {0}"
+
+#: ui/pages/details.slint:28
+msgctxt "ResourceItem"
+msgid "Open"
+msgstr "فتح"
+
+#: ui/pages/details.slint:29
+msgctxt "ResourceItem"
+msgid "Open {0}"
+msgstr "فتح {0}"
+
+#: ui/pages/details.slint:37
+msgctxt "ResourceItem"
+msgid "Actions for {0}"
+msgstr "إجراءات {0}"
+
+#: ui/pages/details.slint:50
+msgctxt "ResourceItem"
+msgid "Move up"
+msgstr "نقل لأعلى"
+
+#: ui/pages/details.slint:50
+msgctxt "ResourceItem"
+msgid "Move {0} up"
+msgstr "نقل {0} لأعلى"
+
+#: ui/pages/details.slint:51
+msgctxt "ResourceItem"
+msgid "Move down"
+msgstr "نقل لأسفل"
+
+#: ui/pages/details.slint:51
+msgctxt "ResourceItem"
+msgid "Move {0} down"
+msgstr "نقل {0} لأسفل"
+
+#: ui/pages/details.slint:54
+msgctxt "ResourceItem"
+msgid "Remove from workspace"
+msgstr "إزالة من مساحة العمل"
+
+#: ui/pages/details.slint:55
+msgctxt "ResourceItem"
+msgid "Remove {0} from workspace"
+msgstr "إزالة {0} من مساحة العمل"
+
+#: ui/pages/details.slint:77
+msgctxt "EditResourceDialog"
+msgid "Edit {0}"
+msgstr "تعديل {0}"
+
+#: ui/pages/details.slint:93
+msgctxt "EditResourceDialog"
+msgid "Name"
+msgstr "الاسم"
+
+#: ui/pages/details.slint:96
+msgctxt "EditResourceDialog"
+msgid "Item name"
+msgstr "اسم العنصر"
+
+#: ui/pages/details.slint:101
+msgctxt "EditResourceDialog"
+msgid "Open with"
+msgstr "فتح باستخدام"
+
+#: ui/pages/details.slint:105
+msgctxt "EditResourceDialog"
+msgid "Default program"
+msgstr "البرنامج الافتراضي"
+
+#: ui/pages/details.slint:106
+msgctxt "EditResourceDialog"
+msgid "Browser or program to open this item with"
+msgstr "المتصفح أو البرنامج المستخدم لفتح هذا العنصر"
+
+#: ui/pages/details.slint:115
+msgctxt "EditResourceDialog"
+msgid "Remove from workspace"
+msgstr "إزالة من مساحة العمل"
+
+#: ui/pages/details.slint:126
+msgctxt "EditResourceDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/details.slint:131
+msgctxt "EditResourceDialog"
+msgid "Save"
+msgstr "حفظ"
+
+#: ui/pages/details.slint:144
+msgctxt "DetailsPage"
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "العناصر: {n}"
+msgstr[1] "العناصر: {n}"
+msgstr[2] "العناصر: {n}"
+msgstr[3] "العناصر: {n}"
+msgstr[4] "العناصر: {n}"
+msgstr[5] "العناصر: {n}"
+
+#: ui/pages/details.slint:146
+msgctxt "DetailsPage"
+msgid "Desktop shortcut"
+msgstr "اختصار سطح المكتب"
+
+#: ui/pages/details.slint:152
+msgctxt "DetailsPage"
+msgid "Launch…"
+msgstr "فتح…"
+
+#: ui/pages/details.slint:169
+msgctxt "DetailsPage"
+msgid "Items"
+msgstr "العناصر"
+
+#: ui/pages/details.slint:177
+msgctxt "DetailsPage"
+msgid "No items yet"
+msgstr "لا توجد عناصر بعد"
+
+#: ui/pages/details.slint:178
+msgctxt "DetailsPage"
+msgid "Use Add item to save an app, folder, file, or link."
+msgstr "استخدم «إضافة عنصر» لحفظ تطبيق أو مجلد أو ملف أو رابط."
+
+#: ui/pages/details.slint:184
+msgctxt "DetailsPage"
+msgid "Capture open apps"
+msgstr "التقاط التطبيقات المفتوحة"
+
+#: ui/pages/home.slint:82
+msgctxt "WorkspaceListRow"
+msgid "No items yet"
+msgstr "لا توجد عناصر بعد"
+
+#: ui/pages/home.slint:83
+msgctxt "WorkspaceListRow"
+msgid "{n} item"
+msgid_plural "{n} items"
+msgstr[0] "العناصر: {n}"
+msgstr[1] "العناصر: {n}"
+msgstr[2] "العناصر: {n}"
+msgstr[3] "العناصر: {n}"
+msgstr[4] "العناصر: {n}"
+msgstr[5] "العناصر: {n}"
+
+#: ui/pages/home.slint:93
+msgctxt "WorkspaceListRow"
+msgid "Launch {0}"
+msgstr "فتح {0}"
+
+#: ui/pages/home.slint:102
+msgctxt "WorkspaceListRow"
+msgid "Actions for {0}"
+msgstr "إجراءات {0}"
+
+#: ui/pages/home.slint:111
+msgctxt "WorkspaceListRow"
+msgid "Rename workspace"
+msgstr "إعادة تسمية مساحة العمل"
+
+#: ui/pages/home.slint:112
+msgctxt "WorkspaceListRow"
+msgid "Delete workspace"
+msgstr "حذف مساحة العمل"
+
+#: ui/pages/home.slint:141
+msgctxt "HomePage"
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+#: ui/pages/home.slint:144
+msgctxt "HomePage"
+msgid "{n} saved workspace"
+msgid_plural "{n} saved workspaces"
+msgstr[0] "مساحات العمل المحفوظة: {n}"
+msgstr[1] "مساحات العمل المحفوظة: {n}"
+msgstr[2] "مساحات العمل المحفوظة: {n}"
+msgstr[3] "مساحات العمل المحفوظة: {n}"
+msgstr[4] "مساحات العمل المحفوظة: {n}"
+msgstr[5] "مساحات العمل المحفوظة: {n}"
+
+#: ui/pages/home.slint:146 ui/pages/home.slint:190
+msgctxt "HomePage"
+msgid "New workspace"
+msgstr "مساحة عمل جديدة"
+
+#: ui/pages/home.slint:156
+msgctxt "HomePage"
+msgid "Capture"
+msgstr "التقاط"
+
+#: ui/pages/home.slint:163
+msgctxt "HomePage"
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: ui/pages/home.slint:173
+msgctxt "HomePage"
+msgid "Could not load your workspaces"
+msgstr "تعذّر تحميل مساحات العمل"
+
+#: ui/pages/home.slint:176
+msgctxt "HomePage"
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#: ui/pages/home.slint:187
+msgctxt "HomePage"
+msgid "Create your first workspace"
+msgstr "أنشئ أول مساحة عمل"
+
+#: ui/pages/home.slint:188
+msgctxt "HomePage"
+msgid "Save apps, folders, files, and links to reopen them together."
+msgstr "احفظ التطبيقات والمجلدات والملفات والروابط لفتحها مجددًا معًا."
+
+#: ui/pages/home.slint:201
+msgctxt "HomePage"
+msgid "Capture what is open"
+msgstr "التقاط العناصر المفتوحة"
+
+#: ui/pages/home.slint:217
+msgctxt "HomePage"
+msgid "Search workspaces"
+msgstr "البحث في مساحات العمل"
+
+#: ui/pages/home.slint:230
+msgctxt "HomePage"
+msgid "No workspaces match “{0}”"
+msgstr "لا توجد مساحات عمل تطابق «{0}»"
+
+#: ui/pages/home.slint:231
+msgctxt "HomePage"
+msgid "Try a shorter or different search."
+msgstr "جرّب عبارة بحث أقصر أو مختلفة."
+
+#: ui/pages/home.slint:233
+msgctxt "HomePage"
+msgid "Clear search"
+msgstr "مسح البحث"
+
+#: ui/pages/launch.slint:16
+msgctxt "Footer"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/launch.slint:37
+msgctxt "LaunchPage"
+msgid "{0} of {1} selected"
+msgstr "تم تحديد {0} من {1}"
+
+#: ui/pages/launch.slint:40
+msgctxt "LaunchPage"
+msgid "Select none"
+msgstr "إلغاء تحديد الكل"
+
+#: ui/pages/launch.slint:40
+msgctxt "LaunchPage"
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#: ui/pages/launch.slint:52
+msgctxt "LaunchPage"
+msgid "This workspace has no items yet"
+msgstr "لا توجد عناصر في مساحة العمل هذه بعد"
+
+#: ui/pages/launch.slint:54
+msgctxt "LaunchPage"
+msgid "Add items"
+msgstr "إضافة عناصر"
+
+#: ui/pages/launch.slint:96
+msgctxt "LaunchPage"
+msgid "Launch {n} item"
+msgid_plural "Launch {n} items"
+msgstr[0] "فتح العناصر ({n})"
+msgstr[1] "فتح العناصر ({n})"
+msgstr[2] "فتح العناصر ({n})"
+msgstr[3] "فتح العناصر ({n})"
+msgstr[4] "فتح العناصر ({n})"
+msgstr[5] "فتح العناصر ({n})"
+
+#: ui/pages/launch.slint:108
+msgctxt "ReviewPage"
+msgid "Review before opening"
+msgstr "المراجعة قبل الفتح"
+
+#: ui/pages/launch.slint:109
+msgctxt "ReviewPage"
+msgid ""
+"Unavailable items are skipped. Select any open items you want to open again."
+msgstr "يتم تخطي العناصر غير المتاحة. حدد العناصر المفتوحة التي تريد إعادة فتحها."
+
+#: ui/pages/launch.slint:123
+msgctxt "ReviewPage"
+msgid "Open {0} again"
+msgstr "إعادة فتح {0}"
+
+#: ui/pages/launch.slint:137
+msgctxt "ReviewPage"
+msgid "Unavailable: {0}"
+msgstr "غير متاح: {0}"
+
+#: ui/pages/launch.slint:146
+msgctxt "ReviewPage"
+msgid "Continue opening"
+msgstr "متابعة الفتح"
+
+#: ui/pages/picker.slint:27
+msgctxt "PickerItem"
+msgid "This item is already in the workspace."
+msgstr "هذا العنصر موجود بالفعل في مساحة العمل."
+
+#: ui/pages/picker.slint:30
+msgctxt "PickerItem"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/picker.slint:35
+msgctxt "PickerItem"
+msgid "Add anyway"
+msgstr "إضافة على أي حال"
+
+#: ui/pages/picker.slint:42
+msgctxt "PickerItem"
+msgid "Add {0}"
+msgstr "إضافة {0}"
+
+#: ui/pages/picker.slint:57
+msgctxt "CopyItemsDialog"
+msgid "Copy from other workspaces"
+msgstr "نسخ من مساحات عمل أخرى"
+
+#: ui/pages/picker.slint:63
+msgctxt "CopyItemsDialog"
+msgid "Search by name, address, or workspace"
+msgstr "البحث بالاسم أو العنوان أو مساحة العمل"
+
+#: ui/pages/picker.slint:73
+msgctxt "CopyItemsDialog"
+msgid "No other saved items"
+msgstr "لا توجد عناصر أخرى محفوظة"
+
+#: ui/pages/picker.slint:73
+msgctxt "CopyItemsDialog"
+msgid "No saved items match"
+msgstr "لا توجد عناصر محفوظة مطابقة"
+
+#: ui/pages/settings.slint:8
+msgctxt "SettingsPage"
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: ui/pages/settings.slint:9
+msgctxt "SettingsPage"
+msgid "Changes apply right away."
+msgstr "تُطبّق التغييرات فورًا."
+
+#: ui/pages/settings.slint:23
+msgctxt "SettingsPage"
+msgid "General"
+msgstr "عام"
+
+#: ui/pages/settings.slint:27 ui/pages/settings.slint:40
+msgctxt "SettingsPage"
+msgid "Language"
+msgstr "اللغة"
+
+#: ui/pages/settings.slint:48
+msgctxt "SettingsPage"
+msgid "Appearance"
+msgstr "المظهر"
+
+#: ui/pages/settings.slint:49
+msgctxt "SettingsPage"
+msgid "System follows your desktop's light or dark setting."
+msgstr "يتّبع خيار النظام إعداد المظهر الفاتح أو الداكن لسطح المكتب."
+
+#: ui/pages/settings.slint:52
+msgctxt "SettingsPage"
+msgid "Light"
+msgstr "فاتح"
+
+#: ui/pages/settings.slint:53
+msgctxt "SettingsPage"
+msgid "Dark"
+msgstr "داكن"
+
+#: ui/pages/settings.slint:54
+msgctxt "SettingsPage"
+msgid "System"
+msgstr "النظام"
+
+#: ui/pages/settings.slint:64
+msgctxt "SettingsPage"
+msgid "Launching"
+msgstr "الفتح"
+
+#: ui/pages/settings.slint:68 ui/pages/settings.slint:72
+msgctxt "SettingsPage"
+msgid "Skip what is already open"
+msgstr "تخطي العناصر المفتوحة بالفعل"
+
+#: ui/pages/settings.slint:69
+msgctxt "SettingsPage"
+msgid ""
+"Leave apps, folders, and links that are already open instead of asking first."
+msgstr "اترك التطبيقات والمجلدات والروابط المفتوحة كما هي دون طلب التأكيد."
+
+#: ui/pages/settings.slint:79
+msgctxt "SettingsPage"
+msgid "Updates"
+msgstr "التحديثات"
+
+#: ui/pages/settings.slint:83
+msgctxt "SettingsPage"
+msgid "Software update"
+msgstr "تحديث البرنامج"
+
+#: ui/pages/settings.slint:86
+msgctxt "SettingsPage"
+msgid "View update"
+msgstr "عرض التحديث"
+
+#: ui/pages/settings.slint:86
+msgctxt "SettingsPage"
+msgid "Check now"
+msgstr "التحقق الآن"
+
+#: ui/pages/settings.slint:93 ui/pages/settings.slint:97
+msgctxt "SettingsPage"
+msgid "Automatic updates"
+msgstr "التحديثات التلقائية"
+
+#: ui/pages/settings.slint:94
+msgctxt "SettingsPage"
+msgid "Check for updates and download them for you to install."
+msgstr "تحقّق من التحديثات ونزّلها لتثبيتها."
+
+#: ui/pages/settings.slint:104
+msgctxt "SettingsPage"
+msgid "Data"
+msgstr "البيانات"
+
+#: ui/pages/settings.slint:108
+msgctxt "SettingsPage"
+msgid "Workspace data folder"
+msgstr "مجلد بيانات مساحات العمل"
+
+#: ui/pages/settings.slint:116
+msgctxt "SettingsPage"
+msgid "Open folder"
+msgstr "فتح المجلد"
+
+#: ui/pages/settings.slint:126
+msgctxt "SettingsPage"
+msgid "About"
+msgstr "حول التطبيق"
+
+#: ui/pages/settings.slint:131
+msgctxt "SettingsPage"
+msgid "Fast Workflows"
+msgstr "Fast Workflows"
+
+#: ui/pages/settings.slint:139
+msgctxt "SettingsPage"
+msgid "Source code"
+msgstr "الشفرة المصدرية"
+
+#: ui/pages/settings.slint:145
+msgctxt "SettingsPage"
+msgid "Report a problem"
+msgstr "الإبلاغ عن مشكلة"
+
+#: ui/pages/settings.slint:151
+msgctxt "SettingsPage"
+msgid "Release history"
+msgstr "سجل الإصدارات"
+
+#: ui/pages/settings.slint:157
+msgctxt "SettingsPage"
+msgid "License"
+msgstr "الترخيص"
+
+#: ui/pages/update.slint:9
+msgctxt "UpdateDialog"
+msgid "Fast Workflows {0} is available"
+msgstr "يتوفر Fast Workflows {0}"
+
+#: ui/pages/update.slint:9
+msgctxt "UpdateDialog"
+msgid "Software update"
+msgstr "تحديث البرنامج"
+
+#: ui/pages/update.slint:19
+msgctxt "UpdateDialog"
+msgid "Checking for updates…"
+msgstr "جارٍ التحقق من التحديثات…"
+
+#: ui/pages/update.slint:20
+msgctxt "UpdateDialog"
+msgid "Download the update to verify it before opening the installer."
+msgstr "نزّل التحديث للتحقق منه قبل فتح برنامج التثبيت."
+
+#: ui/pages/update.slint:21
+msgctxt "UpdateDialog"
+msgid "Downloading and verifying the update…"
+msgstr "جارٍ تنزيل التحديث والتحقق منه…"
+
+#: ui/pages/update.slint:22
+msgctxt "UpdateDialog"
+msgid "The download is verified. Open the installer when you’re ready."
+msgstr "تم التحقق من التنزيل. افتح برنامج التثبيت عندما تكون جاهزًا."
+
+#: ui/pages/update.slint:23
+msgctxt "UpdateDialog"
+msgid "Opening the verified installer…"
+msgstr "جارٍ فتح برنامج التثبيت الذي تم التحقق منه…"
+
+#: ui/pages/update.slint:24
+msgctxt "UpdateDialog"
+msgid "Complete installation, then reopen Fast Workflows."
+msgstr "أكمل التثبيت، ثم أعد فتح Fast Workflows."
+
+#: ui/pages/update.slint:25
+msgctxt "UpdateDialog"
+msgid "You’re up to date."
+msgstr "لديك أحدث إصدار."
+
+#: ui/pages/update.slint:26
+msgctxt "UpdateDialog"
+msgid "You can try again when you’re ready."
+msgstr "يمكنك إعادة المحاولة عندما تكون جاهزًا."
+
+#: ui/pages/update.slint:37
+msgctxt "UpdateDialog"
+msgid "Later"
+msgstr "لاحقًا"
+
+#: ui/pages/update.slint:37
+msgctxt "UpdateDialog"
+msgid "Dismiss"
+msgstr "إغلاق الإشعار"
+
+#: ui/pages/update.slint:42
+msgctxt "UpdateDialog"
+msgid "Download update"
+msgstr "تنزيل التحديث"
+
+#: ui/pages/update.slint:48
+msgctxt "UpdateDialog"
+msgid "Open installer"
+msgstr "فتح برنامج التثبيت"
+
+#: ui/pages/update.slint:54
+msgctxt "UpdateDialog"
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#: ui/pages/workspace-dialogs.slint:69
+msgctxt "WorkspaceDialog"
+msgid "Close"
+msgstr "إغلاق"
+
+#: ui/pages/workspace-dialogs.slint:102
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace"
+msgstr "مساحة عمل جديدة"
+
+#: ui/pages/workspace-dialogs.slint:117
+msgctxt "NewWorkspaceDialog"
+msgid "Name"
+msgstr "الاسم"
+
+#: ui/pages/workspace-dialogs.slint:119
+msgctxt "NewWorkspaceDialog"
+msgid "Workspace name"
+msgstr "اسم مساحة العمل"
+
+#: ui/pages/workspace-dialogs.slint:120
+msgctxt "NewWorkspaceDialog"
+msgid "New workspace name"
+msgstr "اسم مساحة العمل الجديدة"
+
+#: ui/pages/workspace-dialogs.slint:128
+msgctxt "NewWorkspaceDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/workspace-dialogs.slint:133
+msgctxt "NewWorkspaceDialog"
+msgid "Create"
+msgstr "إنشاء"
+
+#: ui/pages/workspace-dialogs.slint:142
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename workspace"
+msgstr "إعادة تسمية مساحة العمل"
+
+#: ui/pages/workspace-dialogs.slint:161
+msgctxt "RenameWorkspaceDialog"
+msgid "Name"
+msgstr "الاسم"
+
+#: ui/pages/workspace-dialogs.slint:164
+msgctxt "RenameWorkspaceDialog"
+msgid "Workspace name"
+msgstr "اسم مساحة العمل"
+
+#: ui/pages/workspace-dialogs.slint:172
+msgctxt "RenameWorkspaceDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/workspace-dialogs.slint:177
+msgctxt "RenameWorkspaceDialog"
+msgid "Rename"
+msgstr "إعادة التسمية"
+
+#: ui/pages/workspace-dialogs.slint:187
+msgctxt "ResourceTargetField"
+msgid "Address"
+msgstr "العنوان"
+
+#: ui/pages/workspace-dialogs.slint:187
+msgctxt "ResourceTargetField"
+msgid "Full path"
+msgstr "المسار الكامل"
+
+#: ui/pages/workspace-dialogs.slint:201
+msgctxt "ResourceTargetField"
+msgid "Browse"
+msgstr "استعراض"
+
+#: ui/pages/workspace-dialogs.slint:211
+msgctxt "AddResourceDialog"
+msgid "Add {0}"
+msgstr "إضافة {0}"
+
+#: ui/pages/workspace-dialogs.slint:227 ui/pages/workspace-dialogs.slint:229
+msgctxt "AddResourceDialog"
+msgid "Name (optional)"
+msgstr "الاسم (اختياري)"
+
+#: ui/pages/workspace-dialogs.slint:237
+msgctxt "AddResourceDialog"
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: ui/pages/workspace-dialogs.slint:243
+msgctxt "AddResourceDialog"
+msgid "Add"
+msgstr "إضافة"
+
+#: ui/pages/workspace-dialogs.slint:252
+msgctxt "AddItemMenu"
+msgid "Add item"
+msgstr "إضافة عنصر"
+
+#: ui/pages/workspace-dialogs.slint:260
+msgctxt "AddItemMenu"
+msgid "Copy from workspace"
+msgstr "نسخ من مساحة عمل"
+
+#: ui/pages/workspace-dialogs.slint:261
+msgctxt "AddItemMenu"
+msgid "Add from open items"
+msgstr "إضافة من العناصر المفتوحة"
+
+#: ui/pages/workspace-dialogs.slint:267
+msgctxt "AddItemMenu"
+msgid "Installed apps"
+msgstr "التطبيقات المثبّتة"
+
+#: ui/title-bar.slint:28
+msgctxt "TitleBar"
+msgid "Minimize"
+msgstr "تصغير"
+
+#: ui/title-bar.slint:33
+msgctxt "TitleBar"
+msgid "Restore window"
+msgstr "استعادة حجم النافذة"
+
+#: ui/title-bar.slint:33
+msgctxt "TitleBar"
+msgid "Maximize"
+msgstr "تكبير"
+
+#: ui/title-bar.slint:39
+msgctxt "TitleBar"
+msgid "Close"
+msgstr "إغلاق"
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "Added {n} app."
+msgid_plural "Added {n} apps."
+msgstr[0] "تمت إضافة التطبيقات ({n})."
+msgstr[1] "تمت إضافة التطبيقات ({n})."
+msgstr[2] "تمت إضافة التطبيقات ({n})."
+msgstr[3] "تمت إضافة التطبيقات ({n})."
+msgstr[4] "تمت إضافة التطبيقات ({n})."
+msgstr[5] "تمت إضافة التطبيقات ({n})."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Already open"
+msgstr "مفتوح بالفعل"
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Alternate data streams are unavailable."
+msgstr "تدفقات البيانات البديلة غير متاحة."
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "Applications: {0}"
+msgstr "التطبيقات: {0}"
+
+#: src/platform/browser.rs
+msgctxt "Rust"
+msgid "Browser tabs: {0}"
+msgstr "علامات تبويب المتصفح: {0}"
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "Cannot load settings at {0}: {1}"
+msgstr "تعذّر تحميل الإعدادات من {0}: {1}"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Cannot lock workspace store: {0}"
+msgstr "تعذّر قفل مخزن مساحات العمل: {0}"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Captured items saved."
+msgstr "تم حفظ العناصر الملتقطة."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Captured items saved. Skipped {n} duplicate."
+msgid_plural "Captured items saved. Skipped {n} duplicates."
+msgstr[0] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+msgstr[1] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+msgstr[2] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+msgstr[3] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+msgstr[4] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+msgstr[5] "تم حفظ العناصر الملتقطة. عدد العناصر المكررة التي تم تخطيها: {n}."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Checking selected items…"
+msgstr "جارٍ التحقق من العناصر المحددة…"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Choose an item from another workspace."
+msgstr "اختر عنصرًا من مساحة عمل أخرى."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not check selected items: {0}"
+msgstr "تعذّر التحقق من العناصر المحددة: {0}"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Could not create the desktop shortcut: {0}"
+msgstr "تعذّر إنشاء اختصار سطح المكتب: {0}"
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "Could not list installed apps: {0}"
+msgstr "تعذّر عرض قائمة التطبيقات المثبّتة: {0}"
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the data folder: {0}"
+msgstr "تعذّر فتح مجلد البيانات: {0}"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Could not open the file picker: {0}"
+msgstr "تعذّر فتح منتقي الملفات: {0}"
+
+#: src/update_flow.rs
+msgctxt "Rust"
+msgid "Could not open the installer."
+msgstr "تعذّر فتح برنامج التثبيت."
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not open the page: {0}"
+msgstr "تعذّر فتح الصفحة: {0}"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not open the selected items."
+msgstr "تعذّر فتح العناصر المحددة."
+
+#: src/update_flow.rs
+msgctxt "Rust"
+msgid "Could not reach the update server."
+msgstr "تعذّر الوصول إلى خادم التحديثات."
+
+#: src/platform/browser.rs
+msgctxt "Rust"
+msgid "Could not read Firefox’s saved tabs."
+msgstr "تعذّرت قراءة علامات التبويب المحفوظة في Firefox."
+
+#: src/update_flow.rs
+msgctxt "Rust"
+msgid "Could not save or read the update on this computer."
+msgstr "تعذّر حفظ التحديث أو قراءته على هذا الجهاز."
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Could not save settings: {0}"
+msgstr "تعذّر حفظ الإعدادات: {0}"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Could not start capture: {0}"
+msgstr "تعذّر بدء الالتقاط: {0}"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Could not start opening resources: {0}"
+msgstr "تعذّر بدء فتح العناصر: {0}"
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "Could not start the file picker: {0}"
+msgstr "تعذّر تشغيل منتقي الملفات: {0}"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Desktop shortcut created: {0}"
+msgstr "تم إنشاء اختصار سطح المكتب: {0}"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Duplicate workspace item ID"
+msgstr "معرّف عنصر مكرر في مساحة العمل"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a description of up to 500 characters."
+msgstr "أدخل وصفًا لا يتجاوز 500 حرف."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link with an unambiguous host."
+msgstr "أدخل رابط HTTP أو HTTPS كاملًا باسم مضيف واضح."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full HTTP or HTTPS link."
+msgstr "أدخل رابط HTTP أو HTTPS كاملًا."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a full filesystem path."
+msgstr "أدخل مسارًا كاملًا في نظام الملفات."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Enter a name without control characters."
+msgstr "أدخل اسمًا خاليًا من أحرف التحكم."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Enter a target without surrounding whitespace or control characters."
+msgstr "أدخل وجهة بلا مسافات في بدايتها أو نهايتها وبلا أحرف تحكم."
+
+#: src/platform/windows/mod.rs
+msgctxt "Rust"
+msgid "Explorer folders: {0}"
+msgstr "مجلدات مستكشف الملفات: {0}"
+
+#: src/platform/macos.rs
+msgctxt "Rust"
+msgid "Finder folders: {0}"
+msgstr "مجلدات Finder: {0}"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid catalog item"
+msgstr "عنصر غير صالح في الفهرس"
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Invalid or duplicate workspace"
+msgstr "مساحة عمل غير صالحة أو مكررة"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item copied."
+msgstr "تم نسخ العنصر."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item moved."
+msgstr "تم نقل العنصر."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item no longer exists."
+msgstr "لم يعد العنصر موجودًا."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item position is no longer available."
+msgstr "لم يعد موضع العنصر متاحًا."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Item saved."
+msgstr "تم حفظ العنصر."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Local app data is unavailable."
+msgstr "بيانات التطبيق المحلية غير متاحة."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Looking for open items…"
+msgstr "جارٍ البحث عن العناصر المفتوحة…"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Never opened"
+msgstr "لم يُفتح من قبل"
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "No new items to save. Choose more items or allow duplicates."
+msgstr "لا توجد عناصر جديدة للحفظ. اختر مزيدًا من العناصر أو اسمح بالتكرار."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "No open requests were sent."
+msgstr "لم تُرسل أي طلبات فتح."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Open request sent"
+msgstr "تم إرسال طلب الفتح"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened today at {0}"
+msgstr "فُتح اليوم في {0}"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened yesterday at {0}"
+msgstr "فُتح أمس في {0}"
+
+#: src/i18n.rs
+msgctxt "Rust"
+msgid "Opened {0}"
+msgstr "فُتح في {0}"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Programs cannot use an alternate handler."
+msgstr "لا يمكن استخدام معالج بديل للبرامج."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource no longer exists."
+msgstr "لم يعد المورد موجودًا."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource removed."
+msgstr "تمت إزالة المورد."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Resource saved."
+msgstr "تم حفظ المورد."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "Select a Windows .exe program."
+msgstr "اختر برنامج Windows بامتداد .exe."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Select a resource type."
+msgstr "حدد نوع المورد."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Select a workspace first."
+msgstr "حدد مساحة عمل أولًا."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Select at least one item to launch."
+msgstr "حدد عنصرًا واحدًا على الأقل لفتحه."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Sending open requests…"
+msgstr "جارٍ إرسال طلبات الفتح…"
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "Sent {0} of {1} open requests."
+msgstr "تم إرسال {0} من أصل {1} من طلبات الفتح."
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+#: src/platform/browser.rs
+msgctxt "Rust"
+msgid "Some browser tabs could not be read consistently."
+msgstr "تعذّرت قراءة بعض علامات تبويب المتصفح بشكل متسق."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Store path has no parent"
+msgstr "مسار المخزن ليس له مجلد أب"
+
+#: src/settings_page.rs
+msgctxt "Rust"
+msgid "System default"
+msgstr "الإعداد الافتراضي للنظام"
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The X11 application list is unavailable."
+msgstr "قائمة تطبيقات X11 غير متاحة."
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The X11 window manager does not expose its application list."
+msgstr "مدير نوافذ X11 لا يعرض قائمة تطبيقاته."
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The data file exceeds the size limit."
+msgstr "يتجاوز ملف البيانات الحد الأقصى للحجم."
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "The macOS home directory is unavailable."
+msgstr "المجلد الرئيسي في macOS غير متاح."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The path crosses a filesystem link or reparse point."
+msgstr "يمر المسار عبر رابط في نظام الملفات أو نقطة إعادة تحليل."
+
+#: src/update_flow.rs
+msgctxt "Rust"
+msgid "The release does not contain a supported installer."
+msgstr "لا يتضمن الإصدار برنامج تثبيت مدعومًا."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved handler is an interpreter."
+msgstr "المعالج المحفوظ عبارة عن مفسّر أوامر."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved launch preference does not match this resource."
+msgstr "تفضيل الفتح المحفوظ لا يتوافق مع هذا المورد."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "The saved target is a different resource type."
+msgstr "الوجهة المحفوظة من نوع مورد مختلف."
+
+#: src/platform/linux/mod.rs
+msgctxt "Rust"
+msgid "The selected path is not valid Unicode."
+msgstr "المسار المحدد ليس نص Unicode صالحًا."
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The settings path has no folder."
+msgstr "مسار الإعدادات بلا مجلد."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "The source item no longer exists."
+msgstr "لم يعد العنصر المصدر موجودًا."
+
+#: src/update_flow.rs
+msgctxt "Rust"
+msgid "The update could not be verified."
+msgstr "تعذّر التحقق من التحديث."
+
+#: src/apps_page.rs
+msgctxt "Rust"
+msgid "These apps are already in the workspace."
+msgstr "هذه التطبيقات موجودة بالفعل في مساحة العمل."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "These items are already open."
+msgstr "هذه العناصر مفتوحة بالفعل."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "This item is already in the workspace."
+msgstr "هذا العنصر موجود بالفعل في مساحة العمل."
+
+#: src/launch.rs
+msgctxt "Rust"
+msgid "This target can run code through its default handler."
+msgstr "يمكن لهذه الوجهة تشغيل تعليمات برمجية عبر معالجها الافتراضي."
+
+#: src/shortcut.rs
+msgctxt "Rust"
+msgid "This workspace ID cannot be used in a desktop shortcut."
+msgstr "لا يمكن استخدام معرّف مساحة العمل هذا في اختصار سطح المكتب."
+
+#: src/capture_flow.rs
+msgctxt "Rust"
+msgid "Unknown captured item type."
+msgstr "نوع العنصر الملتقط غير معروف."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Unsupported store schema {0}"
+msgstr "مخطط المخزن {0} غير مدعوم"
+
+#: src/main.rs
+msgctxt "Rust"
+msgid "Windows local app data is unavailable."
+msgstr "بيانات تطبيق Windows المحلية غير متاحة."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Workspace data exceeds the size limit."
+msgstr "تتجاوز بيانات مساحة العمل الحد الأقصى للحجم."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace deleted."
+msgstr "تم حذف مساحة العمل."
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace details saved."
+msgstr "تم حفظ تفاصيل مساحة العمل."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Workspace references a missing item"
+msgstr "تشير مساحة العمل إلى عنصر مفقود"
+
+#: src/app.rs
+msgctxt "Rust"
+msgid "Workspace saved."
+msgstr "تم حفظ مساحة العمل."
+
+#: src/opening.rs
+msgctxt "Rust"
+msgid "{0} Could not save the launch time: {1}"
+msgstr "{0} تعذّر حفظ وقت الفتح: {1}"

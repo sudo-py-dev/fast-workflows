@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-03 15:58+0000\n"
+"POT-Creation-Date: 2026-12-08 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1051,6 +1051,11 @@ msgctxt "Rust"
 msgid "Browser tabs: {0}"
 msgstr ""
 
+#: src/settings.rs
+msgctxt "Rust"
+msgid "Cannot load settings at {0}: {1}"
+msgstr ""
+
 #: src/store.rs
 msgctxt "Rust"
 msgid "Cannot lock workspace store: {0}"
@@ -1363,6 +1368,11 @@ msgctxt "Rust"
 msgid "The X11 window manager does not expose its application list."
 msgstr ""
 
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The data file exceeds the size limit."
+msgstr ""
+
 #: src/main.rs
 msgctxt "Rust"
 msgid "The macOS home directory is unavailable."
@@ -1433,6 +1443,11 @@ msgctxt "Rust"
 msgid "This target can run code through its default handler."
 msgstr ""
 
+#: src/shortcut.rs
+msgctxt "Rust"
+msgid "This workspace ID cannot be used in a desktop shortcut."
+msgstr ""
+
 #: src/capture_flow.rs
 msgctxt "Rust"
 msgid "Unknown captured item type."
@@ -1446,6 +1461,11 @@ msgstr ""
 #: src/main.rs
 msgctxt "Rust"
 msgid "Windows local app data is unavailable."
+msgstr ""
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Workspace data exceeds the size limit."
 msgstr ""
 
 #: src/app.rs

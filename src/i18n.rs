@@ -9,14 +9,20 @@ use std::collections::HashMap;
 use std::fmt::Display;
 use std::sync::RwLock;
 
-const CATALOGS: &[(&str, &str)] = &[(
-    "he",
-    include_str!("../translations/he/LC_MESSAGES/fast-workflows.po"),
-)];
+const CATALOGS: &[(&str, &str)] = &[
+    (
+        "he",
+        include_str!("../translations/he/LC_MESSAGES/fast-workflows.po"),
+    ),
+    (
+        "ar",
+        include_str!("../translations/ar/LC_MESSAGES/fast-workflows.po"),
+    ),
+];
 const RIGHT_TO_LEFT: &[&str] = &["ar", "fa", "he", "ur", "yi"];
 
 /// Languages offered in settings, as (code, name in that language).
-pub const LANGUAGES: &[(&str, &str)] = &[("en", "English"), ("he", "עברית")];
+pub const LANGUAGES: &[(&str, &str)] = &[("en", "English"), ("he", "עברית"), ("ar", "العربية")];
 
 static ACTIVE: RwLock<Option<Catalog>> = RwLock::new(None);
 
@@ -99,9 +105,19 @@ pub fn translate(message: &str) -> String {
 }
 
 pub fn translate_plural(one: &str, other: &str, count: i64) -> String {
-    // English and Hebrew both use the gettext rule `plural=(n != 1)`.
-    let index = usize::from(count != 1);
     with_catalog(|catalog| {
+        let index = if catalog.language == "ar" {
+            match count {
+                0 => 0,
+                1 => 1,
+                2 => 2,
+                _ if (3..=10).contains(&(count % 100)) => 3,
+                _ if (11..=99).contains(&(count % 100)) => 4,
+                _ => 5,
+            }
+        } else {
+            usize::from(count != 1)
+        };
         catalog
             .messages
             .get(&format!("{one}\u{4}{other}"))
@@ -109,7 +125,7 @@ pub fn translate_plural(one: &str, other: &str, count: i64) -> String {
             .filter(|text| !text.is_empty())
             .cloned()
     })
-    .unwrap_or_else(|| if index == 0 { one } else { other }.to_owned())
+    .unwrap_or_else(|| if count == 1 { one } else { other }.to_owned())
 }
 
 /// Replaces `{0}`, `{1}`, … with the arguments.
