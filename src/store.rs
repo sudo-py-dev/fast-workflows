@@ -193,7 +193,7 @@ impl Store {
         self.workspaces.push(Workspace {
             id: new_id(),
             name,
-            created_at: Some(chrono::Utc::now().to_rfc3339()),
+            created_at: Some(jiff::Timestamp::now().to_string()),
             ..Workspace::default()
         });
         index

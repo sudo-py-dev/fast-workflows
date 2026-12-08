@@ -7,7 +7,7 @@ publish = false
 repository = "https://github.com/sudo-py-dev/fast-workflows"
 
 [dependencies]
-chrono = { version = "0.4", features = ["unstable-locales"] }
+jiff = "0.2"
 minisign-verify = "=0.3.0"
 png = "0.18"
 open = { version = "5.4.5", features = ["shellexecute-on-windows"] }
