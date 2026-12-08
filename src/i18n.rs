@@ -149,7 +149,7 @@ pub fn last_opened(at: Option<&str>) -> String {
         return tr!("Never opened");
     };
     let at = at.to_zoned(TimeZone::system());
-    let hebrew = with_catalog(|catalog| base(catalog.language) == "he").unwrap_or(false);
+    let hebrew = with_catalog(|catalog| Some(base(catalog.language) == "he")).unwrap_or(false);
     let time = clock(&at);
     let days = Zoned::now()
         .date()
