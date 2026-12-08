@@ -109,7 +109,7 @@ fn omnibox(
             };
             let is_address_bar = edit
                 .CurrentClassName()
-                .is_ok_and(|name| name.to_string().ends_with("OmniboxViewViews"))
+                .is_ok_and(|name| name.display().to_string().ends_with("OmniboxViewViews"))
                 || edit
                     .CurrentName()
                     .is_ok_and(|name| name == "Address and search bar");
@@ -134,7 +134,7 @@ fn read_stable(
             if !selected.CurrentIsSelected()?.as_bool() {
                 return Ok(None);
             }
-            let address = value.CurrentValue()?.to_string();
+            let address = value.CurrentValue()?.display().to_string();
             if !selected.CurrentIsSelected()?.as_bool() {
                 return Ok(None);
             }
@@ -163,7 +163,7 @@ fn read_window(
             return Ok(false);
         };
         if !all_tabs {
-            addresses.push(value.CurrentValue()?.to_string());
+            addresses.push(value.CurrentValue()?.display().to_string());
             return Ok(true);
         }
 
@@ -185,7 +185,7 @@ fn read_window(
             tab.CurrentIsSelected()
                 .is_ok_and(|selected| selected.as_bool())
         }) else {
-            addresses.push(value.CurrentValue()?.to_string());
+            addresses.push(value.CurrentValue()?.display().to_string());
             return Ok(false);
         };
         let _restore = TabRestore(original.clone());
