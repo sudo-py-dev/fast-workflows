@@ -374,7 +374,7 @@ fn start_launch(ui: &MainWindow, requests: Vec<LaunchRequest>, blocked: Vec<Laun
             let total = results.len();
             let sent = results.iter().filter(|row| row.ok).count();
             let opened_at = if sent > 0 {
-                chrono::Utc::now().to_rfc3339().into()
+                jiff::Timestamp::now().to_string().into()
             } else {
                 "".into()
             };

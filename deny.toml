@@ -1,0 +1,10 @@
+# Dependency policy, checked in CI with `cargo deny check bans`.
+
+[bans]
+multiple-versions = "allow"
+deny = [
+  # chrono is unmaintained (RUSTSEC-2026-0543). Use jiff for dates and times.
+  # It stays in the lockfile only because Slint's core still depends on it, so
+  # only that crate may pull it in. Nothing in this repo may depend on it directly.
+  { crate = "chrono", wrappers = ["i-slint-core"], reason = "unmaintained, use jiff" },
+]

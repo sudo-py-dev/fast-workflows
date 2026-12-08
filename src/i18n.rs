@@ -144,29 +144,41 @@ pub(crate) use {tr, trn};
 
 /// Describes when a workspace was last opened, in the user's time zone and language.
 pub fn last_opened(at: Option<&str>) -> String {
-    use chrono::{DateTime, Local};
-    let Some(at) = at.and_then(|at| DateTime::parse_from_rfc3339(at).ok()) else {
+    use jiff::{Timestamp, Zoned, tz::TimeZone};
+    let Some(at) = at.and_then(|at| at.parse::<Timestamp>().ok()) else {
         return tr!("Never opened");
     };
-    let at = at.with_timezone(&Local);
-    let locale =
-        with_catalog(|catalog| chrono_locale(catalog.language)).unwrap_or(chrono::Locale::en_US);
-    let time = at.format_localized("%H:%M", locale);
-    let days = (Local::now().date_naive() - at.date_naive()).num_days();
+    let at = at.to_zoned(TimeZone::system());
+    let hebrew = with_catalog(|catalog| Some(base(catalog.language) == "he")).unwrap_or(false);
+    let time = clock(&at);
+    let days = Zoned::now()
+        .date()
+        .since(at.date())
+        .map_or(0, |span| span.get_days());
     match days {
         0 => tr!("Opened today at {0}", time),
         1 => tr!("Opened yesterday at {0}", time),
-        _ => tr!("Opened {0}", at.format_localized("%-d %b %Y", locale)),
+        _ => tr!("Opened {0}", short_date(&at, hebrew)),
     }
 }
 
-fn chrono_locale(language: &str) -> Option<chrono::Locale> {
-    let posix = match base(language) {
-        "he" => "he_IL",
-        "ar" => "ar_SA",
-        _ => return chrono::Locale::try_from(language.replace('-', "_").as_str()).ok(),
-    };
-    chrono::Locale::try_from(posix).ok()
+/// `09:05`, 24 hour clock.
+fn clock(at: &jiff::Zoned) -> String {
+    format!("{:02}:{:02}", at.hour(), at.minute())
+}
+
+const MONTHS_EN: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+const MONTHS_HE: [&str; 12] = [
+    "ינו", "פבר", "מרץ", "אפר", "מאי", "יונ", "יול", "אוג", "ספט", "אוק", "נוב", "דצמ",
+];
+
+/// `5 Mar 2026` or `5 מרץ 2026`: day, short month name, year.
+fn short_date(at: &jiff::Zoned, hebrew: bool) -> String {
+    let months = if hebrew { &MONTHS_HE } else { &MONTHS_EN };
+    let month = usize::try_from(at.month() - 1).unwrap_or(0);
+    format!("{} {} {}", at.day(), months[month], at.year())
 }
 
 /// Parses the message entries of a gettext `.po` file.
@@ -267,6 +279,70 @@ fn parse(text: &str) -> HashMap<String, Vec<String>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use jiff::{Timestamp, tz::TimeZone};
+
+    fn at(text: &str) -> jiff::Zoned {
+        text.parse::<Timestamp>().unwrap().to_zoned(TimeZone::UTC)
+    }
+
+    #[test]
+    fn short_dates_use_english_and_hebrew_month_names() {
+        let english = [
+            "5 Jan 2026",
+            "5 Feb 2026",
+            "5 Mar 2026",
+            "5 Apr 2026",
+            "5 May 2026",
+            "5 Jun 2026",
+            "5 Jul 2026",
+            "5 Aug 2026",
+            "5 Sep 2026",
+            "5 Oct 2026",
+            "5 Nov 2026",
+            "5 Dec 2026",
+        ];
+        let hebrew = [
+            "5 ינו 2026",
+            "5 פבר 2026",
+            "5 מרץ 2026",
+            "5 אפר 2026",
+            "5 מאי 2026",
+            "5 יונ 2026",
+            "5 יול 2026",
+            "5 אוג 2026",
+            "5 ספט 2026",
+            "5 אוק 2026",
+            "5 נוב 2026",
+            "5 דצמ 2026",
+        ];
+        for month in 1..=12 {
+            let day = at(&format!("2026-{month:02}-05T12:00:00Z"));
+            assert_eq!(short_date(&day, false), english[month - 1]);
+            assert_eq!(short_date(&day, true), hebrew[month - 1]);
+        }
+        assert_eq!(
+            short_date(&at("2026-10-30T09:05:07Z"), false),
+            "30 Oct 2026"
+        );
+    }
+
+    #[test]
+    fn clock_is_a_padded_24_hour_time() {
+        assert_eq!(clock(&at("2026-03-05T09:05:07Z")), "09:05");
+        assert_eq!(clock(&at("2026-03-05T23:59:00Z")), "23:59");
+    }
+
+    #[test]
+    fn stored_times_parse_in_the_old_and_new_formats() {
+        for stored in [
+            "2026-10-30T09:05:07.123456789+00:00",
+            "2026-10-30T09:05:07+02:00",
+            &Timestamp::now().to_string(),
+        ] {
+            assert!(stored.parse::<Timestamp>().is_ok(), "{stored}");
+        }
+        assert!("not a time".parse::<Timestamp>().is_err());
+    }
 
     #[test]
     fn reads_po_entries_and_fills_placeholders() {
