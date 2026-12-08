@@ -1,8 +1,9 @@
 //! User preferences, saved as `settings.json` beside the workspace store.
 
 use crate::i18n::tr;
-use crate::store::Result;
+use crate::store::{Result, read_bounded};
 use serde::{Deserialize, Serialize};
+use std::io;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -43,12 +44,15 @@ impl Default for Settings {
 }
 
 impl Settings {
-    /// Reads the settings, falling back to defaults when the file is missing or invalid.
-    pub fn load(path: &Path) -> Self {
-        std::fs::read(path)
-            .ok()
-            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-            .unwrap_or_default()
+    /// Uses defaults for a missing file and preserves files that cannot be read or decoded.
+    pub fn load(path: &Path) -> Result<Self> {
+        let result = match read_bounded(path, MAX_SETTINGS_BYTES) {
+            Ok(bytes) => serde_json::from_slice(&bytes).map_err(io::Error::from),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(Self::default()),
+            Err(error) => Err(error),
+        };
+        result
+            .map_err(|error| tr!("Cannot load settings at {0}: {1}", path.display(), error).into())
     }
 
     /// Replaces the settings file atomically.
@@ -58,12 +62,18 @@ impl Settings {
             .ok_or_else(|| tr!("The settings path has no folder."))?;
         std::fs::create_dir_all(parent)?;
         let mut file = tempfile::NamedTempFile::new_in(parent)?;
-        file.write_all(&serde_json::to_vec_pretty(self)?)?;
+        let bytes = serde_json::to_vec_pretty(self)?;
+        if bytes.len() as u64 > MAX_SETTINGS_BYTES {
+            return Err(tr!("The data file exceeds the size limit.").into());
+        }
+        file.write_all(&bytes)?;
         file.as_file().sync_all()?;
         file.persist(path)?;
         Ok(())
     }
 }
+
+const MAX_SETTINGS_BYTES: u64 = 1024 * 1024;
 
 /// Where settings live for a given store path.
 pub fn path_for(store: &Path) -> PathBuf {
@@ -78,9 +88,9 @@ mod tests {
     fn round_trips_and_defaults_unknown_files() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("settings.json");
-        assert_eq!(Settings::load(&path), Settings::default());
+        assert_eq!(Settings::load(&path).unwrap(), Settings::default());
         std::fs::write(&path, b"{\"appearance\":\"light\"}").unwrap();
-        assert!(!Settings::load(&path).auto_updates);
+        assert!(!Settings::load(&path).unwrap().auto_updates);
         let settings = Settings {
             language: "he".into(),
             appearance: Appearance::Dark,
@@ -88,8 +98,9 @@ mod tests {
             auto_updates: true,
         };
         settings.save(&path).unwrap();
-        assert_eq!(Settings::load(&path), settings);
+        assert_eq!(Settings::load(&path).unwrap(), settings);
         std::fs::write(&path, b"{\"appearance\":\"sepia\"}").unwrap();
-        assert_eq!(Settings::load(&path), Settings::default());
+        assert!(Settings::load(&path).is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), b"{\"appearance\":\"sepia\"}");
     }
 }

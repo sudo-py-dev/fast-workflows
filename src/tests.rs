@@ -359,9 +359,27 @@ fn settings_changes_are_saved_and_applied() {
         directory.path().display().to_string()
     );
 
-    let saved = Settings::load(&settings::path_for(&path));
+    let saved = Settings::load(&settings::path_for(&path)).unwrap();
     assert_eq!(saved.appearance, settings::Appearance::Dark);
     assert!(!saved.check_open_items);
+}
+
+#[test]
+fn arabic_settings_enable_right_to_left_layout() {
+    let _english = english_only();
+    i_slint_backend_testing::init_no_event_loop();
+    let ui = MainWindow::new().unwrap();
+    let preferences = Settings {
+        language: "ar".into(),
+        ..Settings::default()
+    };
+    settings_page::apply(&ui, &preferences);
+    let rtl = ui.global::<Theme>().get_rtl();
+    let translated = i18n::translate("Settings saved.");
+    i18n::select("en");
+    slint::select_bundled_translation("").unwrap();
+    assert!(rtl);
+    assert_eq!(translated, "تم حفظ الإعدادات.");
 }
 
 #[test]
@@ -773,7 +791,10 @@ fn rebrand_imports_workspaces_and_preferences_without_touching_previous_files() 
     .unwrap();
     assert_eq!(session.store.workspaces[0].name, "Existing workspace");
     assert_eq!(session.settings, preferences);
-    assert_eq!(Settings::load(&settings::path_for(&current)), preferences);
+    assert_eq!(
+        Settings::load(&settings::path_for(&current)).unwrap(),
+        preferences
+    );
     assert_eq!(std::fs::read(&previous).unwrap(), previous_data);
     assert_eq!(
         std::fs::read(&previous_settings).unwrap(),

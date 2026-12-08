@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 use std::error::Error;
 use std::fs::{self, File, TryLockError};
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
 use uuid::Uuid;
@@ -132,7 +132,7 @@ impl Default for Store {
 impl Store {
     /// Reads the saved workspaces without taking the store lock.
     pub fn load(path: &Path) -> Result<Self> {
-        Self::decode(&fs::read(path)?)
+        Self::decode(&read_bounded(path, MAX_STORE_BYTES)?)
     }
 
     fn decode(bytes: &[u8]) -> Result<Self> {
@@ -280,10 +280,10 @@ impl Repository {
             }
         }
         let repository = Self { path, _lock: lock };
-        let store = match fs::read(&repository.path) {
+        let store = match read_bounded(&repository.path, MAX_STORE_BYTES) {
             Ok(bytes) => Store::decode(&bytes)?,
             Err(error) if error.kind() == io::ErrorKind::NotFound => {
-                let store = match legacy.map(fs::read) {
+                let store = match legacy.map(|path| read_bounded(path, MAX_STORE_BYTES)) {
                     Some(Ok(bytes)) => Store::decode(&bytes)?,
                     Some(Err(error)) if error.kind() != io::ErrorKind::NotFound => {
                         return Err(error.into());
@@ -307,15 +307,44 @@ impl Repository {
         let mut file = NamedTempFile::new_in(parent)?;
         serde_json::to_writer_pretty(&mut file, store)?;
         file.write_all(b"\n")?;
+        if file.as_file().metadata()?.len() > MAX_STORE_BYTES {
+            return Err(io::Error::other(tr!("Workspace data exceeds the size limit.")).into());
+        }
         file.as_file().sync_all()?;
         file.persist(&self.path)?;
         Ok(())
     }
 }
 
+const MAX_STORE_BYTES: u64 = 64 * 1024 * 1024;
+
+pub(crate) fn read_bounded(path: &Path, limit: u64) -> io::Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    File::open(path)?.take(limit + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > limit {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            tr!("The data file exceeds the size limit."),
+        ));
+    }
+    Ok(bytes)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bounded_reader_rejects_a_file_above_the_limit() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("data.json");
+        fs::write(&path, b"1234").unwrap();
+        assert_eq!(read_bounded(&path, 4).unwrap(), b"1234");
+        assert_eq!(
+            read_bounded(&path, 3).unwrap_err().kind(),
+            io::ErrorKind::InvalidData
+        );
+    }
 
     #[test]
     fn imports_legacy_members_and_keeps_original_bytes() {

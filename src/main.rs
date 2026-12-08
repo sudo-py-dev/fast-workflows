@@ -81,11 +81,11 @@ fn open_session(path: PathBuf, previous_stores: &[PathBuf]) -> Result<Session> {
         && let Some(previous_settings) = previous_store.map(settings::path_for)
         && previous_settings.try_exists()?
     {
-        Settings::load(&previous_settings).save(&settings_path)?;
+        Settings::load(&previous_settings)?.save(&settings_path)?;
     }
 
     let mut session = Session::new(repository, store);
-    session.settings = Settings::load(&settings_path);
+    session.settings = Settings::load(&settings_path)?;
     session.settings_path = Some(settings_path);
     Ok(session)
 }

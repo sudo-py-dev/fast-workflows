@@ -22,9 +22,20 @@ cp packaging/macos/fast-workflows.icns "$app/Contents/Resources/"
 cp packaging/macos/Info.plist "$app/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" \
   -c "Set :CFBundleVersion $version" "$app/Contents/Info.plist"
-codesign --force --sign - "$app"
+if [[ -n ${MACOS_SIGN_IDENTITY:-} ]]; then
+  codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" --keychain "${MACOS_SIGN_KEYCHAIN:?}" "$app"
+else
+  codesign --force --sign - "$app"
+fi
 codesign --verify --strict "$app"
 ln -s /Applications "$staging/Applications"
 dmg="dist/fast-workflows-$version-macos-universal.dmg"
 hdiutil create -volname "Fast Workflows $version" -srcfolder "$staging" -ov -format UDZO "$dmg"
+if [[ -n ${MACOS_SIGN_IDENTITY:-} ]]; then
+  codesign --timestamp --sign "$MACOS_SIGN_IDENTITY" --keychain "$MACOS_SIGN_KEYCHAIN" "$dmg"
+  codesign --verify --strict "$dmg"
+  xcrun notarytool submit "$dmg" --keychain "$MACOS_SIGN_KEYCHAIN" --keychain-profile fast-workflows --wait --timeout 20m
+  xcrun stapler staple "$dmg"
+  xcrun stapler validate "$dmg"
+fi
 hdiutil verify "$dmg"

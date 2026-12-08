@@ -2,12 +2,14 @@
   <img src="ui/assets/fast-workflows.svg" width="96" alt="Fast Workflows app icon">
   <h1>Fast Workflows</h1>
   <p><strong>Open everything for a task with one click.</strong></p>
-  <p>Save the apps, files, folders and websites you use together, then reopen them from one workspace.<br>Free, open source, for Windows, macOS and Linux, in English and Hebrew.</p>
+  <p>Save the apps, files, folders and websites you use together, then reopen them from one workspace.<br>Free, open source, for Windows, macOS and Linux, in English, Hebrew and Arabic.</p>
 
 [**Download Fast Workflows**](#install) · [Create a workspace](#create-a-workspace) · [Capture what's open](#capture-whats-open) · [Build it yourself](#build-it-yourself)
 
 [![Latest release](https://img.shields.io/github/v/release/sudo-py-dev/fast-workflows?color=3584e4)](https://github.com/sudo-py-dev/fast-workflows/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9141ac)](#license)
+
+<a href="https://slint.dev/"><img src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-whitebg.png" width="125" alt="Made with Slint"></a>
 
 </div>
 
@@ -47,7 +49,7 @@ Open what you need, then use **Capture** on Home. Check the items, pick a worksp
 
 ## Settings and data
 
-**Settings** has language (English or Hebrew), light or dark mode, and how open items are handled. Workspaces are saved on your computer in `store.json`, with `settings.json` beside it. **Settings → Workspace data folder → Open folder** shows where. To back up, close the app and copy both files.
+**Settings** has language (English, Hebrew or Arabic), light or dark mode, and how open items are handled. Workspaces are saved on your computer in `store.json`, with `settings.json` beside it. **Settings → Workspace data folder → Open folder** shows where. To back up, close the app and copy both files. If settings fail to load, use the path in the error to set the file aside or restore your backup, then select **Retry**.
 
 ## Build it yourself
 
@@ -61,6 +63,8 @@ cargo test --locked
 ```
 
 [Report a problem](https://github.com/sudo-py-dev/fast-workflows/issues/new) with your system, app version and steps to reproduce.
+
+[Changelog](CHANGELOG.md) · [Report a security issue](SECURITY.md) · [Release checks](docs/releasing.md)
 
 ## License
 

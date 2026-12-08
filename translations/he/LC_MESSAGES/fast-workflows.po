@@ -1734,3 +1734,22 @@ msgstr "ביטול"
 msgctxt "RenameWorkspaceDialog"
 msgid "Rename"
 msgstr "שינוי שם"
+#: src/settings.rs
+msgctxt "Rust"
+msgid "Cannot load settings at {0}: {1}"
+msgstr "לא ניתן לטעון את ההגדרות בנתיב {0}: {1}"
+
+#: src/settings.rs
+msgctxt "Rust"
+msgid "The data file exceeds the size limit."
+msgstr "קובץ הנתונים חורג ממגבלת הגודל."
+
+#: src/shortcut.rs
+msgctxt "Rust"
+msgid "This workspace ID cannot be used in a desktop shortcut."
+msgstr "לא ניתן להשתמש במזהה מרחב העבודה הזה בקיצור דרך בשולחן העבודה."
+
+#: src/store.rs
+msgctxt "Rust"
+msgid "Workspace data exceeds the size limit."
+msgstr "נתוני מרחב העבודה חורגים ממגבלת הגודל."

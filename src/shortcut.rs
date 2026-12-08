@@ -6,6 +6,8 @@
 
 use crate::launch;
 use crate::store::{Result, Store};
+#[cfg(any(test, target_os = "linux", windows))]
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
 /// The command-line flag the shortcuts pass.
@@ -56,11 +58,46 @@ fn open_workspace(store: &Store, id: &str) -> Result<usize> {
     Ok(failed)
 }
 
-/// Creates (or replaces) the desktop shortcut for a workspace and returns its path.
+/// Creates a desktop shortcut without replacing an existing desktop item.
 pub fn create(id: &str, name: &str) -> Result<PathBuf> {
+    if id.is_empty()
+        || !id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
+    {
+        return Err(
+            crate::i18n::tr!("This workspace ID cannot be used in a desktop shortcut.").into(),
+        );
+    }
     let exe = std::env::current_exe()?;
     let title = file_stem(name);
     create_for_platform(&exe, id, name, &title)
+}
+
+#[cfg(any(test, target_os = "linux", windows))]
+fn save_shortcut(
+    directory: &Path,
+    title: &str,
+    extension: &str,
+    bytes: &[u8],
+    executable: bool,
+) -> io::Result<PathBuf> {
+    let mut file = tempfile::Builder::new()
+        .prefix(&format!("{title} - "))
+        .suffix(extension)
+        .tempfile_in(directory)?;
+    file.write_all(bytes)?;
+    #[cfg(unix)]
+    if executable {
+        use std::os::unix::fs::PermissionsExt;
+        file.as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o700))?;
+    }
+    #[cfg(not(unix))]
+    let _ = executable;
+    file.as_file().sync_all()?;
+    let (_, path) = file.keep()?;
+    Ok(path)
 }
 
 /// A file name for the shortcut: letters, digits, spaces, dots, dashes, and underscores.
@@ -80,17 +117,22 @@ fn file_stem(name: &str) -> String {
     if trimmed.is_empty() {
         "Workspace".to_owned()
     } else {
-        trimmed.chars().take(60).collect()
+        let mut name: String = trimmed.chars().take(60).collect();
+        name.truncate(name.floor_char_boundary(220));
+        name
     }
 }
 
 #[cfg(target_os = "linux")]
 fn create_for_platform(exe: &Path, id: &str, name: &str, title: &str) -> Result<PathBuf> {
-    use std::os::unix::fs::PermissionsExt;
     let directory = linux_desktop_dir()?;
-    let path = directory.join(format!("{title}.desktop"));
-    std::fs::write(&path, desktop_entry(exe, id, name))?;
-    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755))?;
+    let path = save_shortcut(
+        &directory,
+        title,
+        ".desktop",
+        desktop_entry(exe, id, name).as_bytes(),
+        true,
+    )?;
     // GNOME shows an untrusted launcher as a plain file until it is allowed to launch.
     let _ = std::process::Command::new("gio")
         .args(["set"])
@@ -159,16 +201,18 @@ fn exec_quote(argument: &str) -> String {
 fn create_for_platform(exe: &Path, id: &str, name: &str, title: &str) -> Result<PathBuf> {
     use std::os::unix::fs::PermissionsExt;
     let home = std::env::var_os("HOME").ok_or("The home directory is unavailable.")?;
-    let bundle = PathBuf::from(home)
-        .join("Desktop")
-        .join(format!("{title}.app"));
-    let macos = bundle.join("Contents/MacOS");
+    let bundle = tempfile::Builder::new()
+        .prefix(&format!("{title} - "))
+        .suffix(".app")
+        .tempdir_in(PathBuf::from(home).join("Desktop"))?;
+    let path = bundle.path();
+    let macos = path.join("Contents/MacOS");
     std::fs::create_dir_all(&macos)?;
-    std::fs::write(bundle.join("Contents/Info.plist"), info_plist(name, id))?;
+    std::fs::write(path.join("Contents/Info.plist"), info_plist(name, id))?;
     let script = macos.join("launch");
     std::fs::write(&script, launcher_script(exe, id))?;
     std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))?;
-    Ok(bundle)
+    Ok(bundle.keep())
 }
 
 /// The property list of the small app bundle that macOS shortcuts use.
@@ -194,17 +238,19 @@ fn create_for_platform(exe: &Path, id: &str, _name: &str, title: &str) -> Result
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     // The values travel in the environment, so no name or path is parsed as script text.
-    let script = "$d=[Environment]::GetFolderPath('Desktop'); \
-        $p=Join-Path $d ($env:FW_TITLE+'.lnk'); \
-        $s=(New-Object -ComObject WScript.Shell).CreateShortcut($p); \
+    let staging = tempfile::tempdir()?;
+    let shortcut = staging.path().join("workspace.lnk");
+    let script = "$ErrorActionPreference='Stop'; $d=[Environment]::GetFolderPath('Desktop'); \
+        if (-not $d) { throw 'The Desktop folder was not found.' }; \
+        $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:FW_SHORTCUT); \
         $s.TargetPath=$env:FW_EXE; $s.Arguments='--launch '+$env:FW_ID; \
         $s.IconLocation=$env:FW_EXE; $s.Description='Open this Fast Workflows workspace'; \
-        $s.Save(); [Console]::Out.Write($p)";
+        $s.Save(); [Console]::OutputEncoding=[Text.Encoding]::UTF8; [Console]::Out.Write($d)";
     let output = std::process::Command::new("powershell.exe")
         .args(["-NoProfile", "-NonInteractive", "-Command", script])
         .env("FW_EXE", exe)
         .env("FW_ID", id)
-        .env("FW_TITLE", title)
+        .env("FW_SHORTCUT", &shortcut)
         .creation_flags(CREATE_NO_WINDOW)
         .output()?;
     if !output.status.success() {
@@ -213,14 +259,29 @@ fn create_for_platform(exe: &Path, id: &str, _name: &str, title: &str) -> Result
             .to_owned()
             .into());
     }
-    Ok(PathBuf::from(
-        String::from_utf8_lossy(&output.stdout).trim().to_owned(),
-    ))
+    let desktop = PathBuf::from(String::from_utf8(output.stdout)?);
+    Ok(save_shortcut(
+        &desktop,
+        title,
+        ".lnk",
+        &std::fs::read(shortcut)?,
+        false,
+    )?)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktop_shortcuts_with_the_same_title_keep_both_targets() {
+        let directory = tempfile::tempdir().unwrap();
+        let first = save_shortcut(directory.path(), "Work", ".desktop", b"first", false).unwrap();
+        let second = save_shortcut(directory.path(), "Work", ".desktop", b"second", false).unwrap();
+        assert_ne!(first, second);
+        assert_eq!(std::fs::read(first).unwrap(), b"first");
+        assert_eq!(std::fs::read(second).unwrap(), b"second");
+    }
 
     fn store_with(items: &str) -> Store {
         let json = format!(
