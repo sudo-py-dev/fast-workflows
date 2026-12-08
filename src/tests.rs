@@ -5,8 +5,24 @@ use crate::opening::observed_resource_indices;
 use crate::store::Kind;
 use slint::Model;
 
+use std::sync::{Mutex, MutexGuard};
+
+static LANGUAGE_LOCK: Mutex<()> = Mutex::new(());
+
+/// The bundled translation is process-wide, so tests that build a window run one at a time
+/// and start in English. Without this, a test that switches to Hebrew can change the text
+/// another test is asserting on.
+fn english_only() -> MutexGuard<'static, ()> {
+    let guard = LANGUAGE_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let _ = slint::select_bundled_translation("");
+    guard
+}
+
 #[test]
 fn ready_updates_wait_until_home_is_idle_and_can_be_dismissed() {
+    let _english = english_only();
     use i_slint_backend_testing::ElementHandle;
     use slint::platform::PointerEventButton;
 
@@ -38,6 +54,7 @@ fn ready_updates_wait_until_home_is_idle_and_can_be_dismissed() {
 
 #[test]
 fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
+    let _english = english_only();
     use i_slint_backend_testing::ElementHandle;
     use std::time::Duration;
 
@@ -111,6 +128,7 @@ fn all_blocked_launch_shows_failures_and_opens_the_matching_editor() {
 
 #[test]
 fn confirms_already_open_resources_by_kind_and_full_path() {
+    let _english = english_only();
     let candidates = vec![
         (0, Kind::Program, "C:/Tools/a.exe".into()),
         (2, Kind::Program, "D:/Tools/a.exe".into()),
@@ -130,6 +148,7 @@ fn confirms_already_open_resources_by_kind_and_full_path() {
 
 #[test]
 fn workspace_callbacks_keep_selection_and_storage_in_sync() {
+    let _english = english_only();
     i_slint_backend_testing::init_no_event_loop();
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("store.json");
@@ -315,6 +334,7 @@ fn workspace_callbacks_keep_selection_and_storage_in_sync() {
 
 #[test]
 fn settings_changes_are_saved_and_applied() {
+    let _english = english_only();
     i_slint_backend_testing::init_no_event_loop();
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("store.json");
@@ -346,6 +366,7 @@ fn settings_changes_are_saved_and_applied() {
 
 #[test]
 fn launch_choices_search_and_unsaved_details_guide_the_user() {
+    let _english = english_only();
     i_slint_backend_testing::init_no_event_loop();
     let directory = tempfile::tempdir().unwrap();
     let (repository, store) = Repository::open(directory.path().join("store.json"), None).unwrap();
@@ -401,6 +422,7 @@ fn launch_choices_search_and_unsaved_details_guide_the_user() {
 #[cfg(debug_assertions)]
 #[test]
 fn workspace_dialogs_and_item_order_work_from_the_ui() {
+    let _english = english_only();
     use i_slint_backend_testing::{AccessibleRole, ElementHandle};
     use slint::platform::{Key, PointerEventButton, WindowEvent};
     use slint::{LogicalSize, SharedString};
@@ -723,6 +745,7 @@ fn workspace_dialogs_and_item_order_work_from_the_ui() {
 
 #[test]
 fn rebrand_imports_workspaces_and_preferences_without_touching_previous_files() {
+    let _english = english_only();
     let directory = tempfile::tempdir().unwrap();
     let previous = directory.path().join("previous/store.json");
     let current = directory.path().join("fast-workflows/store.json");
@@ -761,6 +784,7 @@ fn rebrand_imports_workspaces_and_preferences_without_touching_previous_files() 
 #[cfg(debug_assertions)]
 #[test]
 fn custom_title_bar_controls_the_window() {
+    let _english = english_only();
     use i_slint_backend_testing::{AccessibleRole, ElementHandle};
     use slint::platform::PointerEventButton;
     use std::cell::Cell;
