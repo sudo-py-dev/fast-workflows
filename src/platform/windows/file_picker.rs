@@ -40,7 +40,7 @@ pub fn choose_path(owner: isize, folder: bool) -> Result<Option<String>> {
         dialog.SetOptions(options)?;
         let owner = (owner != 0).then_some(HWND(owner as *mut _));
         if let Err(error) = dialog.Show(owner) {
-            if error.code() == HRESULT::from_win32(1223) {
+            if error.code() == HRESULT::from_components(1, 7, 1223) {
                 return Ok(None);
             }
             return Err(error);
