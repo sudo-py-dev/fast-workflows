@@ -142,10 +142,12 @@ fn newer_release(data: &[u8], current: &Version, installer: Installer) -> Result
 /// Lowercase hex of a digest. sha2 0.11 digests no longer implement `LowerHex`.
 fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
-    bytes.iter().fold(String::with_capacity(bytes.len() * 2), |mut out, byte| {
-        let _ = write!(out, "{byte:02x}");
-        out
-    })
+    bytes
+        .iter()
+        .fold(String::with_capacity(bytes.len() * 2), |mut out, byte| {
+            let _ = write!(out, "{byte:02x}");
+            out
+        })
 }
 
 fn client() -> Agent {
