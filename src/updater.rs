@@ -139,6 +139,17 @@ fn newer_release(data: &[u8], current: &Version, installer: Installer) -> Result
     }))
 }
 
+/// Lowercase hex of a digest. sha2 0.11 digests no longer implement `LowerHex`.
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes
+        .iter()
+        .fold(String::with_capacity(bytes.len() * 2), |mut out, byte| {
+            let _ = write!(out, "{byte:02x}");
+            out
+        })
+}
+
 fn client() -> Agent {
     Agent::config_builder()
         .https_only(true)
@@ -272,7 +283,7 @@ impl Proof {
             hash.update(chunk);
             dest.write_all(chunk).map_err(|_| Error::Storage)?;
         }
-        if remaining != 0 || format!("{:x}", hash.finalize()) != self.checksum {
+        if remaining != 0 || hex(&hash.finalize()) != self.checksum {
             return Err(Error::Integrity);
         }
         // Finalization authenticates the file and the trusted version/filename comment.
@@ -518,7 +529,7 @@ mod tests {
             version,
             size: payload.len() as u64,
         };
-        let sums = format!("{:x}  {}\n", Sha256::digest(payload), release.filename);
+        let sums = format!("{}  {}\n", hex(&Sha256::digest(payload)), release.filename);
         let proof = Proof::new(&release, key, signature, &sums).unwrap();
         let mut output = Vec::new();
         proof
