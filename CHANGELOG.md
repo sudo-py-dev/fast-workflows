@@ -1,0 +1,16 @@
+# Changelog
+
+## Unreleased
+
+- Added Arabic translations and right-to-left layout support.
+- Desktop shortcuts use unique filenames so they preserve existing shortcuts.
+- Oversized workspace and settings files are rejected. Unreadable or invalid settings display an error and are preserved for recovery.
+- Releases require passing desktop and dependency checks. Tagged macOS builds require Developer ID signing and notarization.
+
+## 0.2.0
+
+- Added signed updates and desktop shortcuts for workspaces.
+- Combined capture into one checklist and added workspace actions on Home.
+- Improved the installed-app picker, workspace cards, and empty states.
+
+[0.2.0 release notes](https://github.com/sudo-py-dev/fast-workflows/releases/tag/v0.2.0) · [0.1.0 release notes](https://github.com/sudo-py-dev/fast-workflows/releases/tag/v0.1.0)

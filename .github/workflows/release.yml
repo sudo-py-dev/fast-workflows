@@ -16,6 +16,12 @@ jobs:
   localization:
     uses: ./.github/workflows/localization.yml
 
+  desktop-checks:
+    uses: ./.github/workflows/build.yml
+
+  dependencies:
+    uses: ./.github/workflows/deny.yml
+
   version:
     runs-on: ubuntu-24.04
     outputs:
@@ -36,7 +42,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
   build:
-    needs: [version, localization]
+    needs: [version, localization, desktop-checks, dependencies]
     strategy:
       fail-fast: false
       matrix:
@@ -45,7 +51,7 @@ jobs:
           - { os: windows-latest, platform: windows, artifact: "*-setup.exe" }
           - { os: macos-latest, platform: macos, artifact: "*.dmg" }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: ${{ matrix.platform == 'macos' && 75 || 45 }}
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -105,9 +111,42 @@ jobs:
           $built = (Get-FileHash 'target/release/fast-workflows.exe').Hash
           $installed = (Get-FileHash (Join-Path $installDir 'fast-workflows.exe')).Hash
           if ($built -ne $installed) { throw 'Installed executable differs from the release build' }
+          $uninstall = Start-Process -FilePath (Join-Path $installDir 'unins000.exe') -ArgumentList @(
+            '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
+          ) -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path (Join-Path $installDir 'fast-workflows.exe'))) {
+            throw 'Uninstall did not remove the executable'
+          }
       - name: Build universal macOS disk image
-        if: runner.os == 'macOS'
+        if: runner.os == 'macOS' && github.ref_type != 'tag'
         run: packaging/macos/build-dmg.sh "$VERSION"
+      - name: Sign and notarize macOS release
+        if: runner.os == 'macOS' && github.ref_type == 'tag'
+        env:
+          MACOS_SIGN_IDENTITY: ${{ vars.MACOS_SIGN_IDENTITY }}
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          : "${MACOS_SIGN_IDENTITY:?}" "${MACOS_CERTIFICATE:?}" "${MACOS_CERTIFICATE_PASSWORD:?}"
+          : "${APPLE_ID:?}" "${APPLE_APP_PASSWORD:?}" "${APPLE_TEAM_ID:?}"
+          signing_dir=$(mktemp -d)
+          export MACOS_SIGN_KEYCHAIN="$signing_dir/release.keychain-db"
+          trap 'security delete-keychain "$MACOS_SIGN_KEYCHAIN" || true; rm -rf "$signing_dir"' EXIT
+          keychain_password=$(openssl rand -hex 32)
+          printf '%s' "$MACOS_CERTIFICATE" | base64 -D > "$signing_dir/certificate.p12"
+          security create-keychain -p "$keychain_password" "$MACOS_SIGN_KEYCHAIN"
+          security set-keychain-settings -lut 3600 "$MACOS_SIGN_KEYCHAIN"
+          security unlock-keychain -p "$keychain_password" "$MACOS_SIGN_KEYCHAIN"
+          security import "$signing_dir/certificate.p12" -k "$MACOS_SIGN_KEYCHAIN" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$MACOS_SIGN_KEYCHAIN"
+          xcrun notarytool store-credentials fast-workflows --keychain "$MACOS_SIGN_KEYCHAIN" \
+            --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID"
+          unset MACOS_CERTIFICATE MACOS_CERTIFICATE_PASSWORD APPLE_APP_PASSWORD
+          packaging/macos/build-dmg.sh "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: fast-workflows-${{ matrix.platform }}
