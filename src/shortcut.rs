@@ -10,6 +10,15 @@ use crate::store::{Result, Store};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
+/// The icon name the Linux package installs in the `hicolor` theme. Shortcuts use it so the
+/// desktop shows the app icon instead of a generic file icon.
+#[cfg_attr(not(any(test, target_os = "linux")), allow(dead_code))]
+const APP_ICON: &str = "fast-workflows";
+
+/// The icon file inside the macOS app bundle, next to the `MacOS` folder of the program.
+#[cfg_attr(not(any(test, target_os = "macos")), allow(dead_code))]
+const MAC_ICON_FILE: &str = "fast-workflows.icns";
+
 /// The command-line flag the shortcuts pass.
 pub const LAUNCH_FLAG: &str = "--launch";
 
@@ -174,7 +183,7 @@ fn linux_desktop_dir() -> Result<PathBuf> {
 fn desktop_entry(exe: &Path, id: &str, name: &str) -> String {
     let single_line: String = name.chars().filter(|c| !c.is_control()).collect();
     format!(
-        "[Desktop Entry]\nType=Application\nName={single_line}\nComment=Open this Fast Workflows workspace\nExec={} {LAUNCH_FLAG} {id}\nTerminal=false\nCategories=Utility;\n",
+        "[Desktop Entry]\nType=Application\nName={single_line}\nComment=Open this Fast Workflows workspace\nIcon={APP_ICON}\nExec={} {LAUNCH_FLAG} {id}\nTerminal=false\nCategories=Utility;\n",
         exec_quote(&exe.to_string_lossy()),
     )
 }
@@ -212,6 +221,17 @@ fn create_for_platform(exe: &Path, id: &str, name: &str, title: &str) -> Result<
     let script = macos.join("launch");
     std::fs::write(&script, launcher_script(exe, id))?;
     std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755))?;
+    // Reuse the icon of the installed app: `<app>/Contents/MacOS/<exe>` -> `<app>/Contents/Resources`.
+    if let Some(icon) = exe
+        .parent()
+        .and_then(Path::parent)
+        .map(|contents| contents.join("Resources").join(MAC_ICON_FILE))
+        .filter(|icon| icon.is_file())
+    {
+        let resources = path.join("Contents/Resources");
+        std::fs::create_dir_all(&resources)?;
+        std::fs::copy(icon, resources.join(MAC_ICON_FILE))?;
+    }
     Ok(bundle.keep())
 }
 
@@ -223,7 +243,7 @@ fn info_plist(name: &str, id: &str) -> String {
         .replace('<', "&lt;")
         .replace('>', "&gt;");
     format!(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleName</key><string>{escaped}</string>\n<key>CFBundleExecutable</key><string>launch</string>\n<key>CFBundleIdentifier</key><string>io.github.sudo-py-dev.fast-workflows.{id}</string>\n<key>CFBundlePackageType</key><string>APPL</string>\n<key>LSUIElement</key><true/>\n</dict>\n</plist>\n"
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<key>CFBundleName</key><string>{escaped}</string>\n<key>CFBundleExecutable</key><string>launch</string>\n<key>CFBundleIdentifier</key><string>io.github.sudo-py-dev.fast-workflows.{id}</string>\n<key>CFBundlePackageType</key><string>APPL</string>\n<key>CFBundleIconFile</key><string>{MAC_ICON_FILE}</string>\n<key>LSUIElement</key><true/>\n</dict>\n</plist>\n"
     )
 }
 
@@ -244,7 +264,7 @@ fn create_for_platform(exe: &Path, id: &str, _name: &str, title: &str) -> Result
         if (-not $d) { throw 'The Desktop folder was not found.' }; \
         $s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:FW_SHORTCUT); \
         $s.TargetPath=$env:FW_EXE; $s.Arguments='--launch '+$env:FW_ID; \
-        $s.IconLocation=$env:FW_EXE; $s.Description='Open this Fast Workflows workspace'; \
+        $s.IconLocation=$env:FW_EXE+',0'; $s.Description='Open this Fast Workflows workspace'; \
         $s.Save(); [Console]::OutputEncoding=[Text.Encoding]::UTF8; [Console]::Out.Write($d)";
     let output = std::process::Command::new("powershell.exe")
         .args(["-NoProfile", "-NonInteractive", "-Command", script])
@@ -307,8 +327,9 @@ mod tests {
         let entry = desktop_entry(Path::new("/opt/my apps/fw\"$x"), "w1", "Work\nHacked=1");
         assert!(entry.contains("Name=WorkHacked=1\n"));
         assert!(entry.contains("Exec=\"/opt/my apps/fw\\\"\\$x\" --launch w1\n"));
-        assert_eq!(entry.matches('\n').count(), 7);
+        assert_eq!(entry.matches('\n').count(), 8);
         assert!(entry.contains("Terminal=false"));
+        assert!(entry.contains("Icon=fast-workflows\n"));
     }
 
     #[test]
@@ -318,6 +339,7 @@ mod tests {
         let plist = info_plist("A & <B>", "w1");
         assert!(plist.contains("<string>A &amp; &lt;B&gt;</string>"));
         assert!(plist.contains("fast-workflows.w1"));
+        assert!(plist.contains("<key>CFBundleIconFile</key><string>fast-workflows.icns</string>"));
     }
 
     #[test]
