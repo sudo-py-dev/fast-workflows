@@ -8,7 +8,7 @@
 - Desktop shortcuts use unique filenames so they preserve existing shortcuts.
 - Oversized workspace and settings files are rejected. Unreadable or invalid settings display an error and are preserved for recovery.
 - Desktop shortcuts use the app icon on Linux, macOS and Windows.
-- Releases require passing desktop and dependency checks. Tagged macOS builds require Developer ID signing and notarization.
+- Releases require passing desktop and dependency checks. Tagged macOS builds are signed and notarized when Apple signing settings are configured, and otherwise produce an ad-hoc signed disk image.
 
 ## 0.2.0
 
