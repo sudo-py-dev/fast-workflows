@@ -19,7 +19,7 @@ Set `MACOS_SIGN_IDENTITY` to the Developer ID Application identity and `APPLE_TE
 - `APPLE_ID` and `APPLE_APP_PASSWORD` authenticate to Apple's notary service using an app-specific password.
 - `FAST_WORKFLOWS_SIGNING_KEY` signs all installers with Minisign. Keep a protected offline backup of the signing key.
 
-Tagged macOS builds sign with the hardened runtime, submit the disk image for notarization, and validate the stapled ticket before upload. A branch build produces an ad-hoc-signed test image. See [Apple’s notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+If none of the six Apple settings (`MACOS_SIGN_IDENTITY`, `APPLE_TEAM_ID`, `MACOS_CERTIFICATE`, `MACOS_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_APP_PASSWORD`) exist, tagged macOS builds produce an ad-hoc signed disk image that is not notarized. macOS Gatekeeper can block the first launch of such an app; the user then has to allow it under System Settings, Privacy & Security, Open Anyway, as described in [Apple's instructions](https://support.apple.com/en-us/102445). If only some of the six Apple settings exist, the build fails. Publishing still requires `FAST_WORKFLOWS_SIGNING_KEY`, with or without the Apple settings. Otherwise, tagged macOS builds sign with the hardened runtime, submit the disk image for notarization, and validate the stapled ticket before upload. A branch build produces an ad-hoc-signed test image. See [Apple’s notarization guide](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
 
 ## Installer and rollback checks
 

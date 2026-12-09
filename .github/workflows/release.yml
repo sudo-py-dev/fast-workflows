@@ -120,7 +120,7 @@ jobs:
       - name: Build universal macOS disk image
         if: runner.os == 'macOS' && github.ref_type != 'tag'
         run: packaging/macos/build-dmg.sh "$VERSION"
-      - name: Sign and notarize macOS release
+      - name: Build macOS release (signed and notarized when configured)
         if: runner.os == 'macOS' && github.ref_type == 'tag'
         env:
           MACOS_SIGN_IDENTITY: ${{ vars.MACOS_SIGN_IDENTITY }}
@@ -131,6 +131,12 @@ jobs:
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
           set -euo pipefail
+          if [ -z "${MACOS_SIGN_IDENTITY}${MACOS_CERTIFICATE}${MACOS_CERTIFICATE_PASSWORD}${APPLE_ID}${APPLE_APP_PASSWORD}${APPLE_TEAM_ID}" ]; then
+            echo "::warning::No Apple signing configuration found. Building an ad-hoc signed, not notarized disk image."
+            packaging/macos/build-dmg.sh "$VERSION"
+            exit 0
+          fi
+          # Some signing settings exist, so require all of them rather than ship a half-signed release.
           : "${MACOS_SIGN_IDENTITY:?}" "${MACOS_CERTIFICATE:?}" "${MACOS_CERTIFICATE_PASSWORD:?}"
           : "${APPLE_ID:?}" "${APPLE_APP_PASSWORD:?}" "${APPLE_TEAM_ID:?}"
           signing_dir=$(mktemp -d)
