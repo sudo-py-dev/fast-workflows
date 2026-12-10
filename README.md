@@ -4,7 +4,7 @@
   <p><strong>Open everything for a task with one click.</strong></p>
   <p>Save the apps, files, folders and websites you use together, then reopen them from one workspace.<br>Free, open source, for Windows, macOS and Linux, in English, Hebrew and Arabic.</p>
 
-[**Download Fast Workflows**](#install) · [Create a workspace](#create-a-workspace) · [Capture what's open](#capture-whats-open) · [Build it yourself](#build-it-yourself)
+[**Download Fast Workflows**](#install) · [Website](https://sudopydev.vercel.app/tool/fast-workflows) · [Create a workspace](#create-a-workspace) · [Capture what's open](#capture-whats-open) · [Build it yourself](#build-it-yourself)
 
 [![Latest release](https://img.shields.io/github/v/release/sudo-py-dev/fast-workflows?color=3584e4)](https://github.com/sudo-py-dev/fast-workflows/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-9141ac)](#license)
